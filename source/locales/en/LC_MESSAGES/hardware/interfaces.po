@@ -1,0 +1,12 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: en\n"
+
+msgid "Viobt2硬件接口总览"
+msgstr "Viobot2 hardware interface overview"
+
+msgid "alt text"
+msgstr "Interface illustration"
+
+msgid "viobot2带扩展板接口示意"
+msgstr "Viobot2 interface diagram with expansion board"
+

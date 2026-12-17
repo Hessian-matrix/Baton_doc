@@ -1,0 +1,102 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: en\n"
+
+msgid "网卡挂载与WiFi连接"
+msgstr "Network adapter setup and Wi-Fi connection"
+
+msgid "Viobot2设备本身不具备无线功能，我们其实更推荐使用有线连接的方式使用，这样会更稳定，但如果确实想要使用无线测试的话，我们提供了无线网卡的驱动和安装方式。"
+msgstr "Viobot2 has no built-in wireless capability. We recommend a wired connection for greater stability, but provide wireless adapter drivers and installation instructions for wireless testing."
+
+msgid "无线网卡驱动属于外接的驱动，需要编译系统对应的驱动文件，所以我们现在只支持少数的几个无线网卡驱动。现在以我们自己测试常用的无线来作教程说明。（本教程使用的是8818eu无线网卡）"
+msgstr "External wireless adapters require drivers compiled for the system, so only a few adapters are currently supported. This tutorial uses an adapter we commonly test with: the 8818eu."
+
+msgid "1.把驱动文件放到设备里面（正常设备里面已有驱动，不需要自己手动放进去）"
+msgstr "1. Copy the driver files to the device (normally the driver is already present, so manual copying is unnecessary)."
+
+msgid "如果没有驱动，可以去官网下载最新的更新包，更新后就有了。"
+msgstr "If the driver is missing, download and install the latest update package from the official website."
+
+msgid "2.网卡挂载"
+msgstr "2. Set up the network adapter"
+
+msgid "挂载网卡："
+msgstr "Load the network adapter:"
+
+msgid "ssh进到设备里面，用户：PRR 密码：PRR"
+msgstr "Connect to the device via SSH: user: PRR, password: PRR."
+
+msgid "3.连接wifi"
+msgstr "3. Connect to Wi-Fi"
+
+msgid "1）查看设备状态"
+msgstr "1) Check device status"
+
+msgid "这里的网卡名称为wlx70f11c4b16f7"
+msgstr "The network interface name here is wlx70f11c4b16f7."
+
+msgid "2）搜索wifi"
+msgstr "2) Scan for Wi-Fi"
+
+msgid "3）连接无线热点"
+msgstr "3) Connect to the wireless hotspot"
+
+msgid "4）查看连接状态"
+msgstr "4) Check connection status"
+
+msgid "5）查看当前网络IP"
+msgstr "5) Check the current network IP"
+
+msgid "输入ifconfig查看当前连接的ip"
+msgstr "Run ifconfig to check the current IP address."
+
+msgid "用自己的电脑ping一下wifi的ip测试是否能用，需注意网段。"
+msgstr "Ping the Wi-Fi IP from your computer to test connectivity; make sure the network subnets are appropriate."
+
+msgid "6）其他"
+msgstr "6) Other settings"
+
+msgid "这个方式直接连接wifi的IP是自动分配的，如果需要设置静态IP："
+msgstr "With this method the Wi-Fi IP is assigned automatically. To configure a static IP:"
+
+msgid "PRROBOT对应nmcli connection show显示的name，ip : 10.21.10.16 ，掩码需要换算一下：255.255.255.0对应24 ，网关：10.21.10.1，DNS：8.8.8.8  注意：静态IP需要保证你设置的IP不会与别的设备冲突。"
+msgstr "PRROBOT corresponds to the name shown by nmcli connection show; IP: 10.21.10.16; convert the netmask as follows: 255.255.255.0 corresponds to 24; gateway: 10.21.10.1; DNS: 8.8.8.8. Note: ensure the static IP does not conflict with another device."
+
+msgid "如果要重新设置为自动获取IP："
+msgstr "To restore automatic IP assignment:"
+
+msgid "设置完之后需要重新连接一下："
+msgstr "Reconnect after changing the settings:"
+
+msgid "再重新用ifconfig查看ip即可"
+msgstr "Run ifconfig again to check the IP."
+
+msgid "4.设置开机自动连接wifi"
+msgstr "4. Connect to Wi-Fi automatically at startup"
+
+msgid "添加安装驱动命令，保存退出，重启即可。"
+msgstr "Add the driver installation command, save and exit, then reboot."
+
+msgid "5.其他指令"
+msgstr "5. Other commands"
+
+msgid "改名"
+msgstr "Rename"
+
+
+msgid "nmcli device wifi list #会出来可见的WIFI列表"
+msgstr "nmcli device wifi list #List visible Wi-Fi networks"
+
+
+msgid ""
+" sudo nmcli device wifi connect \"PRROBOT\" password \"12345678\" "
+"#PRROBOT对应你的SSID,12345678对应你的密码"
+msgstr ""
+" sudo nmcli device wifi connect \"PRROBOT\" password \"12345678\" #PRROBOT "
+"is your SSID and 12345678 is your password"
+
+
+msgid "nmcli connection delete my-wifi #删除已经创建的网络连接配置my-wifi"
+msgstr ""
+"nmcli connection delete my-wifi #Delete the existing my-wifi connection "
+"profile"
+

@@ -1,0 +1,28 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "资料下载"
+msgstr "Downloads"
+
+msgid "本栏目集中提供 VIObot2 开发与部署所需的代码仓库、驱动、接口包、示例程序和固件入口。"
+msgstr "Find the repositories, drivers, interface packages, examples and firmware needed to develop and deploy VIObot2."
+
+msgid "可获取资料"
+msgstr "Available resources"
+
+msgid "RTK 驱动、ROS1 / ROS2 接口和通用导航示例。"
+msgstr "RTK driver, ROS1 / ROS2 interfaces and general navigation examples."
+
+msgid "Windows / Linux SDK Demo 与 RoboBaton 客户端。"
+msgstr "Windows / Linux SDK Demo and RoboBaton client."
+
+msgid "产品固件及相关开发资料。"
+msgstr "Product firmware and related development resources."
+
+msgid "推荐入口"
+msgstr "Recommended starting point"
+
+msgid ":doc:`查看代码仓库和下载链接 <repositories-and-links>`"
+msgstr ":doc:`Repositories and download links <repositories-and-links>`"

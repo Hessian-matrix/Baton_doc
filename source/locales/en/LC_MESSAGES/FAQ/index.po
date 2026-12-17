@@ -1,0 +1,28 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "问题解答"
+msgstr "FAQ"
+
+msgid "本栏目汇总 VIObot2 使用中的高频问题，帮助用户快速定位网络、时间同步、定位数据和算法运行异常。"
+msgstr "This section covers frequent VIObot2 questions to help diagnose network, time synchronization, positioning data and algorithm issues."
+
+msgid "重点问题"
+msgstr "Common issues"
+
+msgid "设备无法联网、DHCP 地址异常或多设备通信失败。"
+msgstr "Network connection, DHCP address or multi-device communication failures."
+
+msgid "RTK、外部 NMEA 与系统时间不同步。"
+msgstr "RTK, external NMEA and system time synchronization issues."
+
+msgid "建图、重定位和 Web 界面使用中的常见异常。"
+msgstr "Common mapping, relocalization and web interface issues."
+
+msgid "推荐入口"
+msgstr "Recommended starting point"
+
+msgid ":doc:`查看常见问题与处理方法 <troubleshooting>`"
+msgstr ":doc:`Frequently asked questions and solutions <troubleshooting>`"

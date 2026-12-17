@@ -1,0 +1,73 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Stereo4算法"
+msgstr "Stereo4 algorithm"
+
+msgid "功能特点"
+msgstr "Features"
+
+msgid "stereo4算法是黑森矩阵最新开发的一套更轻量双目鱼眼视觉slam算法，其特点是开销更低，精度和steroe3的大致相当，在25hz图像输入时stereo4的算法平均开销相比stereo3的降低了约30%~50%，对于算力受限时可以使用。stereo4同样支持重定位+rtk的耦合，但是stereo4暂时没有在线回环的功能。 alt text"
+msgstr "Stereo4 is Hessian Matrix's newer, lighter stereo fisheye visual SLAM algorithm. It has lower computational cost and roughly the same accuracy as stereo3. With 25 Hz image input, its average cost is approximately 30%–50% lower than stereo3, making it suitable for limited compute capacity. Stereo4 also supports coupled relocalization and RTK, but does not currently support online loop closure. Image: stereo4 overview."
+
+msgid "alt text"
+msgstr "Stereo4 illustration"
+
+msgid "VIO"
+msgstr "VIO"
+
+msgid "使用的25hz双目图像+200hz imu输出，输出的odometry为25hz。"
+msgstr "Uses 25 Hz stereo images and 200 Hz IMU output; odometry is output at 25 Hz."
+
+msgid "sfm建图重定位"
+msgstr "SFM mapping and relocalization"
+
+msgid "同样支持跑vio采集建图数据用来SFM建图，stereo3建图的数据可用于stereo4算法启动时的重定位地图数据，反之也可。"
+msgstr "VIO can also collect mapping data for SFM. Maps built with stereo3 can be used for relocalization when stereo4 starts, and vice versa."
+
+msgid "融合rtk"
+msgstr "RTK fusion"
+
+msgid "支持接入10hz RTK定位消息，stereo4配置了RTK模式后可输出融合rtk的里程计，可将低频的RTK数据耦合成高频的定位输出，支持在RTK信号受限的场景中持续定位"
+msgstr "Supports 10 Hz RTK positioning messages. In RTK mode stereo4 outputs RTK-fused odometry, coupling low-frequency RTK data into high-frequency positioning output to support continuous positioning when RTK signals are limited."
+
+msgid "高频位姿"
+msgstr "High-frequency pose"
+
+msgid "支持imu插值的高频里程计，输出频率可到200hz。"
+msgstr "Supports high-frequency IMU-interpolated odometry at up to 200 Hz."
+
+msgid "话题"
+msgstr "Topics"
+
+msgid "stereo4目前的话题"
+msgstr "Current stereo4 topics"
+
+msgid "话题控制"
+msgstr "Topic control"
+
+msgid "下面是使用话题控制算法的用法，发布system_ctrl/algo_ctrl类型的/baton/stereo4_ctrl话题可控制stereo4算法的启动（algo_enable: true）、停止（algo_enable: false）、重启（algo_reboot: true）、重置（algo_reset: true\"）。 ros1:"
+msgstr "To control the algorithm through a topic, publish system_ctrl/algo_ctrl messages to /baton/stereo4_ctrl: start (algo_enable: true), stop (algo_enable: false), restart (algo_reboot: true), or reset (algo_reset: true\"). ROS1:"
+
+msgid "ros2:"
+msgstr "ROS2:"
+
+msgid "http控制"
+msgstr "HTTP control"
+
+msgid "调用方式直接是 HTTP PUT，不需要 body，把127.0.0.1换成自己设备的ip即可。 启动算法：PUT http://127.0.0.1:8000/Algorithm/enable/5"
+msgstr "Use HTTP PUT directly without a body, replacing 127.0.0.1 with your device IP. Start the algorithm: PUT http://127.0.0.1:8000/Algorithm/enable/5"
+
+msgid "停止算法：PUT http://127.0.0.1:8000/Algorithm/disable/5"
+msgstr "Stop the algorithm: PUT http://127.0.0.1:8000/Algorithm/disable/5"
+
+msgid "重启算法：PUT http://127.0.0.1:8000/Algorithm/reboot/5"
+msgstr "Restart the algorithm: PUT http://127.0.0.1:8000/Algorithm/reboot/5"
+
+msgid "重置算法：PUT http://127.0.0.1:8000/Algorithm/reset/5"
+msgstr "Reset the algorithm: PUT http://127.0.0.1:8000/Algorithm/reset/5"
+
+msgid "/baton/stereo4/feature_img\n/baton/stereo4/feature_img/compressed\n/baton/stereo4/feature_img/compressedDepth\n/baton/stereo4/feature_img/theora\n/baton/stereo4/fusion_odom    #融合后的odometry，在SLAM局部坐标系下\n/baton/stereo4/fusion_path    #融合后的历史轨迹，在SLAM局部坐标系下\n/baton/stereo4/map_odom\n/baton/stereo4/map_path\n/baton/stereo4/odom_path\n/baton/stereo4/odom_relo\n/baton/stereo4/odometry\n/baton/stereo4/rtk_odom\n/baton/stereo4/rtk_path     #RTK历史轨迹，在SLAM局部坐标系下\n/baton/stereo4/lla_odom     #融合后的odometry，XYZ是经纬高（单位:度、米），朝向是在东北天坐标系下\n/baton/stereo4_ctrl\n"
+msgstr "/baton/stereo4/feature_img\n/baton/stereo4/feature_img/compressed\n/baton/stereo4/feature_img/compressedDepth\n/baton/stereo4/feature_img/theora\n/baton/stereo4/fusion_odom    #Fused odometry in the local SLAM frame\n/baton/stereo4/fusion_path    #Fused trajectory history in the local SLAM frame\n/baton/stereo4/map_odom\n/baton/stereo4/map_path\n/baton/stereo4/odom_path\n/baton/stereo4/odom_relo\n/baton/stereo4/odometry\n/baton/stereo4/rtk_odom\n/baton/stereo4/rtk_path     #RTK trajectory history in the local SLAM frame\n/baton/stereo4/lla_odom     #Fused odometry; XYZ are latitude, longitude and altitude (degrees and meters), with orientation in the east-north-up frame\n/baton/stereo4_ctrl\n"

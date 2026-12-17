@@ -1,0 +1,30 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: en\n"
+
+msgid "SDK 使用教程"
+msgstr "SDK tutorials"
+
+msgid "本栏目面向不依赖 ROS 的应用开发，说明如何通过 VIObot2 SDK 读取状态与流数据、管理参数并控制设备功能。"
+msgstr "This section is for application development without ROS. It describes using the VIObot2 SDK to read status and stream data, manage parameters, and control device functions."
+
+msgid "开发要点"
+msgstr "Development highlights"
+
+msgid "HTTP 服务默认使用 ``8000`` 端口。"
+msgstr "The HTTP service uses port ``8000`` by default."
+
+msgid "支持状态查询、参数读写和算法数据获取。"
+msgstr "Supports status queries, parameter read/write, and algorithm data retrieval."
+
+msgid "提供 Windows 与 Linux 环境下的示例程序。"
+msgstr "Example programs are provided for Windows and Linux."
+
+msgid "推荐入口"
+msgstr "Recommended starting points"
+
+msgid ":doc:`了解 SDK 通信协议 <sdk-protocol>`"
+msgstr ":doc:`Learn about the SDK communication protocol <sdk-protocol>`"
+
+msgid ":doc:`运行 SDK Demo <SDK_Demo>`"
+msgstr ":doc:`Run the SDK Demo <SDK_Demo>`"
+

@@ -1,0 +1,88 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024, hessian
+# This file is distributed under the same license as the Viobot2用户手册 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Viobot2用户手册 \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:40+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Planner.md:1
+msgid "HM Planner"
+msgstr "HM Planner"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Planner.md:2
+msgid "全覆盖路径规划"
+msgstr "Full-coverage path planning"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Planner.md:4
+msgid "简介"
+msgstr "Introduction"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Planner.md:6
+msgid "Viobot2内置了全覆盖的弓形路径规划算法，基于纯视觉里程计和重定位实现，在一些需要全覆盖的应用场景如家庭扫地机、割草机能直接使用。"
+msgstr "Viobot2 includes a boustrophedon full-coverage path planning algorithm based on pure visual odometry and relocalization. It can be used directly in full-coverage applications such as household robotic vacuums and lawn mowers."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Planner.md:11
+msgid "详细流程"
+msgstr "Detailed procedure"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Planner.md:13
+msgid "Viobot-UI连接Viobot2，在loop页设置好地图路径，点击开启回环/重定位，开启算法后绕割草区域一周，点击保存bow。"
+msgstr "Connect Viobot-UI to Viobot2. On the loop page, set the map path and click Enable loop closure/relocalization (开启回环/重定位). Start the algorithm, travel once around the mowing area, and click Save bow (保存bow)."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Planner.md:22
+msgid "然后停止stereo3算法，在设置->loop->勾选加载地图"
+msgstr "Then stop the stereo3 algorithm and select Load map (加载地图) under Settings -> loop."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Planner.md:27
+msgid "然后重新启动stereo3（注：如果已经圈好了规划的范围且已经勾选了加载地图的话不需要重新启动stereo3，直接开启即可），然后在命令行运行规划器(安装不同版本ROS的Viobot按ROS版本选择以下命令)： ROS1:"
+msgstr "Restart stereo3 (note: if the planning area has already been outlined and Load map selected, simply start stereo3 without restarting it). Then run the planner from the command line, choosing the command for the ROS version installed on Viobot: ROS1:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Planner.md:33
+msgid "ROS2:"
+msgstr "ROS2:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Planner.md:38
+msgid "然后在rviz上就可以通过订阅/baton/planner/global_path话题看到全覆盖的规划路径了，规划算法会发布/cmd_vel控制底盘指令，接收该话题控制车辆即可实现全覆盖作业任务"
+msgstr "In RViz, subscribe to /baton/planner/global_path to see the planned full-coverage path. The planner publishes chassis control commands on /cmd_vel; subscribe to this topic to control the vehicle and perform the coverage task."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Planner.md:40
+msgid "规划器的参数配置"
+msgstr "Planner configuration"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Planner.md:42
+msgid "ROS1版本的配置文件路径在/root/Baton/install/share/hm_planner/config/config.yaml,ROS2版本配置文件路径：/root/Baton/install/hm_planner/share/hm_planner/config/config.yaml,其中的配置内容主要是常见的规划器配置和坐标系的相关配置："
+msgstr "The ROS1 configuration file is /root/Baton/install/share/hm_planner/config/config.yaml. The ROS2 configuration file is /root/Baton/install/hm_planner/share/hm_planner/config/config.yaml. These files mainly contain common planner and coordinate-frame settings:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Planner.md:54
+msgid "坐标系请参考下图："
+msgstr "Refer to the following diagram for the coordinate frames:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Planner.md:58
+msgid "相机坐标系和odom坐标系的关系如下："
+msgstr "The relationship between the camera and odom frames is as follows:"
+
+msgid "<center style=\"font-size:14px;color:#C0C0C0;\">图1</center> "
+msgstr "<center style=\"font-size:14px;color:#C0C0C0;\">Figure 1</center> "
+
+msgid "<center style=\"font-size:14px;color:#C0C0C0;\">loop页设置地图保存路径</center> \n类似于图1这样开启stereo3算法在需要全覆盖的作业范围的边缘运行走一圈形成一个封闭的路径，然后保存地图："
+msgstr "<center style=\"font-size:14px;color:#C0C0C0;\">Set the map save path on the loop page</center> \nAs in Figure 1, enable stereo3 and travel around the boundary of the area to be fully covered to form a closed path, then save the map:"
+
+msgid "<center style=\"font-size:14px;color:#C0C0C0;\">点击保存bow保存地图</center> "
+msgstr "<center style=\"font-size:14px;color:#C0C0C0;\">Click Save BOW to save the map</center> "
+
+msgid "<center style=\"font-size:14px;color:#C0C0C0;\">加载地图</center> "
+msgstr "<center style=\"font-size:14px;color:#C0C0C0;\">Load the map</center> "
+
+msgid "lineSpacing：覆盖间隔\nmax_linear_speed：最大线速度\nmax_angular_speed：最大角速度\n\nt_camera_vehicle_x：车辆中心到相机外参的x分量\nt_camera_vehicle_y：车辆中心到相机外参的y分量\nt_camera_vehicle_z：车辆中心到相机外参的z分量"
+msgstr "lineSpacing: Coverage spacing\nmax_linear_speed: Maximum linear speed\nmax_angular_speed: Maximum angular speed\n\nt_camera_vehicle_x: x component of the vehicle-center-to-camera extrinsics\nt_camera_vehicle_y: y component of the vehicle-center-to-camera extrinsics\nt_camera_vehicle_z: z component of the vehicle-center-to-camera extrinsics"

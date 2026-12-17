@@ -1,0 +1,94 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "快速开始"
+msgstr "Quick Start"
+
+msgid "本页给出从接线到开始使用的完整流程。安装细节、字段说明和飞控参数分别见对应页面。"
+msgstr "This page covers the complete process from wiring to first use. See the respective pages for installation details, field descriptions, and flight controller parameters."
+
+msgid "安全提示： 接线和首次上电必须拆除螺旋桨。所有设备断电后再接线，不得仅按线色判断电压和引脚。"
+msgstr "Safety: Remove the propellers for wiring and initial power-up. Power off all devices before wiring; never determine voltage or pin assignments from wire color alone."
+
+msgid "1. 准备设备"
+msgstr "1. Prepare the Equipment"
+
+msgid "需要 VIObot2 Lite、RTK D20（含天线和可用的差分数据源）、飞控和地面站电脑。先在地面站完成飞控自身的机架、传感器、遥控器、飞行模式和失效保护初始化，并导出完整参数。"
+msgstr "You need VIObot2 Lite, RTK D20 (with an antenna and available correction data source), a flight controller, and a ground station computer. First initialize the flight controller's frame, sensors, remote control, flight modes, and failsafes in the ground station, and export all parameters."
+
+msgid "2. 安装并接线"
+msgstr "2. Install and Wire"
+
+msgid "D20 接到 Lite 的 ttyS3，TX/RX 交叉连接并可靠共地。"
+msgstr "Connect D20 to Lite ttyS3, crossing TX/RX and providing a reliable common ground."
+
+msgid "Lite 的 ttyS4 接到飞控的 MAVLink UART，只连接 TX、RX 和 GND，不连接飞控端的 5 V。"
+msgstr "Connect Lite ttyS4 to the flight controller MAVLink UART using only TX, RX, and GND; do not connect the flight controller's 5 V."
+
+msgid "Lite 默认按 Type-C 朝向机头 安装；D20 安装在天空视野开阔且远离强电磁干扰的位置。"
+msgstr "Mount Lite with Type-C facing the nose by default; mount D20 with a clear view of the sky and away from strong electromagnetic interference."
+
+msgid "测量 D20 定位参考点相对 Lite 左目相机原点的位置，作为 RTK 外参。"
+msgstr "Measure the D20 positioning reference point relative to the Lite left-camera origin for the RTK extrinsics."
+
+msgid "引脚定义和坐标方向见安装与接线。"
+msgstr "See [Installation and Wiring](installation-wiring.md) for pin assignments and coordinate directions."
+
+msgid "3. 配置 D20"
+msgstr "3. Configure D20"
+
+msgid "使用 D20 配套工具完成差分和串口输出设置，建议输出 5 Hz 或 10 Hz、115200 bps 8N1，并确认定位与差分状态。D20 设置方法见 RTK D20 文档。"
+msgstr "Use the D20 companion tool to configure corrections and serial output. The recommended output is 5 Hz or 10 Hz, 115200 bps 8N1. Confirm positioning and correction status. See the RTK D20 documentation for setup."
+
+msgid "4. 设置飞控串口"
+msgstr "4. Set Up the Flight Controller Serial Port"
+
+msgid "将连接 Lite 的飞控 UART 配置为 MAVLink2、921600 bps，并确认该串口未被其他外设占用。串口未连通时，Web 无法读取或配置飞控参数。"
+msgstr "Configure the flight controller UART connected to Lite for MAVLink2 at 921600 bps and confirm no other peripheral uses it. The web console cannot read or configure flight controller parameters until the serial link works."
+
+msgid "5. 配置 Lite"
+msgstr "5. Configure Lite"
+
+msgid "电脑与 Lite 处于同一网段后，访问："
+msgstr "Once the computer and Lite are on the same subnet, visit:"
+
+msgid "在 Web 控制台完成："
+msgstr "In the web console:"
+
+msgid "在“基础连接”中确认飞控串口和波特率与接线一致。"
+msgstr "Under Basic Connection (基础连接), confirm that the flight controller serial port and baud rate match the wiring."
+
+msgid "在“GPS 与 RTK”中开启 RTK 输入，选择 D20 实际使用的串口和波特率，并填写实测外参。"
+msgstr "Under GPS and RTK (GPS 与 RTK), enable RTK input, select the port and baud rate actually used by D20, and enter the measured extrinsics."
+
+msgid "在“算法与 VIO 控制”中填写实际相机安装方向。"
+msgstr "Under Algorithm and VIO Control (算法与 VIO 控制), enter the actual camera mounting orientation."
+
+msgid "校验后保存并重启，确认配置生效。"
+msgstr "Validate, save and restart, then confirm that the configuration took effect."
+
+msgid "字段解释见Lite 与 Web 配置。"
+msgstr "See [Lite and Web Setup](lite-web-setup.md) for field descriptions."
+
+msgid "6. 将融合定位接入飞控"
+msgstr "6. Connect Fused Localization to the Flight Controller"
+
+msgid "局部导航：飞控使用本地位置、姿态和速度时，将“里程计输入”设为 fusion_odom，在飞控侧配置外部视觉 ODOMETRY 输入。"
+msgstr "Local navigation: When the flight controller uses local position, attitude, and velocity, set Odometry Input (里程计输入) to fusion_odom and configure external vision ODOMETRY input on the flight controller."
+
+msgid "经纬度导航：飞控使用 MAVLink GPS 接收地理位置时，保留默认的 lla_odom，配置 GPS_INPUT 接收端。融合定位就绪前，Bridge 先发送 D20 的位置和速度。"
+msgstr "Geographic navigation: When the flight controller receives geographic position via MAVLink GPS, retain the default lla_odom and configure the GPS_INPUT receiver. Before fused localization is ready, Bridge sends D20 position and velocity."
+
+msgid "对应的飞控设置见飞控配置。速度方向、融合接管条件与 D20 转发见产品组成与数据链路。"
+msgstr "See [Flight Controller Setup](flight-controller-setup.md) for the corresponding settings, and [Components and Data Flow](components-data-flow.md) for velocity directions, fusion handover conditions, and D20 forwarding."
+
+msgid "7. 开始使用前"
+msgstr "7. Before Use"
+
+msgid "按使用前检查逐项确认状态、方向和飞控安全设置，全部通过后再解锁。定位异常时见常见问题与排查。"
+msgstr "Follow [Preflight Checks](preflight-checks.md) to verify status, directions, and flight controller safety settings item by item. Arm only after all checks pass. If localization is abnormal, see [Troubleshooting and FAQ](diagnostics.md)."
+
+msgid "Web 显示正在转发只表示 Lite 已发送消息，是否采用由飞控估计器决定。最终结果必须以地面站状态和飞控日志为准。"
+msgstr "A forwarding status in the web console only means Lite has sent messages; the flight controller estimator decides whether to use them. The ground station status and flight controller logs are authoritative."

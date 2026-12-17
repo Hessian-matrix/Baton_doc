@@ -1,0 +1,5 @@
+{% set target = docs_zh_url if docs_is_english else docs_en_url %}
+{% set code = 'zh-CN' if docs_is_english else 'en' %}
+<a class="hm-language-switch" href="{{ target }}" hreflang="{{ code }}" lang="{{ code }}">
+  {{ '中文' if docs_is_english else 'English' }}
+</a>

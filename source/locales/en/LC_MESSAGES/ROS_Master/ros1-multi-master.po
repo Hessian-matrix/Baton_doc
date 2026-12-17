@@ -1,0 +1,103 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "ROS多主机配置"
+msgstr "ROS multi-master configuration"
+
+msgid "主要是针对ROS版本下的，因为ROS本身master节点只能够有一个，如果把个人电脑设置为主机，把Viobot2设置为从机的话，设备本身的程序启动会一直寻找主机，导致很多功能不能正常使用。只有在个人电脑正常运行，能够设备稳定通信，而且开启了ROS master的情况下才能使用，限制比较大，现介绍一种方法，能够让你的个人电脑配置了从机之后，在不连接Viobot2的情况下也能够正常使用ROS的功能。"
+msgstr "This applies primarily to the ROS version. Since ROS itself supports only one master node, configuring the PC as master and Viobot2 as client causes programs on the device to keep looking for the master at startup, preventing many functions from working normally. They work only while the PC is running, communication is stable and its ROS master is running. The method below lets the PC use ROS normally even when configured as a client and disconnected from Viobot2."
+
+msgid "这就是multmaster fkie，截图GPT的回答："
+msgstr "This uses multmaster fkie; the screenshot shows GPT's answer:"
+
+msgid "以下教程以ubuntu20.04 + ROS Noetic为例。"
+msgstr "This tutorial uses Ubuntu 20.04 and ROS Noetic."
+
+msgid "设备1为我的虚拟机IP：10.21.0.245，设备2为Viobot IP：10.21.0.208"
+msgstr "Device 1 is the virtual machine at 10.21.0.245; device 2 is Viobot at 10.21.0.208."
+
+msgid "1.分别编译multmaster fkie"
+msgstr "1. Build multmaster fkie on each device"
+
+msgid "(1)首先配置虚拟机环境"
+msgstr "(1) Configure the virtual machine environment first"
+
+msgid "编译multmaster fkie"
+msgstr "Build multmaster fkie"
+
+msgid "(2)编译Viobot2的环境"
+msgstr "(2) Build the Viobot2 environment"
+
+msgid "此步骤需要确保Viobot2的网络配置在一个能够联网的IP段"
+msgstr "For this step, ensure Viobot2 is configured on an IP subnet with internet access."
+
+msgid "2.配置网络环境"
+msgstr "2. Configure the network"
+
+msgid "（1）虚拟机添加host"
+msgstr "(1) Add a host on the virtual machine"
+
+msgid "添加Viobot2的IP和hostname"
+msgstr "Add Viobot2's IP and hostname"
+
+msgid "（2）Viobot2添加host"
+msgstr "(2) Add a host on Viobot2"
+
+msgid "添加虚拟机的IP和hostname"
+msgstr "Add the virtual machine's IP and hostname"
+
+msgid "3.增加网络配置"
+msgstr "3. Add network configuration"
+
+msgid "下面的操作两者都做一遍即可"
+msgstr "Perform the following steps on both devices."
+
+msgid "两边都做完可以测试以下广播是否生效"
+msgstr "After configuring both sides, test whether broadcasting works."
+
+msgid "虚拟机："
+msgstr "Virtual machine:"
+
+msgid "Viobot2："
+msgstr "Viobot2:"
+
+msgid "如果都能够看到彼此的IP即配置完成"
+msgstr "Configuration is complete if each can see the other's IP."
+
+msgid "4.测试multmaster多机通信"
+msgstr "4. Test multmaster communication"
+
+msgid "由于Viobot2设备自启动有一个master节点和传感器的数据读取，所以不需要另外再启动其他节点"
+msgstr "Viobot2 automatically starts a master node and sensor data acquisition, so no additional nodes need to be started."
+
+msgid "虚拟机操作："
+msgstr "On the virtual machine:"
+
+msgid "第一个终端"
+msgstr "First terminal"
+
+msgid "第二个终端"
+msgstr "Second terminal"
+
+msgid "第三个终端"
+msgstr "Third terminal"
+
+msgid "Viobot2操作："
+msgstr "On Viobot2:"
+
+msgid "所有东西都开起来后，就可以在虚拟机端，看到Viobot的话题了。"
+msgstr "Once everything is running, Viobot's topics will be visible on the virtual machine."
+
+msgid "虚拟机新开终端，打开rqt就可以看到画面了。"
+msgstr "Open a new terminal on the virtual machine and launch rqt to view the image."
+
+msgid "mkdir -p mult_master/src\ncd mult_master/src\ngit clone https://github.com/fkie/multimaster_fkie.git multimaster\n#如果git clone下载太慢的话，也可以直接上github下载压缩包下来，拉到虚拟机和Viobot里面解压\n#安装依赖\npip3 install grpcio\npip3 install grpcio-tools \ncd ..\ncatkin build\n#如果catkin build命令报错的话，需要手动安装catkin build\n#sudo apt install python-catkin-tools\n"
+msgstr "mkdir -p mult_master/src\ncd mult_master/src\ngit clone https://github.com/fkie/multimaster_fkie.git multimaster\n#If git clone is too slow, download the archive from GitHub and extract it on the VM and Viobot\n#Install dependencies\npip3 install grpcio\npip3 install grpcio-tools \ncd ..\ncatkin build\n#If catkin build fails, install catkin build manually\n#sudo apt install python-catkin-tools\n"
+
+msgid "mkdir -p mult_master/src\ncd mult_master/src\ngit clone https://github.com/fkie/multimaster_fkie.git multimaster\n#如果git clone下载太慢的话，也可以直接上github下载压缩包下来，拉到虚拟机和Viobot里面解压\nsudo apt update\nsudo apt install python3-pip\npip3 install --upgrade setuptools\npip3 install grpcio  --only-binary :all:\npip3 install grpcio-tools  --only-binary :all:\ncd ..\ncatkin build\n"
+msgstr "mkdir -p mult_master/src\ncd mult_master/src\ngit clone https://github.com/fkie/multimaster_fkie.git multimaster\n#If git clone is too slow, download the archive from GitHub and extract it on the VM and Viobot\nsudo apt update\nsudo apt install python3-pip\npip3 install --upgrade setuptools\npip3 install grpcio  --only-binary :all:\npip3 install grpcio-tools  --only-binary :all:\ncd ..\ncatkin build\n"
+
+msgid "sudo vim /etc/sysctl.conf #shift+g跳转到最后一行，o添加，然后加上下面的两行，保存退出\nnet.ipv4.ip_forward=1 #启用 IP 数据包转发，允许 Linux 系统作为路由器来转发数据包。\nnet.ipv4.icmp_echo_ignore_broadcasts=0 #允许系统响应广播 ICMP 回显请求。\n#回到终端重新启动 procps 服务\nsudo service procps restart"
+msgstr "sudo vim /etc/sysctl.conf #Press Shift+G to jump to the last line, press o, add the following two lines, save and exit\nnet.ipv4.ip_forward=1 #Enable IP packet forwarding so Linux can route packets.\nnet.ipv4.icmp_echo_ignore_broadcasts=0 #Allow the system to respond to broadcast ICMP echo requests.\n#Return to the terminal and restart the procps service\nsudo service procps restart"

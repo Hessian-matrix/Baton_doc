@@ -1,0 +1,112 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Lite 与 Web 配置"
+msgstr "Lite and Web Setup"
+
+msgid "访问控制台"
+msgstr "Access the Console"
+
+msgid "Lite 出厂 IP 为 192.168.1.10。电脑设置同网段地址并确认网络连通后，在浏览器访问："
+msgstr "The Lite factory IP is 192.168.1.10. Set the computer to an address on the same subnet, confirm connectivity, and visit the following in a browser:"
+
+msgid "页面功能"
+msgstr "Page Functions"
+
+msgid "基础连接"
+msgstr "Basic Connection"
+
+msgid "飞控串口默认连接 /dev/ttyS4，波特率默认 921600。两项都必须与飞控 UART 的 MAVLink2 设置一致。同一串口不能同时连接其他设备或被其他应用使用。"
+msgstr "The flight controller serial port defaults to /dev/ttyS4 at 921600 baud. Both must match the flight controller UART MAVLink2 settings. The same port cannot simultaneously connect another device or be used by another application."
+
+msgid "配置融合定位输出"
+msgstr "Configure Fused Localization Output"
+
+msgid "在“算法与 VIO 控制”中填写实际相机安装方向，再按任务设置“里程计输入”："
+msgstr "Under Algorithm and VIO Control (算法与 VIO 控制), enter the actual camera mounting orientation, then set Odometry Input (里程计输入) for the mission:"
+
+msgid "需要本地位姿：填写 fusion_odom，飞控通过外部视觉接口接收融合里程计。"
+msgstr "For local pose, enter fusion_odom; the flight controller receives fused odometry through its external vision interface."
+
+msgid "需要经纬度和对地速度：保留默认的 lla_odom，飞控通过 MAVLink GPS 接收定位。Bridge 生成融合 GPS 消息时还需要同期有效的 D20 定位元数据。"
+msgstr "For latitude, longitude, and ground velocity, retain the default lla_odom; the flight controller receives positioning through MAVLink GPS. Bridge also requires valid contemporaneous D20 positioning metadata to generate fused GPS messages."
+
+msgid "使用 ArduPilot RC 来源切换时，按“飞控配置”模板设置 RC 控制 VIO。使用 PX4 时，应选择 fusion_odom 并在 QGroundControl 中配置 EKF2 外部视觉，不要依赖默认的 GPS_INPUT 链路。"
+msgstr "For ArduPilot RC source switching, configure RC control of VIO using the Flight Controller Setup (飞控配置) template. For PX4, select fusion_odom and configure EKF2 external vision in QGroundControl; do not rely on the default GPS_INPUT link."
+
+msgid "GPS 与 RTK"
+msgstr "GPS and RTK"
+
+msgid "日常安装主要使用“RTK 配置”。RTK 串口默认 /dev/ttyS3，波特率默认 115200，必须与 D20 一致。RTK 功能总开关在正常部署中必须保持开启；开启后 Lite 同时完成 D20 输入、NMEA/外参发布和向飞控转发。"
+msgstr "For normal installation, primarily use RTK Configuration (RTK 配置). The RTK serial port defaults to /dev/ttyS3 at 115200 baud and must match D20. Keep the main RTK switch enabled in normal deployments; Lite then handles D20 input, NMEA/extrinsics publication, and forwarding to the flight controller."
+
+msgid "页面中的示意图给出了左目坐标方向：+X 向右、+Y 向下、+Z 向前。默认零平移不代表已经完成测量。"
+msgstr "The diagram on the page shows left-camera axes: +X right, +Y down, +Z forward. The default zero translation does not mean measurement is complete."
+
+msgid "状态含义"
+msgstr "Status Meanings"
+
+msgid "在“桥接程序状态”的“RTK 转发状态”中检查："
+msgstr "Check RTK Forwarding Status (RTK 转发状态) under Bridge Status (桥接程序状态):"
+
+msgid "“正在转发”只表示 Lite 已向飞控发送定位数据，不表示飞控估计器已经采用。最终结果必须在 Mission Planner 或 QGroundControl 中确认。"
+msgstr "Forwarding (正在转发) only means Lite has sent positioning data to the flight controller, not that its estimator uses it. Confirm the result in Mission Planner or QGroundControl."
+
+msgid "飞控配置"
+msgstr "Flight Controller Setup"
+
+msgid "“飞控配置”用于 ArduPilot/ArduCopter EKF3 接入。模板不负责飞控基础初始化，也不能在串口尚未连通时修正串口协议和波特率。"
+msgstr "Flight Controller Setup (飞控配置) is for ArduPilot/ArduCopter EKF3 integration. The templates do not perform basic flight controller initialization or fix the serial protocol and baud rate before the serial connection works."
+
+msgid "依次选择“EKF3 来源模板”“EKF 来源切换 RC 通道”和“安全模式 RC 通道”，然后执行："
+msgstr "Select EKF3 Source Template (EKF3 来源模板), EKF Source Switch RC Channel (EKF 来源切换 RC 通道), and Safety Mode RC Channel (安全模式 RC 通道), then:"
+
+msgid "“探测当前配置”。"
+msgstr "Select Detect Current Configuration (探测当前配置)."
+
+msgid "检查综合判定与待修改项。"
+msgstr "Review the overall assessment and pending changes."
+
+msgid "保持飞控未解锁，执行“备份并应用配置”。"
+msgstr "Keep the flight controller disarmed and select Backup and Apply Configuration (备份并应用配置)."
+
+msgid "下载修改前和修改后的参数备份。"
+msgstr "Download the parameter backups from before and after the change."
+
+msgid "重启飞控，并点击顶部“重启 Bridge”。"
+msgstr "Restart the flight controller and click Restart Bridge (重启 Bridge) at the top."
+
+msgid "再次探测确认。"
+msgstr "Detect again to confirm."
+
+msgid "选择 RC 通道前，应在 Mission Planner 中确认对应通道未承担飞行模式、返航、急停等关键功能。PX4 当前不使用该模板，应在 QGroundControl 中手动配置。"
+msgstr "Before selecting an RC channel, confirm in Mission Planner that it is not used for critical functions such as flight mode, return-to-home, or emergency stop. PX4 does not currently use this template; configure it manually in QGroundControl."
+
+msgid "保存和生效"
+msgstr "Saving and Applying Changes"
+
+msgid "“校验”检查当前填写内容，但不保存。"
+msgstr "Validate (校验) checks the current entries without saving."
+
+msgid "“保存配置”保存修改，需稍后通过顶部“重启 Bridge”生效。"
+msgstr "Save Configuration (保存配置) saves changes; use Restart Bridge (重启 Bridge) at the top later to apply them."
+
+msgid "“保存并重启”保存修改并立即重启飞控接入功能。"
+msgstr "Save and Restart (保存并重启) saves changes and immediately restarts flight controller integration."
+
+msgid "顶部“重启 Bridge”用于未修改参数时单独重启。"
+msgstr "Restart Bridge (重启 Bridge) at the top independently restarts it when parameters have not changed."
+
+msgid "重启会短暂中断定位转发，操作前应确认飞行器未处于依赖该链路的飞行状态。"
+msgstr "Restarting briefly interrupts positioning forwarding. Before doing so, ensure the aircraft is not flying in a state that depends on this link."
+
+msgid "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>页面或分组</th>\n<th>主要用途</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>桥接程序状态</td>\n<td>查看 RTK 链路状态、定位转发、实时频率和转发延迟</td>\n</tr>\n<tr>\n<td>基础连接</td>\n<td>设置飞控串口与波特率</td>\n</tr>\n<tr>\n<td>算法与 VIO 控制</td>\n<td>设置相机安装方向和融合定位的飞控接口</td>\n</tr>\n<tr>\n<td>GPS 与 RTK</td>\n<td>设置 RTK 输入、串口、波特率和安装外参</td>\n</tr>\n<tr>\n<td>飞控配置</td>\n<td>探测并应用 ArduPilot EKF3 接入模板</td>\n</tr>\n</tbody>\n</table>"
+msgstr "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>Page or section</th>\n<th>Purpose</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Bridge Status (桥接程序状态)</td>\n<td>View RTK link status, positioning forwarding, real-time frequency, and forwarding delay</td>\n</tr>\n<tr>\n<td>Basic Connection (基础连接)</td>\n<td>Set the flight controller serial port and baud rate</td>\n</tr>\n<tr>\n<td>Algorithm and VIO Control (算法与 VIO 控制)</td>\n<td>Set camera mounting orientation and fused localization flight controller interface</td>\n</tr>\n<tr>\n<td>GPS and RTK (GPS 与 RTK)</td>\n<td>Set RTK input, serial port, baud rate, and mounting extrinsics</td>\n</tr>\n<tr>\n<td>Flight Controller Setup (飞控配置)</td>\n<td>Detect and apply ArduPilot EKF3 integration templates</td>\n</tr>\n</tbody>\n</table>"
+
+msgid "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>Web 项</th>\n<th>产品基线</th>\n<th>说明</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>RTK 串口</td>\n<td><code>/dev/ttyS3</code></td>\n<td>D20 连接的串口</td>\n</tr>\n<tr>\n<td>RTK 波特率</td>\n<td><code>115200</code></td>\n<td>必须与 D20 一致</td>\n</tr>\n<tr>\n<td>外参平移 X/Y/Z</td>\n<td>实测值</td>\n<td>D20 定位参考点相对左目的位置，单位为米</td>\n</tr>\n<tr>\n<td>外参四元数 W/X/Y/Z</td>\n<td><code>1/0/0/0</code></td>\n<td>D20 相对左目的姿态，顺序为 WXYZ</td>\n</tr>\n</tbody>\n</table>"
+msgstr "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>Web field</th>\n<th>Product baseline</th>\n<th>Notes</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>RTK Serial Port (RTK 串口)</td>\n<td><code>/dev/ttyS3</code></td>\n<td>Port connected to D20</td>\n</tr>\n<tr>\n<td>RTK Baud Rate (RTK 波特率)</td>\n<td><code>115200</code></td>\n<td>Must match D20</td>\n</tr>\n<tr>\n<td>Extrinsic Translation X/Y/Z (外参平移 X/Y/Z)</td>\n<td>Measured values</td>\n<td>D20 positioning reference point relative to the left camera, in meters</td>\n</tr>\n<tr>\n<td>Extrinsic Quaternion W/X/Y/Z (外参四元数 W/X/Y/Z)</td>\n<td><code>1/0/0/0</code></td>\n<td>D20 attitude relative to the left camera, in WXYZ order</td>\n</tr>\n</tbody>\n</table>"
+
+msgid "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>状态项</th>\n<th>通过条件</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>RTK 功能开关</td>\n<td>显示开启</td>\n</tr>\n<tr>\n<td>RTK 串口输入</td>\n<td>显示已连接且持续有数据</td>\n</tr>\n<tr>\n<td>NMEA 发布</td>\n<td>D20 开启 NMEA 输出时显示正常</td>\n</tr>\n<tr>\n<td>外参发布</td>\n<td>显示正常</td>\n</tr>\n<tr>\n<td>GPS 转发</td>\n<td>显示正在转发</td>\n</tr>\n<tr>\n<td>实时频率</td>\n<td>与 D20 实际定位输出频率接近</td>\n</tr>\n<tr>\n<td>转发延迟</td>\n<td>数值稳定，无持续增长</td>\n</tr>\n</tbody>\n</table>"
+msgstr "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>Status</th>\n<th>Pass condition</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>RTK Switch (RTK 功能开关)</td>\n<td>Shows enabled</td>\n</tr>\n<tr>\n<td>RTK Serial Input (RTK 串口输入)</td>\n<td>Shows connected with continuous data</td>\n</tr>\n<tr>\n<td>NMEA Publication (NMEA 发布)</td>\n<td>Shows normal when D20 NMEA output is enabled</td>\n</tr>\n<tr>\n<td>Extrinsics Publication (外参发布)</td>\n<td>Shows normal</td>\n</tr>\n<tr>\n<td>GPS Forwarding (GPS 转发)</td>\n<td>Shows forwarding</td>\n</tr>\n<tr>\n<td>Real-time Frequency (实时频率)</td>\n<td>Close to the actual D20 positioning output rate</td>\n</tr>\n<tr>\n<td>Forwarding Delay (转发延迟)</td>\n<td>Stable, without continuous increase</td>\n</tr>\n</tbody>\n</table>"

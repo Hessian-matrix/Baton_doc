@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Viobot2-Lite"
+msgstr "Viobot2-Lite"
+
+msgid "硬件总览"
+msgstr "Hardware overview"
+
+msgid "硬件配置"
+msgstr "Hardware specifications"
+
+msgid "双目鱼眼相机：164.7°  640x480"
+msgstr "Stereo fisheye cameras: 164.7°  640x480"
+
+msgid "imu: 200hz 硬件同步触发相机取图"
+msgstr "IMU: 200 Hz, hardware-synchronized camera triggering"
+
+msgid "算力平台：RK3588 4+32G"
+msgstr "Computing platform: RK3588 4+32G"
+
+msgid "viobot2 lite的外设总览如下："
+msgstr "The VIObot2 Lite peripherals are shown below:"
+
+msgid "需要注意："
+msgstr "Important:"
+
+msgid "<font color='#FF0000'> ttyS4目前硬件有已知的硬件缺陷： ttyS4的串口不可接入外部5v电源，只可作为输出，建议只接入GND、TX、RX三根线，如果外部有5V输入的情况下一定会导致硬件电路损坏。</font>"
+msgstr "<font color='#FF0000'> ttyS4 has a known hardware defect: do not connect an external 5 V supply to its serial port; it may only be used as an output. Connect only GND, TX and RX. An external 5 V input will damage the hardware circuit.</font>"
+
+msgid "ttyS3的5v输出具有200毫安限流，无法驱动大功率设备"
+msgstr "The ttyS3 5 V output is limited to 200 mA and cannot drive high-power devices."
+
+msgid "type-c接口无法为Lite进行供电，供电需要接xt30，注意正负极"
+msgstr "The Type-C port cannot power Lite. Supply power through XT30, observing polarity."
+
+msgid "开机使用"
+msgstr "Powering on and using the device"
+
+msgid "现在Lite和Viobot2都可以支持ros1、ros2，但是不同ros版本的ip是不一样的。"
+msgstr "Lite and VIObot2 both support ROS1 and ROS2, but their IP addresses differ by ROS version."
+
+msgid "windows连接上位机使用(ros2为例)"
+msgstr "Connecting the host application on Windows (ROS2 example)"
+
+msgid "正确按照xt30母口上标注的正负极接好12v电源，通电之后可从ttyS4的接口上亮起红灯；"
+msgstr "Connect a 12 V supply according to the polarity marked on the female XT30 connector. Once powered, a red light comes on at the ttyS4 port."
+
+msgid "type-c数据线连接到windows电脑上，可能在windows上的网络连接上找不到虚拟网卡，需要进入到设备管理器中有一个Android ADB的设备需要更改驱动程序，更改驱动程序之后在网络连接这里即出现了一个Remote NDIS based Internet Sharing Device的网卡设备，lite设备的固定ip是192.168.100.10，所以在设置本机的ip是只要和lite的ip不同即可，这里设置成192.168.100.12，按照以下步骤设置好固定ip即可。"
+msgstr "Connect a Type-C data cable to the Windows computer. If the virtual network adapter does not appear under Network Connections, change the driver for the Android ADB device in Device Manager. A Remote NDIS based Internet Sharing Device adapter should then appear. Lite's static IP is 192.168.100.10, so assign the computer a different address; this example uses 192.168.100.12. Follow the steps below to set the static IP."
+
+msgid "设置完ip之后，电脑端能ping通lite的ip地址，之后可使用上位机连接"
+msgstr "After setting the IP, verify that the computer can ping Lite, then connect using the host application."
+
+msgid "使用上位机的使用方式和使用viobot2的方式一样。"
+msgstr "The host application is used in the same way as with VIObot2."
+
+msgid "Linux多机通讯使用(ros2为例)"
+msgstr "Linux multi-host communication (ROS2 example)"
+
+msgid "ros1请参考Viobot2的主从机通讯"
+msgstr "For ROS1, see VIObot2 master-client communication."
+
+msgid "这里演示以ubuntu20为例"
+msgstr "This example uses Ubuntu 20."
+
+msgid "首先连接了ubuntu20之后首先需要配置固定ip，具体配置方式可自行搜索，目的是Ubuntu20和Lite之间的网络是互通的,以下是手动设置ip，并确保可以ping通"
+msgstr "After connecting Ubuntu 20, configure a static IP. Find the appropriate configuration method for your system; the goal is network connectivity between Ubuntu 20 and Lite. The following example sets the IP manually and checks that ping works."
+
+msgid "Lite启动之后ros2的ROS_DOMAIN_ID默认为0，所以默认在按照好ros2的ubuntu20的系统中就可以看到Lite中的话题列表了。"
+msgstr "After Lite starts, its ROS2 ROS_DOMAIN_ID defaults to 0. An Ubuntu 20 system with ROS2 installed can therefore see Lite's topic list by default."
+
+msgid "之后的一些使用上就和ros2的使用方式一致了，需要注意的是lite的usb虚拟网卡无法连接网络，我们在lite里面已经内置了常用的一些ros2软件包，算法的输出可通过usb接收Lite发布的话题形式，也可以自由开发一套通过串口输出位姿的程序。"
+msgstr "Subsequent operation follows the normal ROS2 workflow. Note that Lite's USB virtual network interface cannot access the internet. Common ROS2 packages are already installed on Lite. Algorithm outputs can be received over USB as topics published by Lite, or you can develop a program to output poses over a serial port."
+
+msgid "三维尺寸"
+msgstr "Dimensions"
+
+msgid "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>ros版本</th>\n<th>ip</th>\n<th>登录用户</th>\n<th>登录密码</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>ros1</td>\n<td>192.168.1.10</td>\n<td>PRR</td>\n<td>PRR</td>\n</tr>\n<tr>\n<td>ros2</td>\n<td>192.168.100.10</td>\n<td>PRR</td>\n<td>PRR</td>\n</tr>\n</tbody>\n</table>"
+msgstr "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>ROS version</th>\n<th>ip</th>\n<th>Login user</th>\n<th>Login password</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>ros1</td>\n<td>192.168.1.10</td>\n<td>PRR</td>\n<td>PRR</td>\n</tr>\n<tr>\n<td>ros2</td>\n<td>192.168.100.10</td>\n<td>PRR</td>\n<td>PRR</td>\n</tr>\n</tbody>\n</table>"

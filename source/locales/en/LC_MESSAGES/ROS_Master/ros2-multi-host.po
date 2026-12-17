@@ -1,0 +1,70 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "ROS2多机通信"
+msgstr "ROS2 multi-host communication"
+
+msgid "本页面适用与ROS2（Viobot2设备里已经预装了ros2 humble ubuntu22.04）版本，本文只演示ros2和ros2之间的多机通讯方式，这里用另一台安装了ros2 galatic的x86电脑做演示，对于需要ros1和ros2之间通讯的需要自行查阅相关资料。"
+msgstr "This page applies to ROS2 (Viobot2 comes with ROS2 Humble on Ubuntu 22.04). It demonstrates communication between ROS2 hosts using an x86 computer with ROS2 Galactic. For communication between ROS1 and ROS2, consult the relevant documentation separately."
+
+msgid "网络连接"
+msgstr "Network connection"
+
+msgid "将x86的电脑还有Vibot2连接在同一局域网下，确保同一网段并且能够互相ping通，如这里X86电脑的ip是10.21.12.133,设备的ip是10.21.12.182。两者的ip可通过ifconfig查看。"
+msgstr "Connect the x86 computer and Vibot2 to the same LAN and subnet and ensure they can ping each other. In this example the x86 IP is 10.21.12.133 and the device IP is 10.21.12.182. Use ifconfig to check both addresses."
+
+msgid "配置多机通讯"
+msgstr "Configure multi-host communication"
+
+msgid "ros2版本的Viobot2连接上位机，按照以下步骤设置ros2 ROS_DOMAIN_ID,这里设置为37，DOMAIN_ID只要符合ros2的定义范围可以（0~232）；也可以在/home/PRR/.bashrc文件的末尾用export设置，如：export ROS_DOMAIN_ID=37,注意Viobot2设置完成之后需要重启设备生效，X86电脑在~/.bashrc设置完成后需要重新source一下~/.bashrc生效。"
+msgstr "Connect the ROS2 version of Viobot2 to the host application and set ROS_DOMAIN_ID as shown below. This example uses 37; DOMAIN_ID may be any value in the ROS2-defined range (0–232). Alternatively, export it at the end of /home/PRR/.bashrc, for example: export ROS_DOMAIN_ID=37. Restart Viobot2 after changing the setting; on the x86 computer, source ~/.bashrc again after editing it."
+
+msgid "两边都配置完成之后，在x86的终端中运行ros2 topic list即可看到Viobot2中的话题列表了，然后开个rqt订阅一下Viobot2相机的左目图像，能正常显示出来证明两台ros2之间成功建立了通讯。"
+msgstr "After configuring both sides, run ros2 topic list in an x86 terminal to see Viobot2's topics. Open rqt and subscribe to the left camera image; a correctly displayed image confirms communication between the two ROS2 hosts."
+
+msgid "ROS2话题控制stereo3"
+msgstr "Controlling stereo3 with ROS2 topics"
+
+msgid "环境介绍"
+msgstr "Environment"
+
+msgid "1）viobot2 ros2 humble  ip:192.168.1.100 2）ubuntu20电脑 x86 galatic ip: 192.168.1.103"
+msgstr "1) Viobot2 ROS2 Humble, IP: 192.168.1.100 2) Ubuntu 20 x86 computer, Galactic, IP: 192.168.1.103"
+
+msgid "预先准备：需要进行ros2多机通讯的电脑上先编译ros2_msg,设置正确两者的固定IP,需要使用相同的ip网段，双方电脑可以互相ping通 alt text"
+msgstr "Preparation: build ros2_msg on the computer used for ROS2 multi-host communication. Set the correct static IP addresses on the same subnet and verify that both computers can ping each other. Image: network configuration."
+
+msgid "alt text"
+msgstr "ROS2 multi-host configuration"
+
+msgid "之后source ros2_msg的环境, viobot2和ubuntu20电脑设置一样的ROS_DOMAIN_ID环境变量，然后在ubuntu20电脑上可以看到viobot2上的话题列表了。"
+msgstr "Then source the ros2_msg environment and set the same ROS_DOMAIN_ID environment variable on Viobot2 and the Ubuntu 20 computer. The Viobot2 topic list will then be visible on Ubuntu 20."
+
+msgid "cloneros2_msg 编译安装；"
+msgstr "Clone, build and install ros2_msg;"
+
+msgid "ubuntu20中在~/.bashrc中添加export ROS_DOMAIN_ID=182，viobot2的DOMAIN_ID可在ui上设置，或者编辑/home/PRR/.bashrc文件： alt text"
+msgstr "On Ubuntu 20, add export ROS_DOMAIN_ID=182 to ~/.bashrc. Set Viobot2's DOMAIN_ID in the UI or edit /home/PRR/.bashrc: image: domain configuration."
+
+msgid "source [your_ros2_msg_path]/install/setup.bash;"
+msgstr "source [your_ros2_msg_path]/install/setup.bash;"
+
+msgid "ros2 topic list 查看 alt text"
+msgstr "View the list with ros2 topic list. Image: topic list."
+
+msgid "话题控制算法启停"
+msgstr "Start and stop the algorithm through topics"
+
+msgid "ubuntu20电脑发布： 开启stereo3"
+msgstr "Publish from Ubuntu 20: start stereo3"
+
+msgid "停止stereo3"
+msgstr "Stop stereo3"
+
+msgid "重启stereo3"
+msgstr "Restart stereo3"
+
+msgid "在ubuntu20中用话题启动stereo3"
+msgstr "Start stereo3 using a topic on Ubuntu 20"

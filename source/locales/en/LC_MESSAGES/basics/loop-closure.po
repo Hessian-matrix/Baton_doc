@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "回环使用"
+msgstr "Loop closure"
+
+msgid "Viobot2回环是使用词袋匹配的方式，当新的关键帧能够匹配词袋里面记录过的关键帧时，触发回环，将设备的当前位姿拉到历史位姿。"
+msgstr "VIObot2 uses bag-of-words matching for loop closure. When a new keyframe matches a previously recorded keyframe, loop closure is triggered and the current pose is pulled toward the historical pose."
+
+msgid "一.上位机操作"
+msgstr "1. Host application operation"
+
+msgid "1.词袋使用方法"
+msgstr "1. Using a bag of words"
+
+msgid "连接上设备，先停止算法。"
+msgstr "Connect to the device and stop the algorithm first."
+
+msgid "UI上点 设置 选到 loop 选项卡 勾选“开启回环/重定位”，注意不要勾选“加载地图”"
+msgstr "In the UI, click Settings (设置), select the loop tab and check Enable loop closure/relocalization (开启回环/重定位). Do not check Load map (加载地图)."
+
+msgid "2.记录词袋"
+msgstr "2. Record a bag of words"
+
+msgid "注意“加载地图”的勾不要勾上，勾上表示加载之前的词袋地图。"
+msgstr "Leave Load map (加载地图) unchecked; checking it loads the previous bag-of-words map."
+
+msgid "注意将重定位文件路径 设置为自己想要保存的路径（设备上，不是用户电脑）"
+msgstr "Set the relocalization file path to the desired save location on the device, not on the user's computer."
+
+msgid "因为需要识别关键帧，所以词袋记录是自动的。需要勾选“开启回环/重定位”，点击确定，再启动算法，就会在算法运行的过程中自动记录关键帧。"
+msgstr "Bag-of-words recording is automatic because keyframes must be identified. Check Enable loop closure/relocalization (开启回环/重定位), click Confirm (确定), then start the algorithm. Keyframes are recorded automatically while it runs."
+
+msgid "当做完了需要录制词袋地图的环境后，点击Viobot-UI的“保存BOW”就可以把词袋地图保存到指定的路径下了。"
+msgstr "After traversing the environment to be recorded, click Save BOW (保存BOW) in Viobot-UI to save the bag-of-words map to the specified path."
+
+msgid "3.加载词袋信息"
+msgstr "3. Load bag-of-words data"
+
+msgid "关闭算法"
+msgstr "Stop the algorithm"
+
+msgid "将配置 开启回环/重定位 的勾取消。"
+msgstr "Uncheck Enable loop closure/relocalization (开启回环/重定位)."
+
+msgid "启动算法，会自动加载保存在 重定位文件路径 的词袋地图，当新的关键帧能够匹配上词袋里面的关键帧时，则会触发回环。"
+msgstr "Start the algorithm. It automatically loads the bag-of-words map from the relocalization file path; loop closure is triggered when a new keyframe matches a keyframe in the bag of words."
+
+msgid "二.ROS操作"
+msgstr "2. ROS operation"
+
+msgid "1.修改配置文件"
+msgstr "1. Edit the configuration file"
+
+msgid "修改设备里面的\"/root/Baton/install/share/baton/config/sys.yaml\"这个文件："
+msgstr "Edit the file \"/root/Baton/install/share/baton/config/sys.yaml\" on the device:"
+
+msgid "add_keyframe_mode为1则是自动添加关键帧，0则为手动添加关键帧。修改文件并保存即可。"
+msgstr "Set add_keyframe_mode to 1 to add keyframes automatically or 0 to add them manually. Save the file."
+
+msgid "开启算法，记录词袋地图。自动添加关键帧模式下也能够手动继续添加关键帧。"
+msgstr "Start the algorithm and record a bag-of-words map. Keyframes can still be added manually in automatic mode."
+
+msgid "当记录的词袋足够了之后,开启我们的pr_loop_action_demo的程序，输入数字2即可保存。"
+msgstr "Once enough bag-of-words data has been recorded, start pr_loop_action_demo and enter 2 to save it."
+
+msgid "当你没有停止算法或者重启算法的时候，再次添加关键帧或者保存词袋都是再原有的词袋地图上面继续添加的。"
+msgstr "If the algorithm has not been stopped or restarted, adding keyframes or saving the bag of words continues from the existing map."
+
+msgid "3.加载词袋"
+msgstr "3. Load the bag of words"
+
+msgid "停止算法。"
+msgstr "Stop the algorithm."
+
+msgid "将load_previous_pose_graph改为true，保存文件。"
+msgstr "Set load_previous_pose_graph to true and save the file."
+
+msgid "启动算法会自动加载保存在pose_graph_save_path的词袋地图，当新的关键帧能够匹配上词袋里面的关键帧时，则会触发回环。"
+msgstr "Starting the algorithm automatically loads the bag-of-words map from pose_graph_save_path. Loop closure is triggered when a new keyframe matches one in the bag of words."
+
+msgid "ROS2通过命令行发送action"
+msgstr "Send an action from the ROS2 command line"
+
+msgid "三.回环触发"
+msgstr "3. Loop closure triggering"
+
+msgid "保存了BOW后，勾选了加载词袋地图的选项，启动算法，会自动加载保存在 保存词袋地图的路径 的词袋地图，当新的关键帧能够匹配上词袋里面的关键帧时，则会触发回环，将当前位姿拉到回环记录的位姿去，要注意的是，这个过程不是一次拉到位的，就是它有可能是多次回环之后才会被拉到回环的历史位姿。"
+msgstr "After saving the BOW, select the option to load the bag-of-words map and start the algorithm. It automatically loads the map from its save path. When a new keyframe matches one in the bag of words, loop closure pulls the current pose toward the recorded pose. This correction may take multiple loop closures rather than happening all at once."

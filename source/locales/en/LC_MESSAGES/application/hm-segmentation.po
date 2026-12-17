@@ -1,0 +1,35 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024, hessian
+# This file is distributed under the same license as the Viobot2用户手册 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Viobot2用户手册 \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:40+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/hm-segmentation.md:1
+msgid "Viobot2语义分割"
+msgstr "Viobot2 semantic segmentation"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/hm-segmentation.md:3
+msgid "语义分割是计算机视觉领域的核心技术之一，旨在为图像中的每个像素分配语义类别标签（如：人、草地、天空），从而实现像素级的场景理解。其核心原理是通过深度学习模型提取图像特征，并对每个像素进行分类，最终输出覆盖全图的语义分割掩膜。与目标检测不同，语义分割不区分同类物体的不同实例，仅关注像素的语义类别。目前，语义分割广泛应用与无人车驾驶、自主机器人等领域。"
+msgstr "Semantic segmentation is a core computer vision technique that assigns a semantic class label (such as person, grass, or sky) to every pixel in an image, enabling pixel-level scene understanding. A deep learning model extracts image features and classifies each pixel to produce a segmentation mask covering the image. Unlike object detection, semantic segmentation does not distinguish separate instances of the same class; it only identifies each pixel’s semantic class. It is widely used in autonomous vehicles, autonomous robots, and other applications."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/hm-segmentation.md:8
+msgid "语义分割是一个非常吃算力的一个计算任务，在嵌入式低功耗设备上想要低延迟、高分辨率地运行语义分割通常需要进行特定的硬件加速，如通过NPU加速处理。Viobot2也是通过这条路线实现的。"
+msgstr "Semantic segmentation is computationally demanding. Low-latency, high-resolution inference on low-power embedded devices usually requires dedicated hardware acceleration, such as an NPU. Viobot2 uses this approach."
+
+msgid "<center style=\"font-size:14px;color:#C0C0C0;\">图1.viobot草地分割</center> "
+msgstr "<center style=\"font-size:14px;color:#C0C0C0;\">Figure 1. Viobot grass segmentation</center> "
+
+msgid "<center style=\"font-size:14px;color:#C0C0C0;\">图2.viobot连续帧的草地分割效果</center> "
+msgstr "<center style=\"font-size:14px;color:#C0C0C0;\">Figure 2. Viobot grass segmentation over consecutive frames</center> "

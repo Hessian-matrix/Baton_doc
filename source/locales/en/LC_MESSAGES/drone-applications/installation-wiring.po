@@ -1,0 +1,106 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "安装与接线"
+msgstr "Installation and Wiring"
+
+msgid "上电前安全检查"
+msgstr "Safety Checks Before Power-Up"
+
+msgid "危险： 所有接线必须在 Lite、D20 和飞控断电时完成。先按连接器视角核对 Pin 定义，再核对电压和线序，不得仅按线色判断。"
+msgstr "Danger: Complete all wiring with Lite, D20, and the flight controller powered off. First check pin assignments from the connector's perspective, then verify voltage and wire order. Never rely on wire color alone."
+
+msgid "D20 供电为 5 V，UART/PPS 信号为 3.3 V，禁止将 5 V 接入 TX、RX 或 PPS。"
+msgstr "D20 uses a 5 V supply and 3.3 V UART/PPS signals. Never connect 5 V to TX, RX, or PPS."
+
+msgid "Lite、D20 和飞控之间必须可靠共地。"
+msgstr "Lite, D20, and the flight controller must share a reliable ground."
+
+msgid "UART 的 TX 与 RX 必须交叉连接。"
+msgstr "UART TX and RX must be cross-connected."
+
+msgid "飞控连接 Lite 时只连接 GND、TX、RX，禁止向 Lite 串口接入外部 5 V。"
+msgstr "Connect only GND, TX, and RX between the flight controller and Lite. Never connect external 5 V to the Lite serial port."
+
+msgid "推荐连接关系"
+msgstr "Recommended Connections"
+
+msgid "D20 到 Lite"
+msgstr "D20 to Lite"
+
+msgid "推荐串口设置为 115200 bps、8N1、无流控。在 Web 的“RTK 波特率”中填写与 D20 相同的值。"
+msgstr "The recommended serial settings are 115200 bps, 8N1, and no flow control. Set the web console's RTK Baud Rate (RTK 波特率) to the same value as D20."
+
+msgid "Lite 到飞控"
+msgstr "Lite to Flight Controller"
+
+msgid "飞控对应 UART 配置为 MAVLink2、921600 bps。Web 的“串口波特率”必须与飞控一致。"
+msgstr "Configure the corresponding flight controller UART for MAVLink2 at 921600 bps. The web console's Serial Baud Rate (串口波特率) must match the flight controller."
+
+msgid "定位数据链路"
+msgstr "Localization Data Path"
+
+msgid "D20 的定位观测经 ttyS3 进入 Lite，与双目视觉定位融合；融合结果经 ttyS4 发送至飞控。两种融合输出共用这套接线。"
+msgstr "D20 positioning observations enter Lite through ttyS3 and are fused with stereo visual localization; the fused result is sent to the flight controller through ttyS4. Both fused outputs use the same wiring."
+
+msgid "VIObot2 Lite 安装方向"
+msgstr "VIObot2 Lite Mounting Orientation"
+
+msgid "产品推荐 Type-C 朝向机头 安装，并在 Web 的“相机安装方向”中选择相同方向。安装后确认："
+msgstr "Mount the device with the Type-C connector facing the aircraft nose, and select the same orientation under Camera Mounting Orientation (相机安装方向) in the web console. After installation, confirm:"
+
+msgid "左右目无遮挡，镜头清洁。"
+msgstr "Both cameras are unobstructed and their lenses are clean."
+
+msgid "支架牢固，不会因机体振动松动或明显共振。"
+msgstr "The mount is secure and will not loosen or resonate noticeably from aircraft vibration."
+
+msgid "相机方向与机头方向的关系清晰并记录实际安装方向。"
+msgstr "The camera orientation relative to the nose is clear and the actual orientation is recorded."
+
+msgid "RTK D20 安装"
+msgstr "RTK D20 Installation"
+
+msgid "安装在天空视野开阔的位置，减少机臂、桨叶、碳板和电池遮挡。"
+msgstr "Mount it with a clear view of the sky, minimizing obstruction by arms, propellers, carbon plates, and batteries."
+
+msgid "远离电机、电调、大电流电源线和强电磁干扰源。"
+msgstr "Keep it away from motors, ESCs, high-current power cables, and strong electromagnetic interference."
+
+msgid "固定天线和线缆，避免飞行中松动。"
+msgstr "Secure the antenna and cables so they cannot loosen in flight."
+
+msgid "记录 D20 定位参考点相对 Lite 左目相机原点的位置。"
+msgstr "Record the position of the D20 positioning reference point relative to the Lite left-camera origin."
+
+msgid "RTK 外参坐标"
+msgstr "RTK Extrinsic Coordinates"
+
+msgid "Web 的“RTK 配置”提供外参示意图。外参以左目相机为参考，坐标方向为："
+msgstr "RTK Configuration (RTK 配置) in the web console provides an extrinsics diagram. The left camera is the reference, with axes:"
+
+msgid "+X：从相机后方朝镜头方向观察时向右。"
+msgstr "+X: right when looking from behind the camera toward the lens."
+
+msgid "+Y：向下。"
+msgstr "+Y: down."
+
+msgid "+Z：沿镜头方向向前。"
+msgstr "+Z: forward along the lens direction."
+
+msgid "“外参平移 X/Y/Z”单位为米，表示从左目原点到 RTK 定位参考点的平移。“外参四元数 W/X/Y/Z”采用 WXYZ 顺序；常规同向安装保持单位四元数。"
+msgstr "Extrinsic Translation X/Y/Z (外参平移 X/Y/Z), in meters, is the translation from the left-camera origin to the RTK positioning reference point. Extrinsic Quaternion W/X/Y/Z (外参四元数 W/X/Y/Z) uses WXYZ order; retain the identity quaternion for a standard same-direction installation."
+
+msgid "默认零平移只表示尚未填写测量值，不代表已经完成外参测量。飞控的天线位置参数通常采用机体前、右、下坐标，不能直接复制 Web 中的数值。"
+msgstr "The default zero translation only means measurements have not been entered; it does not mean extrinsics have been measured. Flight controller antenna position parameters usually use body forward, right, and down coordinates, so do not copy the web values directly."
+
+msgid "RTK 外参示意图"
+msgstr "RTK extrinsics diagram"
+
+msgid "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>D20</th>\n<th>VIObot2 Lite</th>\n<th>说明</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>TX（3.3 V）</td>\n<td><code>ttyS3 RX</code></td>\n<td>必须连接</td>\n</tr>\n<tr>\n<td>RX（3.3 V）</td>\n<td><code>ttyS3 TX</code></td>\n<td>必须连接</td>\n</tr>\n<tr>\n<td>PPS</td>\n<td><code>PPS</code></td>\n<td>秒脉冲信号</td>\n</tr>\n<tr>\n<td>GND</td>\n<td><code>GND</code></td>\n<td>必须共地</td>\n</tr>\n<tr>\n<td>5 V</td>\n<td><code>5V</code></td>\n<td>按 D20 供电要求连接</td>\n</tr>\n</tbody>\n</table>"
+msgstr "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>D20</th>\n<th>VIObot2 Lite</th>\n<th>Notes</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>TX (3.3 V)</td>\n<td><code>ttyS3 RX</code></td>\n<td>Required</td>\n</tr>\n<tr>\n<td>RX (3.3 V)</td>\n<td><code>ttyS3 TX</code></td>\n<td>Required</td>\n</tr>\n<tr>\n<td>PPS</td>\n<td><code>PPS</code></td>\n<td>Pulse-per-second signal</td>\n</tr>\n<tr>\n<td>GND</td>\n<td><code>GND</code></td>\n<td>Common ground required</td>\n</tr>\n<tr>\n<td>5 V</td>\n<td><code>5V</code></td>\n<td>Connect according to D20 power requirements</td>\n</tr>\n</tbody>\n</table>"
+
+msgid "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>VIObot2 Lite</th>\n<th>飞控 MAVLink UART</th>\n<th>说明</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>ttyS4 TX</code></td>\n<td>RX</td>\n<td>数据发送</td>\n</tr>\n<tr>\n<td><code>ttyS4 RX</code></td>\n<td>TX</td>\n<td>双向状态与控制通信</td>\n</tr>\n<tr>\n<td><code>ttyS4 GND</code></td>\n<td>GND</td>\n<td>必须共地</td>\n</tr>\n<tr>\n<td>5 V</td>\n<td>不连接</td>\n<td>禁止反向供电</td>\n</tr>\n</tbody>\n</table>"
+msgstr "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>VIObot2 Lite</th>\n<th>Flight controller MAVLink UART</th>\n<th>Notes</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>ttyS4 TX</code></td>\n<td>RX</td>\n<td>Data transmission</td>\n</tr>\n<tr>\n<td><code>ttyS4 RX</code></td>\n<td>TX</td>\n<td>Bidirectional status and control communication</td>\n</tr>\n<tr>\n<td><code>ttyS4 GND</code></td>\n<td>GND</td>\n<td>Common ground required</td>\n</tr>\n<tr>\n<td>5 V</td>\n<td>Not connected</td>\n<td>Do not backfeed power</td>\n</tr>\n</tbody>\n</table>"

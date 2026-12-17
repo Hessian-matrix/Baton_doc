@@ -1,0 +1,76 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "GNSS模块使用"
+msgstr "Using the GNSS module"
+
+msgid "预先到hessian-matrix官网把最新的客户端和更新包都下下来，更新一遍。"
+msgstr "First download the latest client and update package from the Hessian Matrix website and update the device."
+
+msgid "一.开启GNSS模块数据接收"
+msgstr "1. Enable GNSS module data reception"
+
+msgid "正确连接好设备后，点击上位机的设置按键,选择gnss选项卡："
+msgstr "After connecting the device, click Settings (设置) in the host application and select the gnss tab:"
+
+msgid "如果GNSS前面的勾选是已经选上了，即已经开启了GNSS模块的数据接收，一般在室内是搜不到卫星信号的，所以显示的当前观测卫星数为0；"
+msgstr "If GNSS is already checked, GNSS data reception is enabled. Satellite signals are generally unavailable indoors, so the current observed satellite count is shown as 0."
+
+msgid "如果GNSS勾选没有勾选，则勾上再点击确认，为了确保模块正常工作，需要手动重启一下设备，以重新加载模块驱动。"
+msgstr "If GNSS is unchecked, check it and click Confirm (确认). To ensure the module works correctly, manually restart the device to reload its driver."
+
+msgid "二.确认当前模块工作状态"
+msgstr "2. Check module status"
+
+msgid "我们需要把GNSS模块的天线接上，然后把天线主体放置在能够搜到卫星的位置，尽量不要贴近金属物件或者电磁干扰大的地方。设置页面会刷新当前搜索到的卫星数，显示为当前观测卫星数。如果显示为0，则有可能是天线与模块连接有问题，请确认两者的连接状态。"
+msgstr "Connect the GNSS antenna and place it where it can receive satellites, away from metal objects and strong electromagnetic interference. The settings page updates the current observed satellite count. If it shows 0, check the connection between the antenna and module."
+
+msgid "image-20250415145206850"
+msgstr "GNSS satellite display"
+
+msgid "点击上图中的“显示GNSS”按钮之后会显示卫星质量更详细的的信息： 左侧的折线图绘制的是可见卫星数、可用卫星数、使用卫星数的折线图；"
+msgstr "Click Show GNSS (显示GNSS) above for more detailed satellite quality information. The line graph on the left shows the numbers of visible, available and used satellites."
+
+msgid "中间的是卫星的天顶图，将可用卫星的方位角和高度角将其画在以观测位置为中心的天顶图上；"
+msgstr "The middle sky plot shows available satellites by azimuth and elevation, centered on the observation position."
+
+msgid "右侧的是每一颗可用卫星(灰白色)和使用卫星(蓝色)的信噪比的柱状图；"
+msgstr "The bar chart on the right shows the signal-to-noise ratio of each available satellite (gray-white) and used satellite (blue)."
+
+msgid "注：未开启算法时，由于还没有使用卫星来计算位姿，所以当前可用卫星数会是-1，信噪比为-1。为了避免信号干扰，天线与主板的距离需要大于20cm。在室外场景，信噪比需要>35。"
+msgstr "Note: before the algorithm starts, satellites are not yet used to calculate the pose, so the current available satellite count and signal-to-noise ratio are -1. Keep the antenna more than 20 cm from the mainboard to avoid interference. Outdoors, the signal-to-noise ratio must be >35."
+
+msgid "三.配置天线外参"
+msgstr "3. Configure antenna extrinsics"
+
+msgid "设置页面上有外参配置的输入框，根据我们当前天线放置位置与相机模组之间的距离来设置。可以通过手工测量来赋值，单位为M。以相机模组朝前作为参考，X的正方向为相机模组的左方，Y的正方向为相机模组下方，Z的正方向为相机模组的正后方。如下图："
+msgstr "Enter the antenna extrinsics on the settings page based on the distance between the antenna and camera module. The values can be measured manually, in meters. With the camera module facing forward, positive X points left, positive Y points down, and positive Z points directly behind the camera module, as shown below:"
+
+msgid "输入好外参后，点击确定即可设置成功。"
+msgstr "After entering the extrinsics, click Confirm (确定) to apply them."
+
+msgid "四.算法测试"
+msgstr "4. Test the algorithm"
+
+msgid "设置好外参后，开启stereo3算法，算法就进入到GVIO模式了。设置页面下的当前可用卫星数会实时更新，当可用卫星数大于12时，GNSS数据良好，会用于与VIO融合，使得输出更加精准和鲁棒。"
+msgstr "After setting the extrinsics, start stereo3 to enter GVIO mode. The current available satellite count on the settings page updates in real time. When it exceeds 12, GNSS data is good and is fused with VIO for more accurate and robust output."
+
+msgid "gnss"
+msgstr "GNSS"
+
+msgid "我们在使用的过程中也需要注意一下当前运行的场景的可观测卫星数和当前可用卫星数，确保GVIO的良好运行，卫星数不够时，GVIO会退回到VIO模式计算，不影响VIO模式的正常使用。"
+msgstr "Monitor the observable and available satellite counts in the current environment to ensure good GVIO operation. If there are too few satellites, GVIO falls back to VIO without affecting normal VIO operation."
+
+msgid "五.GNSS数据输出"
+msgstr "5. GNSS data output"
+
+msgid "按照正确的步骤配置好启用GNSS后，可在话题列表中找到GNSS相关的话题信息,ros1版本和ros2版本的消息类型略有区别，这里以ros1的话题为例。其中的话题消息可在我们的Hessian-matrix ROS_interfaces仓库中下载。"
+msgstr "After enabling GNSS as described, find the GNSS topics in the topic list. ROS1 and ROS2 message types differ slightly; this example uses ROS1 topics. Their message definitions are available in the Hessian-matrix ROS_interfaces repository."
+
+msgid "六.Stereo3算法GVIO模式数据处理"
+msgstr "6. Stereo3 GVIO data processing"
+
+msgid "GNSS没有原始NMEA输出（经纬高直出），输出的是GNSS原始观测量，Stereo3算法是紧耦合GNSS的原始观测量与VIO的视觉惯导信息得到全局系下累积误差更小的位姿。 如果想获取原始的经纬高输出可以参考gnss_comm的解析方法，以及发布的GNSS话题msg。"
+msgstr "GNSS does not output raw NMEA (direct latitude, longitude and altitude); it outputs raw GNSS observations. Stereo3 tightly couples these observations with VIO visual-inertial information to obtain a global-frame pose with lower accumulated error. For raw latitude, longitude and altitude, refer to the gnss_comm parsing method and published GNSS topic messages."

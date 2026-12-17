@@ -1,0 +1,40 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "基本功能介绍及使用"
+msgstr "Basic features and operation"
+
+msgid "本栏目集中说明 VIObot2 的算法、数据、系统配置和日常维护，是完成设备接入后进一步开发的主要参考。"
+msgstr "This section covers VIObot2 algorithms, data, system configuration and routine maintenance, and is the main reference for development after connecting the device."
+
+msgid "内容概览"
+msgstr "Overview"
+
+msgid "**算法能力：** Stereo3 / Stereo4、回环检测、重定位和双目深度。"
+msgstr "**Algorithms:** Stereo3 / Stereo4, loop closure, relocalization and stereo depth."
+
+msgid "**数据接口：** 图像、IMU、视觉里程计、点云、GNSS 与融合位姿。"
+msgstr "**Data interfaces:** images, IMU, visual odometry, point clouds, GNSS and fused poses."
+
+msgid "**工程配置：** 算法控制、NTP 时间同步和面向实际项目的参数配置。"
+msgstr "**Deployment:** algorithm control, NTP time synchronization and project-specific settings."
+
+msgid "**运行维护：** 数据包录制、版本查看与系统更新。"
+msgstr "**Maintenance:** bag recording, version information and system updates."
+
+msgid "推荐入口"
+msgstr "Recommended starting points"
+
+msgid ":doc:`认识核心功能 <core-features>`"
+msgstr ":doc:`Core features <core-features>`"
+
+msgid ":doc:`了解输出数据 <data-reference>`"
+msgstr ":doc:`Output data <data-reference>`"
+
+msgid ":doc:`控制视觉算法 <algorithm-control>`"
+msgstr ":doc:`Visual algorithm control <algorithm-control>`"
+
+msgid ":doc:`工程应用配置 <deployment-settings>`"
+msgstr ":doc:`Deployment settings <deployment-settings>`"

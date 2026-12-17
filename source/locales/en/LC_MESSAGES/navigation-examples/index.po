@@ -1,0 +1,49 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024, hessian
+# This file is distributed under the same license as the Viobot2用户手册 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Viobot2用户手册 \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:40+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/index.rst:2
+msgid "通用导航例程"
+msgstr "General navigation examples"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/index.rst:4
+msgid "本栏目介绍 VIObot2 接入 ROS 导航框架的基础方法。VIObot2 提供视觉里程计、环境感知数据和相关 TF，底盘控制、地图管理与避障策略仍需按机器人平台完成集成。"
+msgstr "This section introduces the basics of integrating VIObot2 with ROS navigation frameworks. VIObot2 provides visual odometry, environmental perception data, and relevant TF transforms; chassis control, map management, and obstacle avoidance must be integrated for the robot platform."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/index.rst:7
+msgid "支持框架"
+msgstr "Supported frameworks"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/index.rst:9
+msgid "ROS1 Move Base 导航框架。"
+msgstr "ROS1 Move Base navigation framework."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/index.rst:10
+msgid "ROS2 Navigation2 导航框架。"
+msgstr "ROS2 Navigation2 navigation framework."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/index.rst:13
+msgid "推荐入口"
+msgstr "Recommended starting points"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/index.rst:15
+msgid ":doc:`ROS1 Move Base 示例 <ROS MoveBase>`"
+msgstr ":doc:`ROS1 Move Base example <ROS MoveBase>`"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/index.rst:16
+msgid ":doc:`ROS2 Navigation2 示例 <ROS2 Navigation2>`"
+msgstr ":doc:`ROS2 Navigation2 example <ROS2 Navigation2>`"

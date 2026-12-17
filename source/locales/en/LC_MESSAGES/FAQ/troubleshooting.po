@@ -1,0 +1,73 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "常见问题"
+msgstr "Frequently asked questions"
+
+msgid "Viobot2网络配置之dhcp"
+msgstr "DHCP network configuration on Viobot2"
+
+msgid "其实并不推荐使用dhcp，因为如果是把设备安装在固定场景中组网的话，我们还是希望这个设备它本身的ip能够固定下来，这样至少省去了查找设备ip的麻烦。"
+msgstr "DHCP is not generally recommended. For a device installed in a fixed network, a static IP address avoids having to look up its address."
+
+msgid "但如果使用场景特殊，确实需要dhcp来给设备分配ip的话，也是可以的。"
+msgstr "However, DHCP can be used when the application requires it."
+
+msgid "ssh登录设备后"
+msgstr "After logging in to the device over SSH"
+
+msgid "把dhcp4改成yes，下面几行全部注释掉，注意缩进，然后保存退出。"
+msgstr "Change dhcp4 to yes, comment out all the following lines, check the indentation, then save and exit."
+
+msgid "Viobot和其他主控做时间同步"
+msgstr "Synchronizing Viobot with another controller"
+
+msgid "网络时间同步可以使用NTP服务，配置一台作为NTP服务器，另一台作为客户端与之同步。"
+msgstr "For network time synchronization, configure one device as an NTP server and the other as its client."
+
+msgid "RTK时间同步"
+msgstr "RTK time synchronization"
+
+msgid "Viobot2如果是有GNSS模块的版本接入天线后再使用RTK就是已经做了时间同步，RTK与GNSS同时接入天线使用，如果只需要RTK模块，则需要将RTK的PPS信号与Viobot2的主板连接。"
+msgstr "On a Viobot2 with a GNSS module, time is synchronized when the antenna is connected and RTK is used. Connect antennas to both RTK and GNSS; if only the RTK module is needed, connect its PPS signal to the Viobot2 mainboard."
+
+msgid "RTK外部话题输出的问题"
+msgstr "External RTK topic output"
+
+msgid "问：是不是外部随便一个模组有nmea就可以输出带坐标的定位?"
+msgstr "Q: Can any external module with NMEA output provide positioning coordinates?"
+
+msgid "是的，只要rtk模组支持输出10hz NMEA的GGA消息以及1hz以上的RMC消息理就能实现从外部发布/rtk_nmea消息，让viobot2里的ros程序订阅到，viobot2会发布/baton/rtk的话题，上位机上再设置好RTK的模式，就可输出融合了rtk的位姿，按需求订阅需要的位姿即可。具体的使用可到融合位姿章节去查看。"
+msgstr "Yes. If the RTK module outputs NMEA GGA at 10 Hz and RMC at 1 Hz or higher, publish /rtk_nmea externally for the ROS program on Viobot2 to subscribe to. Viobot2 publishes /baton/rtk; configure RTK mode in the host application to output an RTK-fused pose, then subscribe to the pose you need. See [the fused pose section](../pose-fusion/index.html) for details."
+
+msgid "系统时间异常"
+msgstr "Incorrect system time"
+
+msgid "需要网络时间同步可以使用systemd-timesyncd，默认有网络时Viobot2会自动同步网络时间；"
+msgstr "Use systemd-timesyncd for network time synchronization. By default, Viobot2 synchronizes automatically when connected to the network."
+
+msgid "如果发现接入RTK和GNSS时系统时间来回跳变，可以尝试关闭设备的网络时间同步sudo systemctl stop systemd-timesyncd，只使用GPS时间。"
+msgstr "If system time jumps back and forth with RTK and GNSS connected, try stopping network time synchronization with sudo systemctl stop systemd-timesyncd and using GPS time only."
+
+msgid "不方便通过UI操作"
+msgstr "Operating without the UI"
+
+msgid "Viobot2最快捷的使用方式是通过UI上操作的，目前基础的视觉里程计功能可以通过HTTP协议的SDK来操作，也兼容通过ros的通讯方式进行控制，HM inside的建图部分功能还需要配合UI进行使用。"
+msgstr "The UI is the quickest way to operate Viobot2. Basic visual odometry can also be controlled through the HTTP SDK or ROS communication, but some HM Inside mapping functions still require the UI."
+
+msgid "重定位建图时一点击进度条就100%"
+msgstr "Mapping progress immediately reaches 100%"
+
+msgid "这种情况大部分是建图的目录异常，路径不存在或者是路径下没有用于建图的数据，需要详细检查建图的路径与保存bow时的路径一致，如果检查了路径正确且算法保存的bow文件也无异常的情况可以尝试更新最新的固件再做尝试。"
+msgstr "This usually indicates an invalid mapping directory: the path may not exist or may contain no mapping data. Check that the mapping path matches the path used to save the BOW. If the path and saved BOW files are correct, update to the latest firmware and try again."
+
+msgid "重定位触发怎么判断是否成功"
+msgstr "How to tell whether relocalization succeeded"
+
+msgid "重定位触发之后会发布/baton/stereo3/odom_relo话题，详细请看HM建图与重定位的判断重定位是否触发部分。"
+msgstr "When relocalization is triggered, the /baton/stereo3/odom_relo topic is published. See the section on checking whether relocalization was triggered in HM Mapping and Relocalization."
+
+msgid "sudo cp /etc/netplan/01-netcfg.yaml /etc/netplan/01-netcfg.yaml.backup#备份文件\nsudo vim /etc/netplan/01-netcfg.yaml"
+msgstr "sudo cp /etc/netplan/01-netcfg.yaml /etc/netplan/01-netcfg.yaml.backup#Back up the file\nsudo vim /etc/netplan/01-netcfg.yaml"

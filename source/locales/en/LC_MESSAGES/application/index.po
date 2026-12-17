@@ -1,0 +1,61 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024, hessian
+# This file is distributed under the same license as the Viobot2用户手册 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Viobot2用户手册 \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:40+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/index.rst:2
+msgid "HM Inside 应用"
+msgstr "HM Inside applications"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/index.rst:4
+msgid "本栏目介绍基于 VIObot2 的定位、建图、规划与感知能力，以及这些能力在机器人应用中的组合方式。"
+msgstr "This section introduces VIObot2 localization, mapping, planning, and perception capabilities and how they can be combined in robotics applications."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/index.rst:7
+msgid "核心能力"
+msgstr "Core capabilities"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/index.rst:9
+msgid "HM Localization 提供视觉定位与重定位能力。"
+msgstr "HM Localization provides visual localization and relocalization."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/index.rst:10
+msgid "HM Mapping 和 HM Planner 支持环境建图、路径规划与全覆盖作业。"
+msgstr "HM Mapping and HM Planner support environment mapping, path planning, and full-coverage operations."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/index.rst:11
+msgid "双目深度与图像分割为避障和场景感知提供数据基础。"
+msgstr "Stereo depth and image segmentation provide data for obstacle avoidance and scene perception."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/index.rst:14
+msgid "推荐入口"
+msgstr "Recommended starting points"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/index.rst:16
+msgid ":doc:`了解 HM Inside <HM Inside>`"
+msgstr ":doc:`About HM Inside <HM Inside>`"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/index.rst:17
+msgid ":doc:`建图与重定位 <hm-mapping-relocalization>`"
+msgstr ":doc:`Mapping and relocalization <hm-mapping-relocalization>`"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/index.rst:18
+msgid ":doc:`规划应用 <HM Planner>`"
+msgstr ":doc:`Planning applications <HM Planner>`"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/index.rst:19
+msgid ":doc:`双目深度 <hm-stereo-depth>`"
+msgstr ":doc:`Stereo depth <hm-stereo-depth>`"

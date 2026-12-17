@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "开机指南"
+msgstr "Getting Started"
+
+msgid "在黑森矩阵官网下载Viobot-UI上位机(RoboBaton客户端)相关资料下载"
+msgstr "Download the Viobot-UI host application (RoboBaton client) and related materials from the Hessian Matrix website."
+
+msgid "1.上电"
+msgstr "1. Power On"
+
+msgid "首先，我们先要把设备接上电源线和网线，最简单的方式就是网线直连电脑。"
+msgstr "First connect the device to power and Ethernet. The simplest option is a direct Ethernet connection to the computer."
+
+msgid "电源选用12V1.5A设备自带的电源即可。"
+msgstr "Use the supplied 12 V, 1.5 A power supply."
+
+msgid "baton_main"
+msgstr "baton_main"
+
+msgid "2.配置网络"
+msgstr "2. Configure the Network"
+
+msgid "设备直连电脑能够通过上位机自动搜索到设备IP，这个功能可以用来解救我们修改IP出错或者是修改了IP后忘记了自己修改的IP的情况。"
+msgstr "When directly connected, the host application can automatically discover the device IP address. Use this feature if an IP change was incorrect or the new address was forgotten."
+
+msgid "注意：搜索功能只是把设备搜索出来，当你电脑的IP段与设备不一致的时候，是连接不上的，所以我们需要按照下面的方法配置一下自己电脑的IP使得能够通过上位机连接到设备。"
+msgstr "Note: discovery only finds the device. The computer cannot connect if it is on a different IP subnet, so configure its IP address as follows before connecting through the host application."
+
+msgid "设备默认IP是192.168.1.100，我们就把电脑的ip设置为192.168.1.101"
+msgstr "The device default IP is 192.168.1.100; set the computer IP to 192.168.1.101."
+
+msgid "确定之后，开启命令行，试ping一下192.168.1.100 能够ping通则已配置完成。"
+msgstr "After confirming, open a command line and ping 192.168.1.100. A successful reply indicates that configuration is complete."
+
+msgid "3.连接设备"
+msgstr "3. Connect to the Device"
+
+msgid "能ping通后，点连接即可。"
+msgstr "Once ping succeeds, click Connect (连接)."
+
+msgid "连接成功后，状态栏会变成已连接状态，左下角的视频流会刷新，挪动一下设备，看视频流是否正常、流畅。"
+msgstr "Once connected, the status bar shows Connected and the video stream in the lower-left corner refreshes. Move the device and check that the stream is normal and smooth."
+
+msgid "4. ssh连接"
+msgstr "4. SSH Connection"
+
+msgid "5.启动测试"
+msgstr "5. Start a Test"
+
+msgid "连接成功后，确认视频流传输正常，就可以开启算法测试了。直接点击操作页面下的算法选择框，选择stereo3，再点击下面的启动按键，正常启动后，系统状态会变成\"stereo3运行中...\"，启动按键会变成停止按键。"
+msgstr "Once connected and the video stream is working, test the algorithm. In the operation page, select stereo3 from the algorithm selector and click Start (启动). When it starts successfully, the status changes to \"stereo3运行中...\" (stereo3 running) and the Start button becomes Stop (停止)."
+
+msgid "接下来，我们就可以将设备运动起来，看它的具体表现（位姿，图片上面的点颜色）是否正常，所有测试都正常，则可以做后面的工作了。（比如说用到自己的场景下，或者直接上车等等）"
+msgstr "Move the device and check that its behavior, including pose and the colors of points in the image, is normal. Once all tests pass, proceed with your application or install it on a vehicle."
+
+msgid "6.修改ip"
+msgstr "6. Change the IP Address"
+
+msgid "实际使用我们可能不会将设备直连电脑，或者就是我的网络下面的192.168.1.100IP已经有其他的电脑占用了，故需要修改IP。"
+msgstr "In practice the device may not be directly connected, or another computer may already use 192.168.1.100, requiring an IP address change."
+
+msgid "修改IP是需要重启才能够生效的，上位机的按键有一个设备重启的按键，可以直接重启设备。"
+msgstr "An IP change takes effect after a restart. Use the host application's device restart button to restart the device."
+
+msgid "如果我们设置IP的时候设置错了，或者是忘记了自己设置的IP，可以参照2所说的，上位机会自动搜索到局域网内的设备的IP。"
+msgstr "If the address was set incorrectly or forgotten, follow step 2: the host application automatically discovers device IP addresses on the LAN."
+
+msgid "7.设备坐标系定义"
+msgstr "7. Device Coordinate Frames"
+
+msgid "stereo3算法开启后，会自动完成双目初始化。算法输出的里程计平移为X轴朝前Z轴朝上Y轴朝左，旋转为Z朝前X朝右Y朝下，相机原点归到左目上面。点云坐标系与相机一致。"
+msgstr "After stereo3 starts, stereo initialization completes automatically. For the output odometry, translation uses X forward, Z up, and Y left; rotation uses Z forward, X right, and Y down. The camera origin is at the left camera. The point cloud uses the same frame as the camera."
+
+msgid "用户名：PRR\n密码： PRR"
+msgstr "Username: PRR\nPassword: PRR"

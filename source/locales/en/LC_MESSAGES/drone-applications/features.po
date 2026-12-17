@@ -1,0 +1,58 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "产品特性介绍"
+msgstr "Product Features"
+
+msgid "Viobot2 Lite 融合双目视觉定位与 RTK。双目相机和 IMU 跟踪飞机的相对运动，D20 提供地理位置参考。需要局部位姿的应用使用 fusion_odom；需要经纬度的应用使用 lla_odom。两者表达的是同一套融合定位结果。"
+msgstr "Viobot2 Lite fuses stereo visual localization with RTK. Stereo cameras and the IMU track relative aircraft motion, while D20 provides a geographic reference. Use fusion_odom for local pose and lla_odom for latitude and longitude. Both represent the same fused localization solution."
+
+msgid "功能特点"
+msgstr "Features"
+
+msgid "RTK 校正视觉定位漂移。 有有效 RTK 观测并完成对齐后，系统利用 D20 的位置校正视觉惯性里程计随时间累积的位置偏差。"
+msgstr "RTK corrects visual localization drift. Once valid RTK observations are available and alignment is complete, the system uses the D20 position to correct accumulated visual-inertial odometry position error."
+
+msgid "局部位置、姿态和速度。 对于定点悬停、相对位移控制等应用，fusion_odom 通过 MAVLink ODOMETRY 向飞控提供本地坐标系中的位置和姿态，以及机体前、右、下方向的速度。"
+msgstr "Local position, attitude, and velocity. For position hold, relative displacement control, and similar applications, fusion_odom provides the flight controller with position and attitude in the local frame and velocity in body forward, right, and down directions through MAVLink ODOMETRY."
+
+msgid "无 RTK 时保持局部定位。 RTK 被遮挡或暂不可用时，只要视觉跟踪正常，fusion_odom 仍可依靠双目相机和 IMU 更新局部运动；此时不再有 RTK 位置约束，不能保证绝对位置精度。"
+msgstr "Local localization without RTK. When RTK is blocked or temporarily unavailable, fusion_odom continues updating local motion from the stereo cameras and IMU as long as visual tracking works. Without RTK position constraints, absolute position accuracy cannot be guaranteed."
+
+msgid "融合经纬度、海拔和对地速度。 对于按经纬度执行的航点任务，Bridge 将 lla_odom 的融合经纬度、由椭球高换算的海拔，以及北、东、下三个方向的对地速度封装为 GPS_INPUT。速度单位为 m/s，上升时垂直速度为负。"
+msgstr "Fused latitude, longitude, altitude, and ground velocity. For geographic waypoint missions, Bridge packages the fused latitude and longitude from lla_odom, altitude converted from ellipsoidal height, and north, east, and down ground velocities into GPS_INPUT. Velocities are in m/s; vertical velocity is negative during ascent."
+
+msgid "同一路 GPS 输入自动衔接。 融合定位就绪前，Bridge 先发送 D20 的位置和速度；lla_odom 连续有效 5 秒后，改发融合结果。若融合数据失效或中断且 D20 仍有可用数据，则恢复转发 D20。飞控不需要切换 GPS 实例。"
+msgstr "Automatic handover on one GPS input. Before fused localization is ready, Bridge sends D20 position and velocity. After lla_odom remains valid for 5 seconds, it switches to the fused solution. If fusion fails or stops and D20 data remains available, it resumes forwarding D20. The flight controller need not switch GPS instances."
+
+msgid "D20 定位结果独立转发。 仅需 RTK 定位时，无须启动 Stereo3。使用融合里程计时，也可在同一串口并行发送 D20 的 GPS_INPUT 和 fusion_odom 的 ODOMETRY。"
+msgstr "Independent D20 solution forwarding. Stereo3 need not be started when only RTK positioning is required. With fused odometry, D20 GPS_INPUT and fusion_odom ODOMETRY can also be sent concurrently over the same serial port."
+
+msgid "定位与通信参数"
+msgstr "Positioning and Communication Parameters"
+
+msgid "有关切换条件、速度方向和两路消息并行工作的说明，见产品组成与数据链路。飞控端的 GPS 与外部视觉接入要求见飞控配置。"
+msgstr "See [Components and Data Flow](components-data-flow.md) for handover conditions, velocity directions, and concurrent message streams. See [Flight Controller Setup](flight-controller-setup.md) for GPS and external vision integration requirements."
+
+msgid "<table border=\"1\" class=\"docutils\">\n"
+"<thead>\n<tr>\n<th>项目</th>\n<th>参数或推荐配置</th>\n<th>说明</th>\n</tr>\n</thead>\n<tbody>\n"
+"<tr>\n<td>目标应用高度</td>\n<td>120 m</td>\n<td>组合方案的目标应用高度，不代表该高度下的定位精度保证；视觉定位受光照、纹理和成像条件影响。</td>\n</tr>\n"
+"<tr>\n<td>D20 定位输出</td>\n<td>建议 5 Hz 或 10 Hz</td>\n<td>指接收机定位结果的输出频率，不是融合里程计频率。</td>\n</tr>\n"
+"<tr>\n<td>D20 → Lite</td>\n<td>默认 <code>/dev/ttyS3</code>，115200 bps，8N1</td>\n<td>两端波特率一致；转发 GPS 定位结果时使用 UBX <code>NAV-PVT</code>。</td>\n</tr>\n"
+"<tr>\n<td>Lite → 飞控</td>\n<td>默认 <code>/dev/ttyS4</code>，MAVLink 2，921600 bps</td>\n<td>飞控对应 UART 使用相同协议和波特率。</td>\n</tr>\n"
+"<tr>\n<td>相机安装方向</td>\n<td>推荐 Type-C 朝向机头</td>\n<td>安装方向设置须与实际朝向一致。</td>\n</tr>\n"
+"<tr>\n<td>RTK 安装外参</td>\n<td>平移单位 m，姿态四元数顺序 WXYZ</td>\n<td>以左目相机为参考，平移的 X、Y、Z 分别向右、向下、向前。</td>\n</tr>\n"
+"<tr>\n<td>飞控 GPS 接口</td>\n<td>MAVLink <code>GPS_INPUT</code></td>\n<td>ArduPilot 的 MAVLink GPS 后端常用 <code>GPS1_TYPE=14</code>；其他固件需确认是否支持该消息。</td>\n</tr>\n"
+"<tr>\n<td>飞控外部视觉接口</td>\n<td>MAVLink <code>ODOMETRY</code></td>\n<td>ArduPilot 接入 EKF3 ExternalNav；PX4 接入 EKF2 External Vision。</td>\n</tr>\n</tbody>\n</table>"
+msgstr "<table border=\"1\" class=\"docutils\">\n"
+"<thead>\n<tr>\n<th>Item</th>\n<th>Parameter or recommended configuration</th>\n<th>Notes</th>\n</tr>\n</thead>\n<tbody>\n"
+"<tr>\n<td>Target application altitude</td>\n<td>120 m</td>\n<td>The target altitude for the combined solution, not a guarantee of localization accuracy at that altitude; visual localization depends on lighting, texture, and imaging conditions.</td>\n</tr>\n"
+"<tr>\n<td>D20 positioning output</td>\n<td>5 Hz or 10 Hz recommended</td>\n<td>Receiver positioning solution output rate, not fused odometry rate.</td>\n</tr>\n"
+"<tr>\n<td>D20 → Lite</td>\n<td>Default <code>/dev/ttyS3</code>, 115200 bps, 8N1</td>\n<td>Match baud rates at both ends; use UBX <code>NAV-PVT</code> when forwarding GPS solutions.</td>\n</tr>\n"
+"<tr>\n<td>Lite → flight controller</td>\n<td>Default <code>/dev/ttyS4</code>, MAVLink 2, 921600 bps</td>\n<td>Use the same protocol and baud rate on the corresponding flight controller UART.</td>\n</tr>\n"
+"<tr>\n<td>Camera mounting orientation</td>\n<td>Type-C facing the nose recommended</td>\n<td>The mounting orientation setting must match the actual orientation.</td>\n</tr>\n"
+"<tr>\n<td>RTK mounting extrinsics</td>\n<td>Translation in m, attitude quaternion in WXYZ order</td>\n<td>Relative to the left camera, translation X, Y, Z point right, down, and forward respectively.</td>\n</tr>\n"
+"<tr>\n<td>Flight controller GPS interface</td>\n<td>MAVLink <code>GPS_INPUT</code></td>\n<td>The ArduPilot MAVLink GPS backend commonly uses <code>GPS1_TYPE=14</code>; confirm message support on other firmware.</td>\n</tr>\n"
+"<tr>\n<td>Flight controller external vision interface</td>\n<td>MAVLink <code>ODOMETRY</code></td>\n<td>Connect to EKF3 ExternalNav on ArduPilot or EKF2 External Vision on PX4.</td>\n</tr>\n</tbody>\n</table>"

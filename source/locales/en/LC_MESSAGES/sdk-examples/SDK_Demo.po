@@ -1,0 +1,72 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: en\n"
+
+msgid "SDK Demo"
+msgstr "SDK Demo"
+
+msgid "简单说明一下SDK的http使用，给出一个基础的例程。"
+msgstr "A brief introduction to using the SDK over HTTP, with a basic example."
+
+msgid "地址：Hessian-matrix/SDK_Demo (github.com)或SDK_Demo(gitee.com)"
+msgstr "Repository: Hessian-matrix/SDK_Demo (github.com) or SDK_Demo (gitee.com)."
+
+msgid "1.windows下使用"
+msgstr "1. Using Windows"
+
+msgid "直接使用vs2019打开，直接本地调试器启动就行。"
+msgstr "Open the project in VS2019 and start it using the local debugger."
+
+msgid "（1）输入设备IP按回车就能连接上。"
+msgstr "(1) Enter the device IP and press Enter to connect."
+
+msgid "会打印event_callback，表示设备心跳正常。"
+msgstr "event_callback is printed, indicating that the device heartbeat is normal."
+
+msgid "（2）输入1按回车，开启流通道1的接收。"
+msgstr "(2) Enter 1 and press Enter to start receiving stream channel 1."
+
+msgid "通道1的数据就能就接收到了，默认会接收到类型8的数据，也就是当前的系统状态，该消息是1秒上传1次。"
+msgstr "Channel 1 data can now be received. By default, type 8 data is received: the current system status, uploaded once per second."
+
+msgid "（3）输入2按回车，启动/停止stereo3算法"
+msgstr "(3) Enter 2 and press Enter to start/stop the stereo3 algorithm."
+
+msgid "当系统状态是ready时，启动算法，终端会持续打印通道1的pose和twist数据；当系统状态是stereo3_running时，停止算法，不会再接收到pose和twist数据，也就没有了打印这两个数据。"
+msgstr "When the system status is ready, this starts the algorithm and the terminal continuously prints channel 1 pose and twist data. When the status is stereo3_running, it stops the algorithm, so pose and twist data are no longer received or printed."
+
+msgid "（4）输入0按回车，退出登录并停止程序"
+msgstr "(4) Enter 0 and press Enter to log out and stop the program."
+
+msgid "2.linux下使用"
+msgstr "2. Using Linux"
+
+msgid "（1）修改makefile里面的lib_path"
+msgstr "(1) Change lib_path in the makefile."
+
+msgid "lib/linux路径下的对应的so路径对应不同的平台"
+msgstr "The appropriate .so path under lib/linux depends on the platform."
+
+msgid "以viobot本机为例："
+msgstr "For example, on the Viobot itself:"
+
+msgid "改为：lib_path = ./lib/linux/arm"
+msgstr "Change it to: lib_path = ./lib/linux/arm"
+
+msgid "（2）编译运行"
+msgstr "(2) Build and run"
+
+msgid "1.输入设备IP按回车就能连接上。"
+msgstr "1. Enter the device IP and press Enter to connect."
+
+msgid "2.输入1按回车，开启流通道1的接收。"
+msgstr "2. Enter 1 and press Enter to start receiving stream channel 1."
+
+msgid "通道1的数据就能就收到了，默认会接收到类型8的数据，也就是当前的系统状态，该消息是1秒上传1次。"
+msgstr "Channel 1 data can now be received. By default, type 8 data is received: the current system status, uploaded once per second."
+
+msgid "3.输入2按回车，启动/停止stereo3算法"
+msgstr "3. Enter 2 and press Enter to start/stop the stereo3 algorithm."
+
+msgid "4.输入0按回车，退出登录并停止程序"
+msgstr "4. Enter 0 and press Enter to log out and stop the program."
+

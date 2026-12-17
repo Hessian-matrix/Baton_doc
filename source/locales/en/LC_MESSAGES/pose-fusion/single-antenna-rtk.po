@@ -1,0 +1,165 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: en\n"
+
+msgid "视觉融合RTK"
+msgstr "Vision fusion with RTK"
+
+msgid "Viobot2默认标配GNSS模块， 算法默认为GVIO，在没有接入GNSS数据时会退化为VIO模式。支持外部接入RTK模块，RTK数据接入时，GNSS数据会自动摒弃掉，算法融合RTK数据输出更精准位置结果。 viobot2使用RTK模块的大致步骤如下："
+msgstr "Viobot2 comes standard with a GNSS module, and the algorithm defaults to GVIO, falling back to VIO when no GNSS data is available. An external RTK module is supported; when RTK data is provided, GNSS data is automatically discarded and the algorithm fuses RTK data for more accurate positioning. The general steps for using an RTK module with Viobot2 are:"
+
+msgid "硬件准备"
+msgstr "Prepare hardware"
+
+msgid "预先编译安装依赖"
+msgstr "Precompile and install dependencies"
+
+msgid "编译RTK驱动"
+msgstr "Build the RTK driver"
+
+msgid "串口连接RTK模块"
+msgstr "Connect the RTK module via serial port"
+
+msgid "RTK外参标定"
+msgstr "Calibrate RTK extrinsics"
+
+msgid "开启RTK融合算法"
+msgstr "Enable the RTK fusion algorithm"
+
+msgid "一.硬件准备"
+msgstr "1. Hardware preparation"
+
+msgid "定制版viobot2带RTK的版本已经在硬件上接入了移远的LG290P模组，并且已经用将RTK模块的串口接入到Viobot2上的/dev/ttyS0串口上，RTK的驱动也已经预装好了,需要到对应的hm_rtk.launch中填入cors账号信息即可启动RTK，一般就在/root目录下的HM_RTK目录下，同步的是Hessian-matrix/HM_RTK_driver的驱动。到手按ros版本运行对应的指令即可启动RTK驱动，stereo3算法默认也配置了融合RTK："
+msgstr "The customized RTK-equipped Viobot2 has a Quectel LG290P module connected internally to the Viobot2 /dev/ttyS0 serial port, with the RTK driver preinstalled. Enter the CORS account details in the corresponding hm_rtk.launch to start RTK. The driver is generally in the HM_RTK directory under /root and is synchronized with Hessian-matrix/HM_RTK_driver. Run the command for the installed ROS version to start the RTK driver; the stereo3 algorithm is also configured for RTK fusion by default:"
+
+msgid "Viobot2不配备RTK模块，需要用到的用户可以自行去选购RTK模块。RTK要求：能输出10Hz+ 的NMEA-0183协议标准的NMEA（GGA）固定解结果以及RMC字串（提供UTC时间、日期信息），一般的RTK模块都能输出这两种语句。"
+msgstr "Viobot2 does not include an RTK module; users who need one can purchase it separately. RTK requirements: output NMEA-0183 standard NMEA (GGA) fixed-solution results at 10 Hz or higher and RMC strings (providing UTC time and date). Most RTK modules can output both sentences."
+
+msgid "使用外部的GGA字符串通过ros话题/rtk_nmea发布给viobot2订阅使用（前提：viobot2配置RTK模式:UI上->设置->gnss栏->勾选RTK）。"
+msgstr "Publish external GGA strings on the ROS topic /rtk_nmea for Viobot2 to subscribe to. Prerequisite: configure Viobot2 for RTK mode in the UI under Settings -> gnss -> select RTK."
+
+msgid "所以数据流的简图如下："
+msgstr "The data flow is illustrated below:"
+
+msgid "二.模块驱动"
+msgstr "2. Module driver"
+
+msgid "黑森开源了一个RTK驱动仓库，可以直接使用：Hessian-matrix/HM_RTK_driver"
+msgstr "Hessian provides an open-source RTK driver repository that can be used directly: Hessian-matrix/HM_RTK_driver."
+
+msgid "其中依赖ceres_solver库，需要自己下载一下，可以使用我们gitee上面打包好的压缩包，直接编译安装。"
+msgstr "It depends on ceres_solver, which must be downloaded separately. You can use the archive packaged on our Gitee and build and install it directly."
+
+msgid "编译驱动"
+msgstr "Build the driver"
+
+msgid "2.1 硬件连接"
+msgstr "2.1 Hardware connections"
+
+msgid "RTK模块通过串口连接到Viobot2，如果是接的是USB转串口，需要自己去查一下接进来的串口号ls /dev/ttyUSB*"
+msgstr "Connect the RTK module to Viobot2 via serial port. If using a USB-to-serial adapter, identify its serial port with ls /dev/ttyUSB*."
+
+msgid "如果是接到后面的串口接口，串口号为ttyS0"
+msgstr "If connected to the rear serial interface, the port is ttyS0."
+
+msgid "然后将对应的串口号写到hm_rtk.launch文件里面"
+msgstr "Enter the corresponding serial port in hm_rtk.launch."
+
+msgid "关于硬件PPS：我们用户版本都是带GNSS板的，上面天线接收了卫星时间，可以进行PPS时间同步。"
+msgstr "Hardware PPS: all user versions include a GNSS board whose antenna receives satellite time for PPS synchronization."
+
+msgid "2.2 测试驱动"
+msgstr "2.2 Test the driver"
+
+msgid "正常启动并且通过rostopic echo 查看到/rtk_nmea消息正常即可。"
+msgstr "Start the driver and use rostopic echo to confirm that /rtk_nmea messages are normal."
+
+msgid "三.模块数据接入和外参标定"
+msgstr "3. Module data input and extrinsic calibration"
+
+msgid "3.1 确认设备当前软件版本"
+msgstr "3.1 Check the current device software version"
+
+msgid "RTK功能需要上位机更新到20250314机之后的版本，同步更新设备software版本至20250318及之后的版本。设备使用前最好先到官网同步最新的固件，新版本会修复已知问题。官网地址：https://www.hessian-matrix.com"
+msgstr "The RTK feature requires the PC software to be updated to version 20250314 or later and the device software to version 20250318 or later. Before use, update to the latest firmware from the official website, as new releases fix known issues: https://www.hessian-matrix.com"
+
+msgid "3.2 Viobot2开启RTK启用接口"
+msgstr "3.2 Enable RTK on Viobot2"
+
+msgid "在上位机连接Viobot2后点击设置，弹出的页面选到gnss页面，其中的两个勾选GNSS和RTK是单选的，勾选RTK后，会取消勾选GNSS，点击确定。"
+msgstr "After connecting to Viobot2 in the PC software, click Settings (设置) and select the gnss page. The GNSS and RTK checkboxes are mutually exclusive: selecting RTK clears GNSS. Click OK (确定)."
+
+msgid "关闭设置页面，然后点击设备重启按键，重启Viobot2。"
+msgstr "Close the settings page, then click the device restart button to restart Viobot2."
+
+msgid "3.3 开启RTK驱动程序并把数据接入Viobot2"
+msgstr "3.3 Start the RTK driver and feed data to Viobot2"
+
+msgid "编译好RTK驱动并且确认好模块的连接之后,启动RTK驱动"
+msgstr "After building the RTK driver and checking the module connection, start the driver."
+
+msgid "RTK驱动会把RTK的数据发送到Viobot2的程序里去解析出来，rostopic echo 可以看到/baton/rtk消息正常即可。"
+msgstr "The RTK driver sends RTK data to the Viobot2 software for parsing. Use rostopic echo to confirm that /baton/rtk messages are normal."
+
+msgid "3.4 确认RTK当前是固定解"
+msgstr "3.4 Confirm that RTK has a fixed solution"
+
+msgid "如果打印出来的status = 2,RTK当前有固定解。"
+msgstr "If the printed status = 2, RTK currently has a fixed solution."
+
+msgid "3.5 标定RTK与左目外参"
+msgstr "3.5 Calibrate the RTK-to-left-camera extrinsics"
+
+msgid "上面几步确认数据正常后，打开hm_rtk.launch,设置好Y轴的初始设定值"
+msgstr "Once the preceding steps confirm that the data is normal, open hm_rtk.launch and set the initial Y-axis value."
+
+msgid "rtk_cali_Y"
+msgstr "RTK calibration Y setting"
+
+msgid "重新开RTK驱动"
+msgstr "Restart the RTK driver."
+
+msgid "启动stereo3算法，并且开启RTK驱动里面的标定程序"
+msgstr "Start the stereo3 algorithm and the calibration program in the RTK driver."
+
+msgid "确认stereo3正常启动，标定程序正常启动后，移动Viobot2和RTK天线的组合体，随机多方向快速运动，避免静止或直线运动，推荐绕8运动，算法会截取最新的10s数据进行标定。标定完成后，ctrl+C结束程序，标定的结果会输出在终端上。"
+msgstr "After confirming that stereo3 and the calibration program have started normally, move the Viobot2 and RTK antenna assembly rapidly in random directions. Avoid stationary or straight-line motion; a figure-eight trajectory is recommended. The algorithm uses the latest 10 seconds of data for calibration. When calibration is complete, press Ctrl+C to stop the program; the result is printed in the terminal."
+
+msgid "rtk_result"
+msgstr "RTK calibration result"
+
+msgid "四.RTK融合"
+msgstr "4. RTK fusion"
+
+msgid "把标定结果重新写到HM_RTK.launch。"
+msgstr "Write the calibration result back to HM_RTK.launch."
+
+msgid "然后重新把RTK驱动开起来，开启stereo3算法，运动过后等到RTK有固定解后，就会有RTK的融合结果了。"
+msgstr "Restart the RTK driver, start stereo3, and move the device. Once RTK has a fixed solution, RTK fusion results will be available."
+
+msgid "算法接收到RTK数据解析，然后可以给出以下新的RTK相关话题数据。"
+msgstr "After receiving and parsing RTK data, the algorithm can provide the following new RTK-related topic data."
+
+msgid "RTK融合后的轨迹是发布到/baton/stereo3/fusion_odom里面的，此话题是融合了GNSS\\RTK\\relocalization的位姿作为输出，有哪些数据源输入就融合什么数据源，全都有就全都融合。"
+msgstr "The RTK-fused trajectory is published on /baton/stereo3/fusion_odom. This topic outputs poses fused from GNSS, RTK, and relocalization: whichever data sources are available are fused, including all of them when all are present."
+
+msgid "五.关于时间同步"
+msgstr "5. Time synchronization"
+
+msgid "现在RTK/GNSS有两种时间同步方式： 一是前面说到的在接入GNSS天线再使用RTK算法时设备已经通过设备板载的GNSS模块接入了PPS时间同步； 二是RTK驱动发布的NMEA-GGA报文以及NMEA-RMC报文在算法里解析卫星时间来同步系统时间"
+msgstr "There are currently two RTK/GNSS time synchronization methods: first, as described above, connect a GNSS antenna so the onboard GNSS module supplies PPS synchronization when using the RTK algorithm; second, the algorithm parses satellite time from the NMEA-GGA and NMEA-RMC messages published by the RTK driver to synchronize system time."
+
+msgid "这两种时间同步方式都是同步的系统的时间，各个话题的时间都是基于同步后的时间作为时间戳。"
+msgstr "Both methods synchronize system time; timestamps on all topics are based on the synchronized time."
+
+
+msgid ""
+"/baton/stereo3/fusion_odom  #融合后的odometry，在SLAM局部坐标系下\n"
+"/baton/stereo3/fusion_path  #融合后的历史轨迹，在SLAM局部坐标系下\n"
+"/baton/stereo3/rtk_path     #RTK历史轨迹，在SLAM局部坐标系下\n"
+"/baton/stereo3/lla_odom     #融合后的odometry，XYZ是经纬高（单位:度、米），朝向是在东北天坐标系下"
+msgstr ""
+"/baton/stereo3/fusion_odom  #Fused odometry in the local SLAM frame\n"
+"/baton/stereo3/fusion_path  #Fused historical trajectory in the local SLAM frame\n"
+"/baton/stereo3/rtk_path     #RTK historical trajectory in the local SLAM frame\n"
+"/baton/stereo3/lla_odom     #Fused odometry; XYZ are longitude, latitude and altitude (degrees, meters), and orientation is in the east-north-up frame"
+

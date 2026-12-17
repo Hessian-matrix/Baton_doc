@@ -1,0 +1,31 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "VIObot2 Lite 使用教程"
+msgstr "VIObot2 Lite guide"
+
+msgid "本栏目介绍 VIObot2 Lite 的首次接线、网络接入和基础使用流程，适合设备到手后的快速配置与联调。"
+msgstr "This guide covers initial wiring, network access and basic operation for quick setup and integration of VIObot2 Lite."
+
+msgid "使用要点"
+msgstr "Key topics"
+
+msgid "认识 XT30 供电、Type-C 数据接口以及 ``ttyS3``、``ttyS4`` 串口用途。"
+msgstr "Understand XT30 power, the Type-C data interface and the ``ttyS3`` and ``ttyS4`` serial ports."
+
+msgid "完成 ROS1 或 ROS2 网络接入，并验证主机与 Lite 之间的通信。"
+msgstr "Set up ROS1 or ROS2 networking and verify communication between the host and Lite."
+
+msgid "固定 USB 虚拟网卡名称，避免多网卡环境下接口名称变化。"
+msgstr "Assign a persistent USB virtual network interface name to prevent changes in multi-interface environments."
+
+msgid "推荐入口"
+msgstr "Recommended starting points"
+
+msgid ":doc:`快速配置与使用 <lite-quickstart>`"
+msgstr ":doc:`Quick setup and operation <lite-quickstart>`"
+
+msgid ":doc:`固定 USB 虚拟网卡 <usb-network>`"
+msgstr ":doc:`Persistent USB virtual network interface <usb-network>`"

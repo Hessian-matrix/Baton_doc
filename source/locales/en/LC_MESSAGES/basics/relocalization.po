@@ -1,0 +1,10 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "重定位使用"
+msgstr "Relocalization"
+
+msgid "关于如何使用Viobot2的重定位功能请查看HM_INSIDE应用章节的HM建图与重定位部分"
+msgstr "For instructions on Viobot2 relocalization, see [HM Mapping and Relocalization](../application/hm-mapping-relocalization.md) in the HM_INSIDE application section."

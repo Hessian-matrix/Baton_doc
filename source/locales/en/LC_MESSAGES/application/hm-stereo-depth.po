@@ -1,0 +1,72 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024, hessian
+# This file is distributed under the same license as the Viobot2用户手册 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Viobot2用户手册 \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:40+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/hm-stereo-depth.md:1
+msgid "HM双目深度"
+msgstr "HM stereo depth"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/hm-stereo-depth.md:2
+msgid "简介"
+msgstr "Introduction"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/hm-stereo-depth.md:3
+msgid "双目深度估计（Stereo Depth）是一种基于双目立体视觉原理的被动式三维感知技术，通过模拟人类双眼的视差原理，利用两个空间位置分离的相机采集同一场景中的图像，再用深度学习通过端到端的学习直接输出深度图。广泛应用于自主小车导航、避障。"
+msgstr "Stereo depth estimation is a passive 3D perception technique based on stereo vision. Like human binocular disparity, it uses two spatially separated cameras to capture the same scene, then applies end-to-end deep learning to produce a depth map directly. It is widely used for autonomous vehicle navigation and obstacle avoidance."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/hm-stereo-depth.md:8
+msgid "双目深度估计是一项非常吃算力的任务，在3588上实现实时推理需要NPU进行量化加速才能呈现Viobot2所展示的效果。"
+msgstr "Stereo depth estimation is computationally demanding. Real-time inference on the 3588 requires NPU quantization and acceleration to achieve the results shown by Viobot2."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/hm-stereo-depth.md:10
+msgid "在Viobot2上使用双目深度"
+msgstr "Using stereo depth on Viobot2"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/hm-stereo-depth.md:11
+msgid "使用这项功能前先将Viobot2更新到我们官网的最新版本固件和Viobot-UI上位机，以防Viobot还没有收到更新的功能，具体的更新步骤查看版本更新章节。"
+msgstr "Before using this feature, update Viobot2 firmware and the Viobot-UI host application to the latest versions from our official website to ensure the feature is available. See [the version update section](../basics/updates.md) for instructions."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/hm-stereo-depth.md:13
+msgid "更新了Viobot-UI以及Viobot2最新固件之后，用Viobot-UI连接Viobot2，点击设置，在baton一栏勾选深度图功能，然后点击确定，会提示重启生效，但是此功能是实时生效的，可以在进程发现一个“stereo_depth”的进程。此外还可以通过ros的方式启动双目深度："
+msgstr "After updating Viobot-UI and Viobot2 firmware, connect Viobot-UI to Viobot2, open Settings, select Depth map (深度图) under baton, and click OK (确定). Although prompted to restart, this feature takes effect immediately; a process named “stereo_depth” will appear in the process list. Stereo depth can also be started through ROS:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/hm-stereo-depth.md:29
+msgid "开启双目深度之后，可以用rostopic查看相关的话题："
+msgstr "After enabling stereo depth, use rostopic to inspect the relevant topics:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/hm-stereo-depth.md:36
+msgid "这三个话题都是订阅其中一个算法才进行实时处理的，如果没有订阅其中的任何一个，则只是占用了内存保持在后台运行，并不会占用太多的CPU资源。 这里用另一台安装了ros-noetic的ubuntu从机订阅双目深度的三个输出话题，详细的主从机配置、ros2多机通讯的配置在此文档的ROS主从机配置的两种方式效果如下："
+msgstr "The algorithm processes data in real time only when at least one of these three topics is subscribed to. If none is subscribed to, it remains in the background using memory but little CPU. Here, a second Ubuntu machine with ros-noetic subscribes to the three stereo depth output topics. For detailed master/slave and ROS2 multi-machine configuration, see the two ROS master/slave configuration methods in this document. The results are shown below:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/hm-stereo-depth.md:45
+msgid "下面是用从机通过rviz订阅/baton/depth_points话题，注意这里的固定坐标系是camera_link,color Transformer选择RGB8,可以看到点云的着色，因为本身是使用灰度图生成的双目深度，所以点云也是灰度的。"
+msgstr "Below, RViz on the secondary machine subscribes to /baton/depth_points. Set the fixed frame to camera_link and select RGB8 as the Color Transformer to see the point cloud coloring. Because stereo depth is generated from grayscale images, the point cloud is also grayscale."
+
+msgid "<center style=\"font-size:14px;color:#C0C0C0;\">图1.viobot室内双目深度效果</center> "
+msgstr "<center style=\"font-size:14px;color:#C0C0C0;\">Figure 1. Viobot indoor stereo depth result</center> "
+
+msgid "/baton/depth_image      #深度图\n/baton/depth_points     #深度转的点云\n/baton/disparity_image  #视差图"
+msgstr "/baton/depth_image      #Depth image\n/baton/depth_points     #Point cloud converted from depth\n/baton/disparity_image  #Disparity image"
+
+msgid "<center style=\"font-size:14px;color:#C0C0C0;\">图2.左图：viobot室内双目原始深度图 右图：左目相机原图</center> "
+msgstr "<center style=\"font-size:14px;color:#C0C0C0;\">Figure 2. Left: Viobot indoor raw stereo depth image; right: original left camera image</center> "
+
+msgid "<center style=\"font-size:14px;color:#C0C0C0;\">图3.双目深度视差图</center> "
+msgstr "<center style=\"font-size:14px;color:#C0C0C0;\">Figure 3. Stereo depth disparity image</center> "
+
+msgid "<center style=\"font-size:14px;color:#C0C0C0;\">图4.双目深度转点云</center> "
+msgstr "<center style=\"font-size:14px;color:#C0C0C0;\">Figure 4. Point cloud converted from stereo depth</center> "

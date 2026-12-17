@@ -1,0 +1,109 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "配置设备间的NTP时间同步"
+msgstr "Configure NTP time synchronization between devices"
+
+msgid "在本节中我们将介绍如何在两台Linux的设备之间通过局域网或者互联网的方式进行时间同步；适合在无法访问互联网的情况下局域网的多台设备时间同步，或者设备无法直接访问互联网，但是局域网中有设备可以访问互联网，可以将该设备配置为NTP服务器给局域网中的其他设备提供时间同步服务；接下来本节将按照以下步骤操作配置时间同步："
+msgstr "This section describes synchronizing time between two Linux devices over a LAN or the internet. It applies when LAN devices cannot access the internet, or when one LAN device can access it and can serve as an NTP server for the others. The following steps configure synchronization:"
+
+msgid "局域网NTP客户端通过USB网卡连接NTP服务器并设置固定IP（客户端与服务器单线连接，模拟客户端无法上网的情况）"
+msgstr "Connect the LAN NTP client to the NTP server via a USB network adapter and set static IP addresses (a direct connection simulates a client without internet access)."
+
+msgid "在ubuntu计算机中安装配置NTP服务器（假设NTP服务器可访问互联网获得网络时间）"
+msgstr "Install and configure an NTP server on an Ubuntu computer (assuming it can obtain network time from the internet)."
+
+msgid "配置NTP 客户端与服务器时间同步"
+msgstr "Configure the NTP client to synchronize with the server."
+
+msgid "联网配置"
+msgstr "Network configuration"
+
+msgid "这里的情形是一台ubuntu系统的ntp客户端baton mini通过usb接入了viobot2，这个设备已经使用了固定ip：192.168.1.10进行上网，故而在服务器viobot2上配置usb网卡，viobot2能通过usb网络连接到客户端设备。"
+msgstr "Here an Ubuntu NTP client, Baton Mini, connects to VIObot2 over USB and already uses static IP 192.168.1.10 for network access. Configure the USB network interface on the VIObot2 server so it can reach the client over USB."
+
+msgid "查看网卡名称：ip link show，这里我的是usb0："
+msgstr "Check the interface name with ip link show; here it is usb0:"
+
+msgid "编辑netplan配置文件​"
+msgstr "Edit the netplan configuration file"
+
+msgid "填入下面的配置信息，如果有多张网卡，只要在ethernets下新加一项即可："
+msgstr "Enter the following configuration. If there are multiple interfaces, add another entry under ethernets:"
+
+msgid "应用配置"
+msgstr "Apply the configuration"
+
+msgid "查看ip配置是否生效,可以看到viobot2的usb网卡已经是我们配置的ip地址了。"
+msgstr "Check whether the IP configuration took effect; the VIObot2 USB interface should now have the configured address."
+
+msgid "安装NTP服务器"
+msgstr "Install the NTP server"
+
+msgid "编辑ntp配置文件"
+msgstr "Edit the NTP configuration file"
+
+msgid "因为这里的服务器是可以通过互联网进行时间同步的，所以可以不用改这里的pool，在这里是改成了国内的ntp同步池，"
+msgstr "Since this server can synchronize over the internet, the pool need not be changed. In this example it is changed to a domestic NTP pool."
+
+msgid "或者使用内部的NTP服务地址,这里就不加了，使用网络时间源来给192.168.1.10进行时间同步："
+msgstr "An internal NTP server address can also be used; none is added here. The network time source synchronizes 192.168.1.10:"
+
+msgid "允许客户端访问："
+msgstr "Allow client access:"
+
+msgid "添加一行 restrict规则，允许你的局域网网段查询时间。"
+msgstr "Add a restrict rule allowing the LAN subnet to query the time."
+
+msgid "以及配置本地的时钟源，以防无法访问外部服务器，就使用本地硬件时钟作为时间源："
+msgstr "Also configure a local clock source so the local hardware clock can be used if external servers are unavailable:"
+
+msgid "完整的配置如下："
+msgstr "The complete configuration is:"
+
+msgid "重启ntp并设置开机自启："
+msgstr "Restart NTP and enable it at boot:"
+
+msgid "alt text"
+msgstr "NTP configuration"
+
+msgid "验证服务器状态："
+msgstr "Verify server status:"
+
+msgid "例如我这里带*号的是当前作为同步的时钟源，带+号的是合格的候选源，-号被丢弃的源"
+msgstr "In this example, * marks the current synchronization source, + a valid candidate, and - a discarded source."
+
+msgid "客户端安装NTP"
+msgstr "Install NTP on the client"
+
+msgid "编辑 NTP 配置文件​"
+msgstr "Edit the NTP configuration file"
+
+msgid "因为这里是完全作为无网的设备使用，核心要修改的地方就是pool以及server，注释掉所有默认的 pool或 server行，再加上自己的sever,这里的192.168.1.12就是前面服务器usb网卡的地址，client的ip是192.168.1.10；"
+msgstr "Since this device is completely offline, modify the pool and server settings: comment out all default pool or server lines and add your own server. Here 192.168.1.12 is the server USB interface address and the client IP is 192.168.1.10."
+
+msgid "然后视情况要不要添加以下的配置,因为ntp在进行时间同步时如果服务器和客户端的时间差太大的话也是无法同步的。"
+msgstr "Add the following configuration if needed: NTP cannot synchronize if the server and client clocks differ too much."
+
+msgid "保存文件并重启ntp服务："
+msgstr "Save the file and restart the NTP service:"
+
+msgid "验证同步,可以看到client已经使用我们自己的ntp服务器进行时间同步了，可以用date命令来大致的看两边的时间是否是同步的，如果一直无法使用上配置的ntp服务器的话（就是ntpq -p的结果上服务器前没有*号，有*号就代表用上ntp服务器了）可以手动设置一个一天内的时间或者服务器端重启ntp服务:sudo systemctl restart ntp"
+msgstr "Verify synchronization: the client should now use the configured NTP server. Use date to check approximately whether the two clocks agree. If the configured server is not used (no * appears before it in ntpq -p; * indicates it is in use), manually set the time within one day or restart NTP on the server with sudo systemctl restart ntp."
+
+msgid "本节主要就是演示了viobot2作为ntp服务器去给局域网中无法连接互联网的baton mini设备去做时间同步，做好了时间同步能减少很多问题的出现，像ros的多机通讯话题通讯异常，多传感器时间不同步导致的问题这些，使用ntp进行时间同步是传统的方案，也可以使用更现代的chrony来做。"
+msgstr "This example used VIObot2 as an NTP server for an offline Baton Mini on the LAN. Proper synchronization reduces issues such as ROS multi-host topic failures and mismatched sensor timestamps. NTP is a traditional solution; the more modern chrony can also be used."
+
+msgid "network:\n  version: 2\n  renderer: NetworkManager\n  ethernets:\n    usb0:  # 替换为你的USB网卡名称，我这里是usb0\n      dhcp4: no\n      addresses: [192.168.1.12/24]    #这里是服务器的ip\n      gateway4: 192.168.1.1\n      nameservers:\n        addresses: [8.8.8.8, 1.1.1.1]"
+msgstr "network:\n  version: 2\n  renderer: NetworkManager\n  ethernets:\n    usb0:  # Replace with your USB network interface name; here it is usb0\n      dhcp4: no\n      addresses: [192.168.1.12/24]    #This is the server IP\n      gateway4: 192.168.1.1\n      nameservers:\n        addresses: [8.8.8.8, 1.1.1.1]"
+
+msgid "sudo apt update\nsudo apt install ntp\n\nsntp --version    #验证安装是否成功"
+msgstr "sudo apt update\nsudo apt install ntp\n\nsntp --version    #Verify installation"
+
+msgid "server 192.168.100.100 iburst #假设你的ntp服务地址是192.168.100.100"
+msgstr "server 192.168.100.100 iburst #Assume your NTP server address is 192.168.100.100"
+
+msgid "# 允许NTP校正任何大小的时间差\ntinker panic 0\n# 将步进调整的阈值设为3秒。对于超过3秒的偏差，先步进调整到相差3秒以内，然后平滑调整。\ntinker step 3.0"
+msgstr "# Allow NTP to correct a time difference of any size\ntinker panic 0\n# Set the step adjustment threshold to 3 seconds. For larger offsets, first step to within 3 seconds, then slew.\ntinker step 3.0"

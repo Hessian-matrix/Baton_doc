@@ -12,7 +12,7 @@ Viobot2自带系统默认为Ubuntu20.04 + ROS noetic （可选配 Ubuntu22.04 +R
 
 由于硬件接口无视频口输出，系统默认为无桌面环境，可使用命令行方式进行开发，也可后续自行参考教程安装桌面系统如xfce、kde、Gnome等。
 
-建议采用无linux桌面图形化的开放和使用方式，用户可以使用Mobaxterm、xshell等终端工具用ssh登录Viobot2,登录使用可以参考本文档的[开机指南章节](https://baton-doc.readthedocs.io/en/viobot2/%E5%BC%80%E6%9C%BA%E6%8C%87%E5%8D%97.html#)
+建议采用无linux桌面图形化的开放和使用方式，用户可以使用Mobaxterm、xshell等终端工具用ssh登录Viobot2,登录使用可以参考本文档的[开机指南章节](getting-started.md)
 
 
 

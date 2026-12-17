@@ -1,0 +1,100 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Viobot2作为主机，配置从机"
+msgstr "Configure a client with Viobot2 as master"
+
+msgid "以虚拟机ubuntu20.04为例。"
+msgstr "This example uses an Ubuntu 20.04 virtual machine."
+
+msgid "我的设备ip为10.21.0.225，ubuntu系统的ip为10.21.0.242，先确认可以ping通设备。"
+msgstr "The device IP is 10.21.0.225 and the Ubuntu IP is 10.21.0.242. First confirm that the device can be pinged."
+
+msgid "1.从机配置"
+msgstr "1. Client configuration"
+
+msgid "虚拟机终端输入命令,输入密码，按下图修改文件，保存退出。"
+msgstr "Enter the command in the virtual machine terminal, enter the password, edit the file as shown below, then save and exit."
+
+msgid "然后终端再输入命令，修改文件并保存退出。"
+msgstr "Then enter the next command in the terminal, edit the file, save and exit."
+
+msgid "新开终端，输入命令。（一定要新开终端！！！！！！！！！）"
+msgstr "Open a new terminal and enter the command. (You must open a new terminal!)"
+
+msgid "到这里从机就配置完成了。"
+msgstr "Client configuration is now complete."
+
+msgid "2.主机配置"
+msgstr "2. Master configuration"
+
+msgid "如果需要使用到从机控制主机，才需要配置主机。"
+msgstr "Configure the master only if the client needs to control it."
+
+msgid "主机配置需要ssh进入到设备里面，"
+msgstr "To configure the master, SSH into the device."
+
+msgid "从机ip我们上面已经给出了，就是10.21.0.242 ，然后我们在虚拟机中打开终端，获取从机hostname："
+msgstr "The client IP given above is 10.21.0.242. Open a terminal in the virtual machine to obtain the client hostname:"
+
+msgid "vim保存退出，双击键盘Esc键，然后打出冒号+wq回车即可。"
+msgstr "To save and exit vim, press Esc twice, type :wq and press Enter."
+
+msgid "3.其他问题"
+msgstr "3. Other issues"
+
+msgid "如果严格按照上述方法配置后仍然不能控制主机，看下面。"
+msgstr "If you still cannot control the master after following the steps above, see below."
+
+msgid "当主机的网络不能联网的时候会涉及到一个时间同步的问题，当设备的时间与从机的时间不同步的时候从机发的消息主机会接收不到。（原因就是：从机发出的消息来自于未来）"
+msgstr "If the master cannot access the internet, time synchronization can be a problem. When the device and client clocks are not synchronized, the master may not receive messages from the client because those messages are from the future."
+
+msgid "解决办法有两种："
+msgstr "There are two solutions:"
+
+msgid "1.将主机的网络配置到能够联网的网络下。设备会根据网络时间来同步自己的时间，只要主机和从机都能上网并且时区设置都是东八区，即可。"
+msgstr "1. Connect the master to a network with internet access. The device synchronizes its time from the network; both master and client must have internet access and their time zones must be set to UTC+8."
+
+msgid "2.如果局域网限制的话，需要先将主机配置到能联网的网络下，安装一个时间同步服务器（从机也要装），再把主机网络设置回局域网内，通过时间同步服务器，把从机的时间同步到主机去。"
+msgstr "2. If restricted to a LAN, first connect the master to an internet-enabled network and install a time synchronization server (also install it on the client). Return the master to the LAN, then use the time server to synchronize the client's time to the master's."
+
+msgid "配置ntp的时间同步服务器，将从机的系统时间跟不能联网的主机的时间同步的方法如下："
+msgstr "Configure an NTP time server to synchronize the client's system time with the offline master as follows:"
+
+msgid "注：主从机必须在同一局域网下"
+msgstr "Note: the master and client must be on the same LAN."
+
+msgid "主机："
+msgstr "Master:"
+
+msgid "从机："
+msgstr "Client:"
+
+msgid "注释:若电脑1和电脑2时间没有同步,可能是由于电脑没有连网,这时需要和网络时间进行同步,命令为: ntpdate(会更新系统时间—即在linux系统中用date命令获取到的时间).和网络时间同步时,可能会报错: the NTP socket is in use, exiting,出现该错误的原因是系统ntpd服务器正在运行中，"
+msgstr "Note: if the two computers' clocks are not synchronized, they may be offline. Synchronize with network time using ntpdate, which updates the system time shown by the Linux date command. The error 'the NTP socket is in use, exiting' may occur because the system ntpd server is running."
+
+msgid "通过 ps aux | grep ntpd 查看，会看到ntpd正在运行。解决方法:"
+msgstr "Use ps aux | grep ntpd to see that ntpd is running. Solution:"
+
+msgid "sudo gedit /etc/hosts\n#添加一行，其中10.21.0.225是设备ip，PR-VIO是设备的名字\n10.21.0.225      PR-VIO\n"
+msgstr "sudo gedit /etc/hosts\n#Add a line: 10.21.0.225 is the device IP and PR-VIO is its name\n10.21.0.225      PR-VIO\n"
+
+msgid "gedit .bashrc\n#在最后加一行\nexport ROS_MASTER_URI=http://10.21.0.225:11311\n"
+msgstr "gedit .bashrc\n#Add a line at the end\nexport ROS_MASTER_URI=http://10.21.0.225:11311\n"
+
+msgid "rostopic list\n#配置好了则会列出主机的话题列表\n#还可以直接输入\nrostopic echo /baton/imu\n#终端会打印imu的数据"
+msgstr "rostopic list\n#Once configured, this lists the master topics\n#Alternatively, enter\nrostopic echo /baton/imu\n#The terminal prints IMU data"
+
+msgid "sudo vim /etc/hosts\n#添加新行\n从机ip 从机hostname"
+msgstr "sudo vim /etc/hosts\n#Add a new line\nclient_ip client_hostname"
+
+msgid "hostname #我的虚拟机名字就是tl，所以上面文档的新行输入就是10.21.0.242 tl\n"
+msgstr "hostname #My VM is named tl, so the new line above is 10.21.0.242 tl\n"
+
+msgid "sudo apt-get install ntp\nsudo apt-get install ntpdate\nifconfig //查看ip地址\n"
+msgstr "sudo apt-get install ntp\nsudo apt-get install ntpdate\nifconfig //View the IP address\n"
+
+msgid "sudo apt-get install ntp\nsudo apt-get install ntpdate\nsudo ntpdate -q 主机的ip地址 #检查和电脑1的时间差\nsudo ntpdate -d 主机的ip地址 #和电脑1进行时间同步\n"
+msgstr "sudo apt-get install ntp\nsudo apt-get install ntpdate\nsudo ntpdate -q master_ip_address #Check the time difference from computer 1\nsudo ntpdate -d master_ip_address #Synchronize time with computer 1\n"

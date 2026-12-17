@@ -1,0 +1,46 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "固定usb虚拟网卡地址"
+msgstr "Assign a persistent USB virtual network interface name"
+
+msgid "ifconfig查看到每次开机启动的网卡名称都不一样，可以通过绑定供应商id和设备id来解决："
+msgstr "If ifconfig shows a different interface name after each boot, bind the vendor and device IDs to assign a persistent name:"
+
+msgid "出现一串Bus 的字样"
+msgstr "A series of Bus entries appears."
+
+msgid "香橙派上："
+msgstr "On the Orange Pi:"
+
+msgid "写入以下内容： 2207是供应商id，填入ATTRS{idVendor}==\"2207\" 0006是产品Id，填入ATTRS{idProduct}==\"0006\""
+msgstr "Add the following: 2207 is the vendor ID, entered as ATTRS{idVendor}==\"2207\"; 0006 is the product ID, entered as ATTRS{idProduct}==\"0006\"."
+
+msgid "规则添加权限以及重新触发"
+msgstr "Set rule permissions and retrigger"
+
+msgid "经过测试，viobot-lite版的usb虚拟网卡的供应商id和产品id是不会变化的，因此就可以使用上述 的自定义规则把网卡的名字固定下来，这里配置成了viobot2_usb0 ，配置规则文件之后需要重启 才能生效。 重启后再配置这个网卡的固定ip：在香橙派上操作："
+msgstr "Testing shows that the vendor and product IDs of the viobot-lite USB virtual network interface do not change. The custom rule above can therefore assign a persistent name, viobot2_usb0 in this example. Restart after configuring the rule for it to take effect. After restarting, configure a static IP for this interface on the Orange Pi:"
+
+msgid "填入以下内容配置viobot2_usb0网卡的固定ip："
+msgstr "Enter the following to configure a static IP for viobot2_usb0:"
+
+msgid "注意这里的ip请根据真实的ros版本对应的ip进行设置!"
+msgstr "Set the IP according to the address for the actual ROS version!"
+
+msgid "最后应用配置"
+msgstr "Finally, apply the configuration"
+
+msgid "一般重新启动之后就能看到虚拟网卡绑定成了viobot2_usb0"
+msgstr "After restarting, the virtual interface should be named viobot2_usb0."
+
+msgid "把上述的过程写了一个脚本bind_and_config_viobot2usb.sh ，需要用sudo执行："
+msgstr "The above procedure is also provided in bind_and_config_viobot2usb.sh, which must be run with sudo:"
+
+msgid "bind_and_config_viobot2usb.sh:"
+msgstr "bind_and_config_viobot2usb.sh:"
+
+msgid "#!/bin/bash\n# 检查是否为root用户（UID=0）\nif [[ $EUID -ne 0 ]]; then\n   echo \"错误：此脚本必须使用sudo权限运行\" >&2\n   exit 1\nfi\n\necho \"start config viobot2_usb_netWork.\"\n\nlsusb | grep rk3xxx\n\nsudo echo 'SUBSYSTEM==\"net\", ACTION==\"add\", ATTRS{idVendor}==\"2207\", ATTRS{idProduct}==\"0006\", NAME=\"viobot2_usb0\"' > /etc/udev/rules.d/viobot2_usb_network.rules\nsudo chmod 644 /etc/udev/rules.d/viobot2_usb_network.rules\nsudo udevadm control --reload-rules && sudo service udev restart && sudo udevadm trigger\n\nsudo cp /etc/netplan/orangepi-default.yaml /etc/netplan/orangepi-default.yaml.bak\necho 'network:\n  version: 2\n  renderer: NetworkManager\n  ethernets:\n    viobot2_usb0:\n      dhcp4: no\n      addresses: [192.168.1.12/24]\n      gateway4: 192.168.1.1\n      nameservers:\n        addresses: [8.8.8.8, 1.1.1.1]' > /etc/netplan/orangepi-default.yaml\n\nsudo netplan apply\n\nifconfig"
+msgstr "#!/bin/bash\n# Check whether the user is root (UID=0)\nif [[ $EUID -ne 0 ]]; then\n   echo \"Error: this script must be run with sudo privileges\" >&2\n   exit 1\nfi\n\necho \"start config viobot2_usb_netWork.\"\n\nlsusb | grep rk3xxx\n\nsudo echo 'SUBSYSTEM==\"net\", ACTION==\"add\", ATTRS{idVendor}==\"2207\", ATTRS{idProduct}==\"0006\", NAME=\"viobot2_usb0\"' > /etc/udev/rules.d/viobot2_usb_network.rules\nsudo chmod 644 /etc/udev/rules.d/viobot2_usb_network.rules\nsudo udevadm control --reload-rules && sudo service udev restart && sudo udevadm trigger\n\nsudo cp /etc/netplan/orangepi-default.yaml /etc/netplan/orangepi-default.yaml.bak\necho 'network:\n  version: 2\n  renderer: NetworkManager\n  ethernets:\n    viobot2_usb0:\n      dhcp4: no\n      addresses: [192.168.1.12/24]\n      gateway4: 192.168.1.1\n      nameservers:\n        addresses: [8.8.8.8, 1.1.1.1]' > /etc/netplan/orangepi-default.yaml\n\nsudo netplan apply\n\nifconfig"

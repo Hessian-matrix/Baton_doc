@@ -130,7 +130,7 @@ PRR@PR-VIO:/home/my_relocation# tree
 > 目前此功能并未完全发布，还在稳定性测试中。
 
 **流程：**
-1. 按照手册中[《融合位姿/视觉融合RTK》](https://baton-doc.readthedocs.io/en/viobot2/%E8%9E%8D%E5%90%88%E4%BD%8D%E5%A7%BF/%E8%A7%86%E8%A7%89%E8%9E%8D%E5%90%88%E5%8D%95%E5%A4%A9%E7%BA%BFRTK.html#rtk)的步骤先将rtk的驱动、gnss配置项修改好；
+1. 按照手册中[《融合位姿/视觉融合RTK》](../pose-fusion/single-antenna-rtk.html#rtk)的步骤先将rtk的驱动、gnss配置项修改好；
 2. gnss配置项、/rtk_nmea话题可发布之后，检查`/baton/rtk`是否可以发布；
 3. 启动最新版上位机[roboBaton V20251031](https://www.hessian-matrix.com/wp-content/uploads/2025/11/Viobot_customer_Setup.zip),设置-loop-勾选开启回环/重定位-修改重定位文件路径-取消勾选开启回环/重定位-勾选记录建图信息
 4. 勾选记录建图信息之后启动stereo3，对着建图区域运行，采集完建图区域的数据之后，上位机上停止算法；

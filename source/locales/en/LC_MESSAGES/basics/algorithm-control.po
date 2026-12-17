@@ -1,0 +1,67 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "算法控制"
+msgstr "Algorithm control"
+
+msgid "一.上位机控制"
+msgstr "1. Host application control"
+
+msgid "状态反馈在系统反馈出会根据当前系统状态显示。"
+msgstr "The system feedback area displays the current system status."
+
+msgid "控制是在操作栏里面的一个选项三个按键。包括启动/停止、重启和重置。"
+msgstr "The control option in the operation bar has three buttons: start/stop, restart and reset."
+
+msgid "二.ROS控制"
+msgstr "2. ROS control"
+
+msgid "算法的控制我们整合成了一个ROS msg，具体的msg信息可以查看ros_interface（相应的ROS2是ros2_interfaces）里面的system_ctrl包的algo_ctrl.msg"
+msgstr "Algorithm control is provided as a ROS message. See algo_ctrl.msg in the system_ctrl package of ros_interface (ros2_interfaces for ROS2) for its definition."
+
+msgid "分别对应着算法启动/停止，算法重启以及算法重置。"
+msgstr "These correspond to starting/stopping, restarting and resetting the algorithm."
+
+msgid "话题名如下："
+msgstr "The topic name is:"
+
+msgid "命令行发送话题命令如下："
+msgstr "Publish commands from the command line as follows:"
+
+msgid "启动stereo3算法"
+msgstr "Start the stereo3 algorithm"
+
+msgid "停止stereo3算法"
+msgstr "Stop the stereo3 algorithm"
+
+msgid "重启stereo3算法"
+msgstr "Restart the stereo3 algorithm"
+
+msgid "重置stereo3算法"
+msgstr "Reset the stereo3 algorithm"
+
+msgid "ROSdemo里面的例子"
+msgstr "Example in ROSdemo"
+
+msgid "ROS2"
+msgstr "ROS2"
+
+msgid "三.ROS状态反馈"
+msgstr "3. ROS status feedback"
+
+msgid "算法的状态也是一个ROS msg，具体的msg信息可以查看ros_interface里面的system_ctrl包的algo_status.msg"
+msgstr "The algorithm status is also a ROS message. See algo_status.msg in the system_ctrl package of ros_interface for its definition."
+
+msgid "直接字符串打印系统当前算法的状态。"
+msgstr "Print the current algorithm status directly as a string."
+
+msgid "回调函数"
+msgstr "Callback function"
+
+msgid "ros::Publisher pub_stereo3_ctrl = nh.advertise<system_ctrl::algo_ctrl>(\"/baton/stereo3_ctrl\", 2);\nsystem_ctrl::algo_ctrl algo_set;\nalgo_set.algo_enable = false;\nalgo_set.algo_reboot = false;\nalgo_set.algo_reset = false;\n\nros::Rate r(10);\nint v;\n\nwhile(ros::ok()){\n    std::cin >> v;\n    if(v == 1){//设置时需要注意其他的状态位的情况\n        ROS_INFO(\"algo_enable\");\n        algo_set.algo_enable = true;\n        pub_stereo3_ctrl.publish(algo_set);\n    }\n    else if(v == 2){\n        ROS_INFO(\"algo_disable\");\n        algo_set.algo_enable = false;\n        pub_stereo3_ctrl.publish(algo_set);\n    }\n    else if(v == 3){\n        ROS_INFO(\"algo_reboot\");\n        algo_set.algo_reboot= true;\n        algo_set.algo_reset= false;\n        pub_stereo3_ctrl.publish(algo_set);\n    }\n    else if(v == 4){\n        ROS_INFO(\"algo_reset\");\n        algo_set.algo_reboot= false;\n        algo_set.algo_reset= true;\n        pub_stereo3_ctrl.publish(algo_set);\n    }\n    \n    r.sleep();\n    ros::spinOnce(); \n}\n"
+msgstr "ros::Publisher pub_stereo3_ctrl = nh.advertise<system_ctrl::algo_ctrl>(\"/baton/stereo3_ctrl\", 2);\nsystem_ctrl::algo_ctrl algo_set;\nalgo_set.algo_enable = false;\nalgo_set.algo_reboot = false;\nalgo_set.algo_reset = false;\n\nros::Rate r(10);\nint v;\n\nwhile(ros::ok()){\n    std::cin >> v;\n    if(v == 1){//When setting this, consider the other status bits\n        ROS_INFO(\"algo_enable\");\n        algo_set.algo_enable = true;\n        pub_stereo3_ctrl.publish(algo_set);\n    }\n    else if(v == 2){\n        ROS_INFO(\"algo_disable\");\n        algo_set.algo_enable = false;\n        pub_stereo3_ctrl.publish(algo_set);\n    }\n    else if(v == 3){\n        ROS_INFO(\"algo_reboot\");\n        algo_set.algo_reboot= true;\n        algo_set.algo_reset= false;\n        pub_stereo3_ctrl.publish(algo_set);\n    }\n    else if(v == 4){\n        ROS_INFO(\"algo_reset\");\n        algo_set.algo_reboot= false;\n        algo_set.algo_reset= true;\n        pub_stereo3_ctrl.publish(algo_set);\n    }\n    \n    r.sleep();\n    ros::spinOnce(); \n}\n"
+
+msgid "ros::Subscriber sub_algo_status = nh.subscribe(\"/baton/algo_status\", 2, algo_status_callback);//定义订阅者并注册回调函数"
+msgstr "ros::Subscriber sub_algo_status = nh.subscribe(\"/baton/algo_status\", 2, algo_status_callback);//Define the subscriber and register the callback"

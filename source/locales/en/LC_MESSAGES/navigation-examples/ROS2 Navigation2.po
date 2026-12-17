@@ -1,0 +1,93 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024, hessian
+# This file is distributed under the same license as the Viobot2用户手册 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Viobot2用户手册 \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:40+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:1
+msgid "ROS2 Navigation2例程"
+msgstr "ROS2 Navigation2 example"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:3
+msgid "例程代码地址"
+msgstr "Example code repository"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:5
+msgid "注：此教程以轮式机器人作为一个样例，具体的应用还需要用户自己去做更深入的开发，目前建图还未支持构建栅格地图。"
+msgstr "Note: This tutorial uses a wheeled robot as an example. Further development is required for your specific application. Mapping does not currently support building occupancy grid maps."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:7
+msgid "此项目目的是发布nav2所需的必要tf变换。"
+msgstr "This project publishes the TF transforms required by Nav2."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:9
+msgid "先运行viobot的里程计算法，该节点就会获取算法的位姿数据，然后根据设备和机器人的外参关系，发布map -> odom -> base_link的tf变换。"
+msgstr "First run the Viobot odometry algorithm. The node obtains pose data from the algorithm and publishes the map -> odom -> base_link TF transforms based on the extrinsic relationship between the device and the robot."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:11
+msgid "map目录下的地图为空地图，可用于无先验地图时的nav2使用。"
+msgstr "The map in the map directory is empty and can be used with Nav2 when no prior map is available."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:13
+msgid "使用说明"
+msgstr "Instructions"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:15
+msgid "1、编译该项目"
+msgstr "1. Build the project"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:21
+msgid "2、运行节点"
+msgstr "2. Run the node"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:28
+msgid "3、运行nav2启动文件"
+msgstr "3. Run the Nav2 launch file"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:34
+msgid "上面的地图路径需要根据具体路径进行修改"
+msgstr "Change the map path above to the actual path."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:36
+msgid "4、开始导航"
+msgstr "4. Start navigation"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:42
+msgid "在地图上给出Nav2 Goal"
+msgstr "Set a Nav2 Goal on the map."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:44
+msgid "此时就会看到规划出一条轨迹"
+msgstr "A planned trajectory will appear."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:46
+msgid "5、运行车辆控制节点"
+msgstr "5. Run the vehicle control node"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:48
+msgid "此时运行你们的车辆控制节点即可"
+msgstr "Now run your vehicle control node."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:50
+msgid "注意事项"
+msgstr "Notes"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:52
+msgid "代码里面需要设备跟机器人之间的外参，需要根据实际情况做出修改。"
+msgstr "The code requires the extrinsic parameters between the device and the robot; change them to match your setup."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/navigation-examples/ROS2 Navigation2.md:54
+msgid "经测试，直接使用机械图纸的参数也能满足正常使用"
+msgstr "Tests show that parameters taken directly from the mechanical drawings are also sufficient for normal operation."

@@ -1,0 +1,30 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: en\n"
+
+msgid "融合位姿"
+msgstr "Pose fusion"
+
+msgid "本栏目说明如何融合视觉里程计与 RTK / GNSS，在获得全局位置的同时保持局部运动轨迹连续，并增强弱卫星环境下的定位可用性。"
+msgstr "This section describes fusing visual odometry with RTK / GNSS to obtain global position while maintaining a continuous local trajectory and improving positioning availability in weak satellite signal environments."
+
+msgid "方案特点"
+msgstr "Solution features"
+
+msgid "单天线 RTK 提供全局位置，视觉里程计补充连续、高频的局部运动信息。"
+msgstr "Single-antenna RTK provides global position, while visual odometry supplies continuous, high-frequency local motion information."
+
+msgid "双天线 RTK 在全局位置之外提供航向观测，改善系统朝向约束。"
+msgstr "Dual-antenna RTK provides heading observations as well as global position, improving orientation constraints."
+
+msgid "配置过程覆盖 NMEA / RTK 数据接入、坐标外参和融合参数。"
+msgstr "Configuration covers NMEA / RTK data input, coordinate extrinsics, and fusion parameters."
+
+msgid "推荐入口"
+msgstr "Recommended starting points"
+
+msgid ":doc:`视觉融合单天线 RTK <single-antenna-rtk>`"
+msgstr ":doc:`Vision fusion with single-antenna RTK <single-antenna-rtk>`"
+
+msgid ":doc:`视觉融合双天线 RTK <dual-antenna-rtk>`"
+msgstr ":doc:`Vision fusion with dual-antenna RTK <dual-antenna-rtk>`"
+

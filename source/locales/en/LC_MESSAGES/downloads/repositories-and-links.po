@@ -1,0 +1,34 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "代码仓库和链接汇总"
+msgstr "Repositories and links"
+
+msgid "开源仓库"
+msgstr "Open-source repositories"
+
+msgid "RTK驱动: Github: https://github.com/Hessian-matrix/HM_RTK_driver"
+msgstr "RTK driver: GitHub: https://github.com/Hessian-matrix/HM_RTK_driver"
+
+msgid "SDK Demo: Github: https://github.com/Hessian-matrix/SDK_Demo"
+msgstr "SDK Demo: GitHub: https://github.com/Hessian-matrix/SDK_Demo"
+
+msgid "ROS1 Msg文件 GitHub: https://github.com/Hessian-matrix/ROS_interfaces"
+msgstr "ROS1 message files: GitHub: https://github.com/Hessian-matrix/ROS_interfaces"
+
+msgid "ROS2 Msg文件 Github: https://github.com/Hessian-matrix/ROS2_interfaces"
+msgstr "ROS2 message files: GitHub: https://github.com/Hessian-matrix/ROS2_interfaces"
+
+msgid "导航应用Demo Github: https://github.com/Hessian-matrix/nav_demo"
+msgstr "Navigation application demo: GitHub: https://github.com/Hessian-matrix/nav_demo"
+
+msgid "下载链接"
+msgstr "Downloads"
+
+msgid "RoboBaton客户端      官网下载"
+msgstr "RoboBaton client: download from the official website"
+
+msgid "Viobot2固件       官网下载更新文件"
+msgstr "Viobot2 firmware: download the update file from the official website"

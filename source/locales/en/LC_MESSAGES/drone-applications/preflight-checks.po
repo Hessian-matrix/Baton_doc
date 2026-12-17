@@ -1,0 +1,121 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "使用前检查"
+msgstr "Preflight Checks"
+
+msgid "每次通电和起飞前按下表逐项确认；首次使用必须完成整表检查。任一项不通过都不得起飞。"
+msgstr "Check each item below before every power-up and takeoff; complete the entire checklist on first use. Do not take off if any item fails."
+
+msgid "1. 安全前提"
+msgstr "1. Safety Prerequisites"
+
+msgid "螺旋桨已拆除，接线和上电检查期间无人靠近桨叶。"
+msgstr "Propellers are removed, and nobody is near the blades during wiring and power-up checks."
+
+msgid "飞控已完成机架、IMU、罗盘、遥控器、飞行模式和失效保护的初始化。"
+msgstr "Flight controller initialization of the frame, IMU, compass, remote control, flight modes, and failsafes is complete."
+
+msgid "飞控已配置任务所需的定位接口：局部位姿使用外部视觉，地理位置使用 MAVLink GPS。"
+msgstr "The flight controller positioning interface is configured for the mission: external vision for local pose and MAVLink GPS for geographic position."
+
+msgid "2. 接线与供电"
+msgstr "2. Wiring and Power"
+
+msgid "D20 接 Lite 的 ttyS3，TX/RX 交叉并可靠共地；Lite 的 ttyS4 接飞控 MAVLink UART，只接 TX、RX 和 GND。"
+msgstr "D20 connects to Lite ttyS3 with TX/RX crossed and a reliable common ground; Lite ttyS4 connects to the flight controller MAVLink UART using only TX, RX, and GND."
+
+msgid "接头无松动、发热或反接；D20 天线牢固、天空视野良好。"
+msgstr "Connectors are secure, not overheating, and not reversed; the D20 antenna is secure with a good view of the sky."
+
+msgid "Lite 网络连通，Web 控制台可以正常访问，顶部运行状态正常。"
+msgstr "Lite network connectivity works, the web console is accessible, and the status at the top is normal."
+
+msgid "3. 配置核对"
+msgstr "3. Configuration Checks"
+
+msgid "飞控 UART 为 MAVLink2、921600 bps，未与其他外设冲突。"
+msgstr "The flight controller UART uses MAVLink2 at 921600 bps and does not conflict with other peripherals."
+
+msgid "Web 中飞控串口、RTK 开关、RTK 串口、RTK 波特率与现场实际连接一致。"
+msgstr "The web console's flight controller serial port, RTK switch, RTK port, and RTK baud rate match the actual installation."
+
+msgid "RTK 外参为实测值，方向为相对左目相机的右、下、前。"
+msgstr "RTK extrinsics are measured values using right, down, and forward relative to the left camera."
+
+msgid "相机安装方向与 Type-C 朝向的实际安装一致。"
+msgstr "The camera mounting orientation matches the actual Type-C direction."
+
+msgid "Lite 的融合输出与飞控接口一致：局部位姿对应 fusion_odom，经纬度对应 lla_odom。"
+msgstr "The Lite fused output matches the flight controller interface: fusion_odom for local pose and lla_odom for latitude/longitude."
+
+msgid "修改后已保存并重启，页面参数与重启前一致。"
+msgstr "Changes were saved and restarted, and the page parameters match their pre-restart values."
+
+msgid "4. D20 与 GPS 输入"
+msgstr "4. D20 and GPS Input"
+
+msgid "D20 定位状态稳定，差分状态满足任务要求。"
+msgstr "D20 positioning is stable and correction status meets mission requirements."
+
+msgid "Web 状态中 RTK 串口输入持续更新，“实时频率”与 D20 实际输出频率接近，“转发延迟”稳定且不持续增长。"
+msgstr "The web status shows continuous RTK serial input updates, Real-time Frequency (实时频率) close to the actual D20 output rate, and stable Forwarding Delay (转发延迟) that does not continually increase."
+
+msgid "地面站显示对应 GPS 实例的 fix、卫星数、位置和速度持续更新。"
+msgstr "The ground station continuously updates the corresponding GPS instance's fix, satellite count, position, and velocity."
+
+msgid "Home 可以正常建立，没有持续的 GPS 拒绝或初始化告警。"
+msgstr "Home can be established normally, with no persistent GPS rejection or initialization warnings."
+
+msgid "仅在转发 D20 时，不需要启动 Stereo3，只要确认 D20 数据持续转发且飞控正常接收。"
+msgstr "When forwarding only D20, Stereo3 need not be started; confirm that D20 data is forwarded continuously and received by the flight controller."
+
+msgid "5. 使用融合地理位置时"
+msgstr "5. When Using Fused Geographic Position"
+
+msgid "里程计输入为 lla_odom，视觉定位已运行。"
+msgstr "Odometry input is lla_odom and visual localization is running."
+
+msgid "融合数据连续有效约 5 秒后接管 GPS 输入；接管前后位置和速度连续，无跳变。"
+msgstr "Fused data takes over the GPS input after approximately 5 seconds of continuous validity; position and velocity remain continuous without jumps across the handover."
+
+msgid "若长时间仍在使用 D20 数据，说明融合尚未进入有效状态，按常见问题与排查处理，不要带问题起飞。"
+msgstr "If D20 data remains in use for a long time, fusion has not become valid. Follow [Troubleshooting and FAQ](diagnostics.md); do not take off with the issue unresolved."
+
+msgid "融合无效或中断时，Lite 会在 D20 数据可用的情况下回退转发 D20；确认回退后 GPS 状态仍持续有效。"
+msgstr "If fusion is invalid or interrupted, Lite falls back to forwarding D20 when available; confirm GPS status remains continuously valid after fallback."
+
+msgid "6. 使用融合局部位姿时"
+msgstr "6. When Using Fused Local Pose"
+
+msgid "地面站持续收到 ODOMETRY 或外部视觉数据，估计器已采用相应观测。"
+msgstr "The ground station continuously receives ODOMETRY or external vision data, and the estimator uses the corresponding observations."
+
+msgid "静态下位置和速度没有持续漂移；设备移动方向与地面站显示的位置、速度方向一致，符号和航向正确。"
+msgstr "Position and velocity do not drift continuously while stationary; device movement agrees with the position and velocity directions shown by the ground station, with correct signs and heading."
+
+msgid "使用 ArduPilot 时检查 EKF3 ExternalNav 状态；使用 PX4 时检查 EKF2 External Vision 及创新量。"
+msgstr "For ArduPilot, check EKF3 ExternalNav status; for PX4, check EKF2 External Vision and innovations."
+
+msgid "同时使用 D20 与 fusion_odom 时，确认 GPS 和视觉两路数据都在持续更新。"
+msgstr "When using D20 and fusion_odom together, confirm both GPS and vision data update continuously."
+
+msgid "7. 飞控安全设置"
+msgstr "7. Flight Controller Safety Settings"
+
+msgid "若使用 EKF 来源切换，切换通道与遥控器实际通道一致，且未与飞行模式、返航、急停等功能复用。"
+msgstr "If EKF source switching is used, the switch channel matches the actual RC channel and is not shared with flight mode, return-to-home, emergency stop, or other functions."
+
+msgid "失效保护、返航高度和电子围栏符合现场条件。"
+msgstr "Failsafes, return altitude, and geofence suit site conditions."
+
+msgid "定位来源、飞行模式和解锁条件均已在飞控中确认，不依赖关闭安全检查来获得解锁。"
+msgstr "Localization source, flight mode, and arming conditions are confirmed in the flight controller; arming does not depend on disabling safety checks."
+
+msgid "飞行中保留人工接管和切回已验证定位来源的手段。"
+msgstr "Retain the ability to take manual control and switch back to a verified localization source during flight."
+
+msgid "Web 状态不能代替飞控确认。任何轴向、符号或来源状态不确定时，都不得解锁。"
+msgstr "Web status cannot replace confirmation on the flight controller. Never arm if any axis direction, sign, or source status is uncertain."

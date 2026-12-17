@@ -1,0 +1,34 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Viobot2 Lite多融无人机应用"
+msgstr "Viobot2 Lite Multi-Sensor Fusion for Drones"
+
+msgid "VIObot2 Lite 融合双目视觉定位与 RTK：双目相机和 IMU 跟踪飞机相对周围环境的运动，D20 提供地理位置参考，用于校正累积漂移。"
+msgstr "VIObot2 Lite fuses stereo visual localization with RTK: the stereo cameras and IMU track aircraft motion relative to its surroundings, while D20 provides a geographic reference to correct accumulated drift."
+
+msgid "本组合产品涉及飞行安全。使用前必须完整阅读相关文档，并在拆桨条件下完成接线检查、方向检查和地面验收。不得以关闭飞控安全检查代替故障排查。"
+msgstr "This product combination affects flight safety. Read the relevant documentation in full and complete wiring, direction, and ground acceptance checks with the propellers removed before use. Never disable flight controller safety checks instead of troubleshooting."
+
+msgid "按应用需求使用融合定位"
+msgstr "Use Fused Localization for Your Application"
+
+msgid "**局部导航**：定点悬停、相对位移控制需要本地位置、姿态和速度。通过 ``fusion_odom`` 将融合里程计接入飞控的外部视觉接口。"
+msgstr "**Local navigation**: Position hold and relative displacement control require local position, attitude, and velocity. Connect fused odometry to the flight controller's external vision interface using ``fusion_odom``."
+
+msgid "**地理坐标导航**：按经纬度执行航点任务时，通过 ``lla_odom`` 将融合位置和对地速度接入支持 MAVLink GPS 的飞控。"
+msgstr "**Geographic navigation**: For latitude/longitude waypoint missions, use ``lla_odom`` to supply fused position and ground velocity to a flight controller supporting MAVLink GPS."
+
+msgid "推荐入口"
+msgstr "Recommended Starting Points"
+
+msgid ":doc:`快速开始 <quickstart>`：完成基础接线、Web 配置和首次飞控接入。"
+msgstr ":doc:`Quick Start <quickstart>`: Complete basic wiring, web configuration, and initial flight controller integration."
+
+msgid ":doc:`飞控配置 <flight-controller-setup>`：配置 MAVLink 串口、GPS 和定位来源。"
+msgstr ":doc:`Flight Controller Setup <flight-controller-setup>`: Configure the MAVLink serial port, GPS, and localization sources."
+
+msgid ":doc:`使用前检查 <preflight-checks>`：确认定位输入、坐标方向和飞控状态。"
+msgstr ":doc:`Preflight Checks <preflight-checks>`: Verify localization inputs, coordinate directions, and flight controller status."

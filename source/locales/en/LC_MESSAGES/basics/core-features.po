@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "基本功能"
+msgstr "Basic features"
+
+msgid "设备拿到手当然是要先试一下效果的，这部分可以参考<开机指南>"
+msgstr "To try the device after receiving it, see the startup guide [Getting Started](../getting-started.html)."
+
+msgid "接下来我们就从UI开始熟悉这个产品吧！"
+msgstr "Let's get familiar with the product, starting with the UI."
+
+msgid "一.设备连接与状态"
+msgstr "1. Device connection and status"
+
+msgid "输入设备IP或者是通过自带的局域网设备搜索功能给到正确的IP之后，点击连接，连接成功后连接按键会变成断开键。同时状态框显示为已连接状态，无连接则会显示已断开。"
+msgstr "Enter the device IP or use the built-in LAN device search to obtain it, then click Connect (连接). Once connected, the button changes to Disconnect (断开) and the status box shows Connected (已连接); otherwise it shows Disconnected (已断开)."
+
+msgid "系统框显示的是设备当前算法状态，"
+msgstr "The system box shows the device's current algorithm status."
+
+msgid "此时它的系统的算法状态是停止状态的，这个系统状态有三个状态："
+msgstr "Here the algorithm is stopped. There are three system states:"
+
+msgid "1）停止"
+msgstr "1) Stopped"
+
+msgid "2）stereo3初始化中"
+msgstr "2) Stereo3 initializing"
+
+msgid "3）stereo3运行中"
+msgstr "3) Stereo3 running"
+
+msgid "二.操作栏"
+msgstr "2. Operation bar"
+
+msgid "1.常规操作"
+msgstr "1. General operations"
+
+msgid "首先是操作页面，包含了stereo3算法的启动、停止、重启和重置(注：重置不会清掉已加载到内存的词袋地图)"
+msgstr "The operation page includes controls to start, stop, restart and reset stereo3. Note: reset does not clear a bag-of-words map already loaded in memory."
+
+msgid "清除轨迹：清除UI当前显示的轨迹和点云。"
+msgstr "Clear trajectory (清除轨迹): clear the trajectory and point cloud currently shown in the UI."
+
+msgid "查看地图：查看保存的bow关键帧的位姿。"
+msgstr "View map (查看地图): view the poses of saved BOW keyframes."
+
+msgid "开始建图：保存bow后重建用于重定位的图。"
+msgstr "Start mapping (开始建图): reconstruct the map used for relocalization after saving the BOW."
+
+msgid "保存BOW ：将本次运行生成的词袋地图保存到指定路径。"
+msgstr "Save BOW (保存BOW): save the bag-of-words map generated in this run to the specified path."
+
+msgid "关闭视频 ：关闭UI视频流显示。"
+msgstr "Close video (关闭视频): turn off the UI video stream display."
+
+msgid "设备重启：点击按钮后，整个设备系统会直接重启，用于一些配置项修改生效。"
+msgstr "Restart device (设备重启): immediately restart the entire device so certain configuration changes take effect."
+
+msgid "坐标 ：设备当前位姿显示。"
+msgstr "Coordinates (坐标): display the device's current pose."
+
+msgid "设置：调出设置页面"
+msgstr "Settings (设置): open the settings page."
+
+msgid "2.record操作页"
+msgstr "2. Record page"
+
+msgid "用于设备录制rosbag，Cam+IMU勾选会录制传感器的数据，算法开启后algo_result勾选会录制算法运行过程产生的结果。"
+msgstr "Record ROS bags on the device. Select Cam+IMU to record sensor data; once the algorithm is running, select algo_result to record its results."
+
+msgid "数据包保存路径：需要填设备的绝对路径，如：/root/baton_bag/ 注：保证路径存在前后斜杠要有"
+msgstr "Bag save path: enter an absolute path on the device, such as /root/baton_bag/. Ensure the path exists and includes leading and trailing slashes."
+
+msgid "录制时长：设置录包的时间长度，单位为s。须注意录制的数据包的大小，传感器数据30s大概是                      280M左右。"
+msgstr "Recording duration: set the length in seconds. Be mindful of bag size: 30 seconds of sensor data is approximately 280 MB."
+
+msgid "~~3.显示设置页面~~"
+msgstr "~~3. Display settings page~~"
+
+msgid "~~勾选点云是否显示，默认开，点云呈散射形。一般建议不开。~~"
+msgstr "~~Select whether to display the point cloud. It is enabled by default and appears scattered; disabling it is generally recommended.~~"
+
+msgid "~~包含一些类型选择和显示范围的设置，暂时对于用户来说作用不大。~~"
+msgstr "~~Includes type and display range settings that are not currently very useful to users.~~"
+
+msgid "三.odom数据显示"
+msgstr "3. Odometry display"
+
+msgid "odom数据悬浮显示在右上角，显示的数据包括当前设备对于算法开启时第一个位姿（0，0，0，0，0，0，0）的欧拉角，位置差，以及设备当前的线速度和角速度。"
+msgstr "Odometry floats in the upper-right corner. It shows the current device's Euler angles and position difference relative to the first pose when the algorithm started (0, 0, 0, 0, 0, 0, 0), as well as its current linear and angular velocities."
+
+msgid "四.视频流显示"
+msgstr "4. Video stream display"
+
+msgid "支持rtsp视频流推流双目视频，可用vlc等软件预览视频流，rtsp视频流地址如下："
+msgstr "Stereo video can be streamed over RTSP and previewed with VLC or similar software. The RTSP address is:"
+
+msgid "显示当前双目图像，连续推流就成了视频流。"
+msgstr "Displays the current stereo images; continuous streaming produces video."
+
+msgid "五.三维空间相机位姿"
+msgstr "5. Camera pose in 3D space"
+
+msgid "红色框的锥形框框就是当前相机在三维空间的位姿，这个界面是三维的，可以拖拽切换视角，使用鼠标滚轮放大和缩小。"
+msgstr "The red conical frame represents the current camera pose in 3D space. Drag to change the viewing angle and use the mouse wheel to zoom."
+
+msgid "六.设置页面"
+msgstr "6. Settings page"
+
+msgid "设置页面包含了以上几个选项卡。"
+msgstr "The settings page contains the tabs shown above."
+
+msgid "1.network"
+msgstr "1. network"
+
+msgid "网络设置页面，点开设置页面，会自动获取当前设置的IP地址，需要修改IP则直接输入对应的IP、子网掩码和网关，点击确定即可。设置网络需要重启设备才能生效。"
+msgstr "The network settings page automatically retrieves the current IP. To change it, enter the IP, subnet mask and gateway and click Confirm (确定). Restart the device for network settings to take effect."
+
+msgid "2.loop"
+msgstr "2. loop"
+
+msgid "回环设置："
+msgstr "Loop closure settings:"
+
+msgid "开启回环/重定位：在使用历史词袋地图时，勾选会自动加载下面路径下的词袋地图，并且算法运行时自动添加关键帧。（此功能也用于重定位的数据采集）"
+msgstr "Enable loop closure/relocalization (开启回环/重定位): when using a historical bag-of-words map, check this to load the map from the path below automatically and add keyframes while the algorithm runs. This is also used to collect relocalization data."
+
+msgid "重定位文件路径：设置保存词袋地图的路径。注意：该路径是在设备上的。"
+msgstr "Relocalization file path (重定位文件路径): set the bag-of-words map save path. This path is on the device."
+
+msgid "3.baton"
+msgstr "3. baton"
+
+msgid "相机的基本设置"
+msgstr "Basic camera settings"
+
+msgid "imu频率：默认200Hz，现最高支持400Hz，没有特殊需求一般不建议修改。"
+msgstr "IMU frequency: defaults to 200 Hz; the current maximum is 400 Hz. Changing it is generally not recommended without a specific need."
+
+msgid "image频率：相机帧率，一般有几个常用帧率挡位可调。"
+msgstr "Image frequency: camera frame rate, adjustable among several common settings."
+
+msgid "自动曝光：前面的勾勾上则开启自动曝光，根据下面设置的常规亮度来调节相机成像亮度，如果不需                  要自动曝光，则将勾去掉，单独设置下面的曝光时间。"
+msgstr "Auto exposure (自动曝光): check to adjust image brightness automatically according to the normal brightness setting below. Otherwise uncheck it and set exposure time manually."
+
+msgid "深度图：HM_INSIDE应用，勾选后能用左右双目计算出视野中的深度信息，具体查看HM_INSIDE应用；"
+msgstr "Depth map (深度图): an HM_INSIDE application. Check to calculate depth in the field of view from the stereo cameras; see HM_INSIDE for details."
+
+msgid "自动增益：前面的勾勾上则开启自动增益，该功能在场景特别暗的时候好用，但在一般场景下，开启                      自动增益可能会影响算法精度。"
+msgstr "Auto gain (自动增益): useful in very dark scenes, but may affect algorithm accuracy in ordinary scenes."
+
+msgid "曝光时间：曝光时间在去掉上面的自动曝光的勾时可设置，如果要用到这个设置，可能需要用户自行                      根据不同设置值下的成像表现来设置，属于经验值。调大图片 会变亮，调小会变暗，取值                      范围：1~65535。"
+msgstr "Exposure time (曝光时间): available when auto exposure is unchecked. Choose empirically based on image appearance at different values. Higher values brighten the image and lower values darken it; range: 1–65535."
+
+msgid "增益等级：自动增益勾去掉时可设置，推荐值1，如果画面太暗，效果不佳可设置为2。"
+msgstr "Gain level (增益等级): available when auto gain is unchecked. The recommended value is 1; use 2 if the image is too dark and results are poor."
+
+msgid "常规亮度：推荐室内：80~95;室外：120~135；根据画面亮度手动调节。"
+msgstr "Normal brightness (常规亮度): recommended values are 80–95 indoors and 120–135 outdoors. Adjust manually to suit the image."
+
+msgid "namespace: 设置当前相机的话题前缀，默认为baton。"
+msgstr "namespace: set the current camera's topic prefix; default baton."
+
+msgid "DOMAIN_ID: 用于设置ROS2多机通信里面的domain_id，默认为-1，不启用。                     （注：ROS版本是没有这个设置的）"
+msgstr "DOMAIN_ID: set domain_id for ROS2 multi-host communication; default -1, disabled. This setting is not present in the ROS version."
+
+msgid "4.version"
+msgstr "4. version"
+
+msgid "记录了当前设备的SN号以及软硬件版本。集成了更新功能。"
+msgstr "Shows the device serial number and software and hardware versions, and includes an update function."
+
+msgid "rtsp://192.168.1.100:554/PRR\n# ip地址改为viobot2的ip地址"
+msgstr "rtsp://192.168.1.100:554/PRR\n# Change the IP address to the Viobot2 IP address"

@@ -1,0 +1,31 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "ROS 多机通信"
+msgstr "ROS multi-host communication"
+
+msgid "本栏目说明 VIObot2 与开发主机、机器人主控之间的 ROS1 和 ROS2 多机通信配置。配置前应确保设备处于同一网络且能够互相 ``ping`` 通。"
+msgstr "This section describes ROS1 and ROS2 multi-host communication between VIObot2, a development host and a robot controller. Before configuring, ensure that the devices are on the same network and can ``ping`` each other."
+
+msgid "核心内容"
+msgstr "Key topics"
+
+msgid "ROS1 主从机：统一 ``ROS_MASTER_URI`` 并正确设置各主机地址。"
+msgstr "ROS1 master and client: use the same ``ROS_MASTER_URI`` and set each host address correctly."
+
+msgid "ROS1 多 Master：在多个 ROS Master 之间同步所需话题。"
+msgstr "ROS1 multiple masters: synchronize required topics between ROS masters."
+
+msgid "ROS2 多机通信：通过相同的 Domain ID 和网络配置发现节点。"
+msgstr "ROS2 multi-host communication: discover nodes using the same Domain ID and network configuration."
+
+msgid "推荐入口"
+msgstr "Recommended starting points"
+
+msgid ":doc:`配置 ROS1 主从机 <ros1-master-client>`"
+msgstr ":doc:`Configure a ROS1 master and client <ros1-master-client>`"
+
+msgid ":doc:`配置 ROS2 多机通信 <ros2-multi-host>`"
+msgstr ":doc:`Configure ROS2 multi-host communication <ros2-multi-host>`"

@@ -1,0 +1,46 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Viobot2简介"
+msgstr "Introduction to Viobot2"
+
+msgid "一、产品概述"
+msgstr "1. Product Overview"
+
+msgid "Viobot2是一款应用于机器人的前端定位模块，通过双目摄像头和自带的imu采集环境以及自身数据，计算并输出设备自身的当前位姿。"
+msgstr "Viobot2 is a front-end localization module for robots. It uses stereo cameras and its built-in IMU to collect environmental and motion data, then calculates and outputs its current pose."
+
+msgid "Viobot2自带的stereo3、stereo4算法采用双目直接法耦合imu的方式，计算自身位姿,自带回环功能，能够在重复作业场景自动实现重定位功能。可以通过耦合自带的GNSS模块的数据，实现更稳定的定位,支持RTK、重定位、VIO的多传感数据融合达到更精确、更鲁棒的定位效果。"
+msgstr "The built-in stereo3 and stereo4 algorithms couple a direct stereo method with the IMU to calculate pose. Loop closure enables automatic relocalization in repeated operations. Data from the built-in GNSS module can be fused for more stable localization; RTK, relocalization, and VIO multi-sensor fusion provide more accurate and robust results."
+
+msgid "Viobot2自带系统默认为Ubuntu20.04 + ROS noetic （可选配 Ubuntu22.04 +ROS humble），可作为一个开发平台，我们的传感器读取和算法计算只用了30%CPU，还有未使用的GPU以及6TOPs的NPU，剩余的算力，用户可以自己进行开发使用。"
+msgstr "Viobot2 ships with Ubuntu 20.04 and ROS Noetic by default, with Ubuntu 22.04 and ROS Humble available as an option. It can serve as a development platform: sensor acquisition and algorithm processing use only 30% of the CPU, leaving the GPU, 6 TOPS NPU, and remaining compute capacity available for user development."
+
+msgid "用户购买时可选主板配置为：4GB+32GB和8GB+32GB两种内存组合，两种配置的性能并无区别。"
+msgstr "The motherboard is available in 4 GB + 32 GB and 8 GB + 32 GB configurations, with no performance difference between them."
+
+msgid "外引了一个USBA口、一个TF座、一路CAN、一路I2C、一路UART接口出来，还有板载一个SATA口、DEBUG串口、一路普通串口、还有两个软排线座接口可以接额外的相机模块。"
+msgstr "External interfaces include one USB-A port, one TF card slot, and one each of CAN, I2C, and UART. The board also provides SATA, a debug serial port, a general-purpose serial port, and two flex-cable connectors for additional camera modules."
+
+msgid "由于硬件接口无视频口输出，系统默认为无桌面环境，可使用命令行方式进行开发，也可后续自行参考教程安装桌面系统如xfce、kde、Gnome等。"
+msgstr "Because the hardware has no video output, the system has no desktop environment by default. Develop from the command line, or follow a tutorial to install a desktop such as Xfce, KDE, or GNOME."
+
+msgid "建议采用无linux桌面图形化的开放和使用方式，用户可以使用Mobaxterm、xshell等终端工具用ssh登录Viobot2,登录使用可以参考本文档的开机指南章节"
+msgstr "Command-line development and use without a Linux desktop is recommended. Use an SSH terminal such as MobaXterm or Xshell to log in to Viobot2; see [the getting-started guide](getting-started.md) for login instructions."
+
+msgid "软件包和demo下载地址：Hessian-matrix (github.com) 或者Hessian_matrix (hessian_matrix) - Gitee.com 开源的软件和Demo："
+msgstr "Software packages and demos are available from Hessian-matrix on GitHub or Hessian_matrix on Gitee. Open-source software and demos:"
+
+msgid "二、规格参数："
+msgstr "2. Specifications"
+
+msgid "三、外观总览："
+msgstr "3. Exterior Overview"
+
+msgid "四、产品尺寸："
+msgstr "4. Dimensions"
+
+msgid "五、硬件接口说明"
+msgstr "5. Hardware Interfaces"

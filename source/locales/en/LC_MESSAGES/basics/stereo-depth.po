@@ -1,0 +1,10 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "双目深度"
+msgstr "Stereo depth"
+
+msgid "双目深度请跳转到HM_INSIDE应用的HM双目深度查看"
+msgstr "For stereo depth, see [HM Stereo Depth](../application/hm-stereo-depth.md) in the HM_INSIDE application section."

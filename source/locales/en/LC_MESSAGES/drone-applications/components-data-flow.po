@@ -1,0 +1,52 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "产品组成与数据链路"
+msgstr "Components and Data Flow"
+
+msgid "产品组成"
+msgstr "Components"
+
+msgid "地理坐标导航：融合位置与对地速度"
+msgstr "Geographic Navigation: Fused Position and Ground Velocity"
+
+msgid "默认选择 /baton/stereo3/lla_odom。融合定位就绪前，Bridge 将 D20 的 UBX NAV-PVT 定位结果发为 MAVLink GPS_INPUT。有效的 lla_odom 连续稳定 5 秒后，改用融合位置和速度；若融合数据无效或中断，有可用的 D20 数据时恢复转发 D20。飞控始终接收同一路 GPS 输入，不需要随之切换估计器来源组。"
+msgstr "The default is /baton/stereo3/lla_odom. Before fused localization is ready, Bridge sends the D20 UBX NAV-PVT solution as MAVLink GPS_INPUT. After valid lla_odom remains stable for 5 seconds, it switches to fused position and velocity. If fusion becomes invalid or stops, it resumes forwarding D20 data when available. The flight controller always receives the same GPS input and does not need to switch estimator source sets."
+
+msgid "融合定位使用 WGS84 经纬度和椭球高。Bridge 根据 D20 提供的椭球高与海拔之差，将融合高度换算为 GPS_INPUT 所需的海拔。每帧的三个速度分量直接取自同一帧 lla_odom，表示相对地面的运动，不随机头朝向改变。"
+msgstr "Fused localization uses WGS84 latitude, longitude, and ellipsoidal height. Bridge converts fused height to the altitude required by GPS_INPUT using the difference between ellipsoidal height and altitude supplied by D20. All three velocity components come directly from the same lla_odom frame and represent ground-relative motion, independent of aircraft heading."
+
+msgid "局部导航：融合位置、姿态和速度"
+msgstr "Local Navigation: Fused Position, Attitude, and Velocity"
+
+msgid "选择 /baton/stereo3/fusion_odom 时，Bridge 发送 MAVLink ODOMETRY。位置和姿态相对于本地坐标系，速度在机体前、右、下坐标系中表示。有有效 RTK 时，里程计可利用 RTK 校正；没有 RTK 时，仍可作为视觉惯性里程计使用。输出是局部位姿，不是经纬度。"
+msgstr "When /baton/stereo3/fusion_odom is selected, Bridge sends MAVLink ODOMETRY. Position and attitude are relative to the local frame; velocity is expressed in the body forward-right-down frame. Odometry can use valid RTK corrections, and remains usable as visual-inertial odometry without RTK. The output is a local pose, not latitude and longitude."
+
+msgid "补充：仅转发 D20 定位结果"
+msgstr "Also: Forwarding Only the D20 Solution"
+
+msgid "启用 RTK 输入并连接 D20 和飞控串口，即可将 D20 的位置、对地速度和定位质量作为 GPS_INPUT 发送，无须启动 Stereo3。这里转发的是定位结果，不是 RTCM 差分数据。若同时选择 fusion_odom，同一飞控串口可并行发送 D20 的 GPS_INPUT 和视觉 ODOMETRY。"
+msgstr "Enable RTK input and connect D20 and the flight controller serial ports to send D20 position, ground velocity, and fix quality as GPS_INPUT without starting Stereo3. This forwards the positioning solution, not RTCM correction data. If fusion_odom is also selected, D20 GPS_INPUT and visual ODOMETRY can be sent concurrently over the same flight controller serial port."
+
+msgid "功能边界"
+msgstr "Scope and Limitations"
+
+msgid "D20 的差分账号、NTRIP、LoRa 和接收机输出设置应在 D20 配套工具中完成。"
+msgstr "Configure the D20 correction account, NTRIP, LoRa, and receiver output in the D20 companion tool."
+
+msgid "Web 控制台不替代飞控的机架、IMU、罗盘、遥控器、电机和失效保护初始化。"
+msgstr "The web console does not replace flight controller initialization of the frame, IMU, compass, remote control, motors, and failsafes."
+
+msgid "Bridge 已发送消息，不等于飞控估计器已采用该输入；定位来源由飞控配置决定。"
+msgstr "Messages sent by Bridge are not necessarily accepted by the flight controller estimator; its configuration determines the positioning source."
+
+msgid "RTK 外参用于描述 D20 与左目相机的安装关系。飞控自身的天线杆臂补偿应按飞控坐标系单独填写，不能直接复制。"
+msgstr "RTK extrinsics describe the mounting relationship between D20 and the left camera. Configure the flight controller antenna lever-arm compensation separately in its own coordinate frame; do not copy these values directly."
+
+msgid "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>设备</th>\n<th>主要作用</th>\n<th>用户需要确认的内容</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>VIObot2 Lite</td>\n<td>融合双目相机、IMU 与 D20 的观测，输出局部位姿和地理位置</td>\n<td>相机安装方向、RTK 外参和串口连接</td>\n</tr>\n<tr>\n<td>RTK D20</td>\n<td>提供高精度 GNSS 定位</td>\n<td>天线安装、差分状态、串口输出和波特率</td>\n</tr>\n</tbody>\n</table>"
+msgstr "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>Device</th>\n<th>Primary role</th>\n<th>User checks</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>VIObot2 Lite</td>\n<td>Fuses stereo camera, IMU, and D20 observations to output local pose and geographic position</td>\n<td>Camera orientation, RTK extrinsics, and serial connections</td>\n</tr>\n<tr>\n<td>RTK D20</td>\n<td>Provides high-precision GNSS positioning</td>\n<td>Antenna mounting, correction status, serial output, and baud rate</td>\n</tr>\n</tbody>\n</table>"
+
+msgid "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th><code>lla_odom</code> 字段</th>\n<th><code>GPS_INPUT</code> 字段</th>\n<th>含义</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>twist.twist.linear.x</code></td>\n<td><code>vn</code></td>\n<td>北向速度，向北为正，m/s</td>\n</tr>\n<tr>\n<td><code>twist.twist.linear.y</code></td>\n<td><code>ve</code></td>\n<td>东向速度，向东为正，m/s</td>\n</tr>\n<tr>\n<td><code>twist.twist.linear.z</code></td>\n<td><code>vd</code></td>\n<td>垂直速度，向下为正，m/s；上升 2 m/s 时为 −2</td>\n</tr>\n</tbody>\n</table>"
+msgstr "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th><code>lla_odom</code> field</th>\n<th><code>GPS_INPUT</code> field</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>twist.twist.linear.x</code></td>\n<td><code>vn</code></td>\n<td>North velocity, positive north, m/s</td>\n</tr>\n<tr>\n<td><code>twist.twist.linear.y</code></td>\n<td><code>ve</code></td>\n<td>East velocity, positive east, m/s</td>\n</tr>\n<tr>\n<td><code>twist.twist.linear.z</code></td>\n<td><code>vd</code></td>\n<td>Vertical velocity, positive down, m/s; −2 when ascending at 2 m/s</td>\n</tr>\n</tbody>\n</table>"

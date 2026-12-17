@@ -1,0 +1,30 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: en\n"
+
+msgid "设备adb"
+msgstr "Device ADB"
+
+msgid "adb软件下载https://wwbnp.lanzoum.com/ie6QE3e7fv8j"
+msgstr "Download ADB: https://wwbnp.lanzoum.com/ie6QE3e7fv8j"
+
+msgid "先通过USB-type-c接口连接Viobot2设备，此接口仅为adb，不能使用otg."
+msgstr "First connect the Viobot2 via its USB Type-C port. This port supports ADB only, not OTG."
+
+msgid "打开cmd命令行"
+msgstr "Open the cmd command line."
+
+msgid "进到adb.exe路径下"
+msgstr "Change to the directory containing adb.exe."
+
+msgid "软件会自动搜索设备，将搜索到的设备的唯一码打出来"
+msgstr "The software automatically searches for devices and prints the unique ID of each device found."
+
+msgid "如ed22c951f81d1e23"
+msgstr "For example, ed22c951f81d1e23."
+
+msgid "连接成功后会以root用户连接设备"
+msgstr "After a successful connection, the device is accessed as root."
+
+msgid "修改ip"
+msgstr "Change the IP address"
+

@@ -1,0 +1,100 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024, hessian
+# This file is distributed under the same license as the Viobot2用户手册 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Viobot2用户手册 \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:40+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:1
+msgid "简介"
+msgstr "Introduction"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:6
+msgid "这一次的HM Inside的商用发布，给纯视觉SLAM/VIO带来了更清晰的商用落地可能。我们也将和伙伴们完成更多的SOC平台支持。机器人边缘端传感+算力的组合将直接把所有的中低速机器人形态(轮式、足式、飞行器)从二维带向三维，从狭窄的室内带向更广阔的空间。HM Inside 一共分为四大模块："
+msgstr "The commercial release of HM Inside makes commercial deployment of purely visual SLAM/VIO more practical. Together with our partners, we will support more SoC platforms. Combining sensors and computing at the robot edge will bring all types of low- and medium-speed robots (wheeled, legged, and aerial) from two dimensions into three, and from confined indoor environments into wider spaces. HM Inside has four modules:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:11
+msgid "HM Localization：通过图像与IMU获得相机当前位姿和姿态，即VIO（视觉惯性里程计）；"
+msgstr "HM Localization: Uses images and IMU data to obtain the current camera position and orientation, i.e. visual-inertial odometry (VIO);"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:12
+msgid "HM Planner："
+msgstr "HM Planner:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:13
+msgid "机器人点到点导航系统：给定终点B，自动生成一条从起点A到终点B的路径，并发布机器人速度控制指令。"
+msgstr "Point-to-point robot navigation: Given a destination B, automatically generates a path from start A to destination B and publishes robot velocity control commands."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:14
+msgid "机器人全覆盖导航系统：给定一个闭合范围，自动生成一条该闭合区域的全覆盖路径，并发布机器人速度控制指令。"
+msgstr "Full-coverage robot navigation: Given an enclosed area, automatically generates a path covering the entire area and publishes robot velocity control commands."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:15
+msgid "HM Mapping：通过拍摄大量场景照片构建先验地图，可辅助HM Localization提高精度与稳定性；"
+msgstr "HM Mapping: Builds a prior map from many photographs of the scene, helping HM Localization improve accuracy and stability;"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:16
+msgid "HM Perception："
+msgstr "HM Perception:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:17
+msgid "双目深度：获得深度图，即包含了图像中每个像素的距离信息的图像，可用于机器人导航避障；"
+msgstr "Stereo depth: Produces a depth map containing distance information for every image pixel, for robot navigation and obstacle avoidance;"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:18
+msgid "语义分割：获得相机图像中每个像素属于的物体类别。"
+msgstr "Semantic segmentation: Determines the object class of each pixel in a camera image."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:24
+msgid "适用范围"
+msgstr "Scope"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:26
+msgid "目前Robobaton+HMInside的工作范围和边界是:"
+msgstr "The current operating scope and limitations of Robobaton + HM Inside are:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:28
+msgid "(1) 500平米或以内，不分室内外的大部分场景中的各类机器人三维自主导航定位与感知;"
+msgstr "(1) 3D autonomous navigation, localization, and perception for various robots in most indoor or outdoor environments of up to 500 m²;"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:30
+msgid "(2) HM Localization+组合导航，结合HM Perception实现中低速自由探索。"
+msgstr "(2) HM Localization + integrated navigation, combined with HM Perception, enables free exploration at low to medium speeds."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:32
+msgid "不支持:"
+msgstr "Not supported:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:34
+msgid "(1) 如雪原、隧道等视觉特征/光照太差的场景、精度要求极高的严肃工业场景、海拔30米向上飞行场景。"
+msgstr "(1) Environments with very poor visual features or lighting, such as snowfields and tunnels; demanding industrial applications requiring extremely high accuracy; and flights above 30 m altitude."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:36
+msgid "(2) 目前SFM重建在无纹理区域、走廊白墙场景容易失败。"
+msgstr "(2) SFM reconstruction is currently prone to failure in textureless areas and corridors with white walls."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:38
+msgid "(3) 目前重定位在平坦、开阔、近处特征少的场景重定位精度会降低，系统仍然可以依靠GNSS、RTK以及视觉定位正常工作。"
+msgstr "(3) Relocalization accuracy currently decreases in flat, open areas with few nearby features. The system can still operate normally using GNSS, RTK, and visual localization."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:40
+msgid "(4) 目前重定位并未与GNSS、RTK的信息做耦合，之后有计划做适配，请用户敬请期待。"
+msgstr "(4) Relocalization is not currently coupled with GNSS or RTK data; support is planned for a future release."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Baton_doc/source/application/HM Inside.md:42
+msgid "注意：目前使用HM Inside 的功能会引起较高的散热，如需要长时间工作需要自行解决散热的问题或者等待后续发布的散热模块。"
+msgstr "Note: HM Inside currently generates substantial heat. For prolonged operation, provide your own cooling solution or wait for the cooling module to be released."
+
+msgid "<center style=\"font-size:14px;color:#C0C0C0;\">上两张图：双目深度视差图、双目深度转点云着色图；下两张图：语义分割效果（左：原图， 右：分割以草地为类别的图像）</center> "
+msgstr "<center style=\"font-size:14px;color:#C0C0C0;\">Top: stereo depth disparity and colored point cloud converted from stereo depth; bottom: semantic segmentation (left: original image; right: image segmented with grass as a class)</center> "
