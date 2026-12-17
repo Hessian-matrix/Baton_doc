@@ -1,0 +1,144 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024, hessian
+# This file is distributed under the same license as the baton_doc package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: baton_doc \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:40+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:1
+msgid "Uart_Demo"
+msgstr "Uart_Demo"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:3
+msgid "UART的接口为GH1.25的5pin，从螺丝孔那里开始从左到右分别是GND、TRIG、TX、RX、5V。"
+msgstr "The UART interface is a 5-pin GH1.25 connector. From left to right starting at the screw hole, the pins are GND, TRIG, TX, RX, and 5V."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:7
+msgid "如果是单纯串口通信的话就是接GND、TX、RX即可，需要注意的是串口电平是3.3V的如果接了5V会把串口烧掉。"
+msgstr "For serial communication alone, connect GND, TX, and RX. The serial logic level is 3.3V; connecting 5V will burn out the serial port."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:9
+msgid "Demo代码地址：Hessian-matrix/mini_serial_demo: serial demo for baton_mini"
+msgstr "Demo code: Hessian-matrix/mini_serial_demo: serial demo for baton_mini"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:11
+msgid "一.数据协议"
+msgstr "I. Data protocol"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:13
+msgid "串口波特率：115200"
+msgstr "Serial baud rate: 115200"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:15
+msgid "1.系统控制帧"
+msgstr "1. System control frame"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:17
+msgid "单帧共34byte"
+msgstr "Each frame is 34 bytes."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:50
+msgid "控制位："
+msgstr "Control bits:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:52
+msgid "0x01 启动算法程序"
+msgstr "0x01 Start the algorithm program"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:53
+msgid "0x02 停止算法程序"
+msgstr "0x02 Stop the algorithm program"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:54
+msgid "0x03 重启算法程序"
+msgstr "0x03 Restart the algorithm program"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:56
+msgid "algo_type:"
+msgstr "algo_type:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:58
+msgid "0x00: 选择stereo3算法、"
+msgstr "0x00: Select the stereo3 algorithm"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:60
+msgid "0x01: 选择stereo4算法"
+msgstr "0x01: Select the stereo4 algorithm"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:62
+msgid "校验和： 计算校验和时从第3byte的控制位开始计算，一直累加到保留位的最后一位为止，一共要计算29bit"
+msgstr "Checksum: Sum from the control bits in the third byte through the last reserved bit, for a total of 29 bits."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:71
+msgid "以下是启动stereo3/stereo4的完整十六进制数据，可在串口工具中以十六进制发送："
+msgstr "The complete hexadecimal data for starting stereo3/stereo4 is shown below; it can be sent as hexadecimal in a serial tool:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:73
+msgid "stereo3"
+msgstr "stereo3"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:75
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:95
+msgid "启动："
+msgstr "Start:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:81
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:101
+msgid "停止："
+msgstr "Stop:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:87
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:107
+msgid "重启："
+msgstr "Restart:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:93
+msgid "stereo4"
+msgstr "stereo4"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:113
+msgid "2.姿态输出帧"
+msgstr "2. Attitude output frame"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:115
+msgid "单帧共61byte"
+msgstr "Each frame is 61 bytes."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:154
+msgid "数据位： 数据位传输的是结构体通过内存拷贝到char数组上的方式传输，实际上就是float型数据在内存中存放的数据位，同理解析时也是通过memcpy进行内存拷贝解码。"
+msgstr "Data bits: The structure is transmitted by copying its memory into a char array; the data bits are the in-memory representation of float values. Decode similarly using memcpy."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:156
+msgid "校验和： 计算校验和的方式和系统控制帧的计算方式相同。"
+msgstr "Checksum: Calculate it in the same way as for the system control frame."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:158
+msgid "数据位的结构体示例："
+msgstr "Example data structure for the data bits:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/Uart_Demo.md:173
+msgid "二.示例代码"
+msgstr "II. Example code"
+
+msgid "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>帧头</th>\n<th>控制位</th>\n<th>algo_type</th>\n<th>保留位</th>\n<th>和校验位</th>\n<th>帧尾</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0x67 0x28</td>\n<td>控制系统运行状态的指令</td>\n<td>切换stereo3/stereo4算法</td>\n<td>保留位，保持全0</td>\n<td>累加和（不包含帧头帧尾校验位）</td>\n<td>0x09 0x0d</td>\n</tr>\n<tr>\n<td>2byte</td>\n<td>1byte</td>\n<td>1byte</td>\n<td>27byte</td>\n<td>1byte</td>\n<td>2byte</td>\n</tr>\n</tbody>\n</table>"
+msgstr "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>Frame header</th>\n<th>Control field</th>\n<th>algo_type</th>\n<th>Reserved</th>\n<th>Checksum</th>\n<th>Frame tail</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0x67 0x28</td>\n<td>Command controlling system operating state</td>\n<td>Switch between stereo3/stereo4 algorithms</td>\n<td>Reserved, keep all bits zero</td>\n<td>Sum (excluding frame header, frame tail and checksum)</td>\n<td>0x09 0x0d</td>\n</tr>\n<tr>\n<td>2byte</td>\n<td>1byte</td>\n<td>1byte</td>\n<td>27byte</td>\n<td>1byte</td>\n<td>2byte</td>\n</tr>\n</tbody>\n</table>"
+
+msgid "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>帧头</th>\n<th style=\"text-align: center;\">frame_id</th>\n<th>pose</th>\n<th>四元数</th>\n<th>线速度</th>\n<th>角速度</th>\n<th>校验和</th>\n<th>帧尾</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0x66 0x27</td>\n<td style=\"text-align: center;\">int</td>\n<td>pose的x、y、z三维坐标输出，每个分量4byte</td>\n<td>x、y、z、w四个分量，每个分量4byte</td>\n<td>lx、ly、lz三个分量，每个分量4byte</td>\n<td>ax、ay、az三个分量，每个分量4byte</td>\n<td>数据部分（不包含帧头帧尾校验位部分）的所有数据累加和</td>\n<td>0x08 0x0a</td>\n</tr>\n<tr>\n<td>2byte</td>\n<td style=\"text-align: center;\">4byte</td>\n<td>12byte</td>\n<td>16byte</td>\n<td>12byte</td>\n<td>12byte</td>\n<td>1byte</td>\n<td>2byte</td>\n</tr>\n</tbody>\n</table>"
+msgstr "<table border=\"1\" class=\"docutils\">\n<thead>\n<tr>\n<th>Frame header</th>\n<th style=\"text-align: center;\">frame_id</th>\n<th>pose</th>\n<th>Quaternion</th>\n<th>Linear velocity</th>\n<th>Angular velocity</th>\n<th>Checksum</th>\n<th>Frame tail</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0x66 0x27</td>\n<td style=\"text-align: center;\">int</td>\n<td>Pose x, y, z coordinates, 4 bytes per component</td>\n<td>x, y, z, w components, 4 bytes each</td>\n<td>lx, ly, lz components, 4 bytes each</td>\n<td>ax, ay, az components, 4 bytes each</td>\n<td>Sum of all data bytes (excluding frame header, frame tail and checksum)</td>\n<td>0x08 0x0a</td>\n</tr>\n<tr>\n<td>2byte</td>\n<td style=\"text-align: center;\">4byte</td>\n<td>12byte</td>\n<td>16byte</td>\n<td>12byte</td>\n<td>12byte</td>\n<td>1byte</td>\n<td>2byte</td>\n</tr>\n</tbody>\n</table>"
+
+msgid "struct pose_t{\n    float px,py,pz,qx,qy,qz,qw;    //pose 和 四元素\n};\nstruct speed_t{\n    float lx,ly,lz,ax,ay,az;      //线速度 和 角速度\n};\nstruct odom_t{\n    pose_t pose;\n    speed_t speed;\n};"
+msgstr "struct pose_t{\n    float px,py,pz,qx,qy,qz,qw;    //pose and quaternion\n};\nstruct speed_t{\n    float lx,ly,lz,ax,ay,az;      //linear velocity and angular velocity\n};\nstruct odom_t{\n    pose_t pose;\n    speed_t speed;\n};"
+
+msgid "#完整工程：\ngit clone https://github.com/Hessian-matrix/mini_serial_demo.git\n#工程依赖ros-serial库，可以通过apt安装或者下载ros serial的源码\nsudo apt install  ros-noetic-serial\ngit clone https://github.com/wjwwood/serial.git"
+msgstr "# Complete project:\ngit clone https://github.com/Hessian-matrix/mini_serial_demo.git\n# The project depends on ros-serial; install it with apt or download its source\nsudo apt install  ros-noetic-serial\ngit clone https://github.com/wjwwood/serial.git"

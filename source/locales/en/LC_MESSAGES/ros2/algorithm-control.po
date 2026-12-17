@@ -1,0 +1,89 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024, hessian
+# This file is distributed under the same license as the baton_doc package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: baton_doc \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:40+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:1
+msgid "算法控制"
+msgstr "Algorithm Control"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:3
+msgid "一.上位机控制"
+msgstr "I. Host application control"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:7
+msgid "状态反馈在系统反馈出会根据当前系统状态显示。"
+msgstr "The system feedback area displays the current system status."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:9
+msgid "控制是在操作栏里面的一个选项三个按键。包括启动/停止、重启和重置。"
+msgstr "The operation bar contains an option and three controls: start/stop, restart, and reset."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:11
+msgid "二.ROS2控制"
+msgstr "II. ROS2 control"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:13
+msgid "算法的控制我们整合成了一个ROS msg，具体的msg信息可以查看ros2_interface里面的system_ctrl包的AlgoCtrl.msg，需要先下载包的源码在自己电脑上面编译一下后才能使用。"
+msgstr "Algorithm control is packaged as a ROS message. See AlgoCtrl.msg in the system_ctrl package in ros2_interface for details. Download and build the package source on your computer before use."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:17
+msgid "话题名如下："
+msgstr "The topic name is:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:24
+msgid "使用命令行发送话题："
+msgstr "Publish to the topic from the command line:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:25
+msgid "以stereo3为例，stereo4将下面命令的stereo3改为stereo4即可"
+msgstr "The following uses stereo3 as an example; for stereo4, replace stereo3 with stereo4 in the commands."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:27
+msgid "启动stereo3算法"
+msgstr "Start the stereo3 algorithm"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:34
+msgid "停止stereo3算法"
+msgstr "Stop the stereo3 algorithm"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:41
+msgid "重启stereo3算法"
+msgstr "Restart the stereo3 algorithm"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:48
+msgid "重置stereo3算法"
+msgstr "Reset the stereo3 algorithm"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:54
+msgid "三.ROS状态反馈"
+msgstr "III. ROS status feedback"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:56
+msgid "算法的状态也是一个ROS2 msg，具体的msg信息可以查看ros2_interface里面的systtem_ctrl包的AlgoStatus.msg，需要先下载包的源码在自己电脑上面编译一下后才能使用。"
+msgstr "Algorithm status is also a ROS2 message. See AlgoStatus.msg in the systtem_ctrl package in ros2_interface for details. Download and build the package source on your computer before use."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:60
+msgid "直接字符串打印系统当前算法的状态。"
+msgstr "Print the current algorithm status directly as a string."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:62
+msgid "ROS2demo里面的例子"
+msgstr "Example from ROS2demo"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/算法控制.md:68
+msgid "回调函数"
+msgstr "Callback"

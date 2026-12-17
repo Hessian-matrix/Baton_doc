@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "版本更新"
+msgstr "Firmware Updates"
+
+msgid "使用UI连接设备"
+msgstr "Connect to the device using the UI."
+
+msgid "1.查看当前设备软件版本"
+msgstr "1. Check the current device software version"
+
+msgid "点击设置键，再打开version选项卡。"
+msgstr "Click the settings button, then open the version tab."
+
+msgid "2.查看官网最新版本"
+msgstr "2. Check the latest version on the official website"
+
+msgid "进入下载中心 – 黑森矩阵，拉到最底下，查看当前最新的固件版本"
+msgstr "Go to the Hessian Matrix download center and scroll to the bottom to check the latest firmware version."
+
+msgid "image-20250225144021973"
+msgstr "Firmware download page"
+
+msgid "如果官网上面的版本比你手上的设备版本更新，点击更新文件下载即可。下载下来的文件需要先解压拿到update.tar文件,保存到本地。"
+msgstr "If the website has a newer version than your device, download the update file. Extract the downloaded archive and save update.tar locally."
+
+msgid "3.更新"
+msgstr "3. Update"
+
+msgid "点击version页面的“打开更新文件”，选择更新文件update.tar上传到设备里面，上传文件的进度会有显示，如果上传失败或者进度被卡住，有可能是网络不太好，点击“停止上传”，重新再上传就行。"
+msgstr "On the version page, click “打开更新文件” (Open update file), select update.tar, and upload it to the device. Upload progress is displayed. If the upload fails or stalls, the network may be unstable; click “停止上传” (Stop upload) and try again."
+
+msgid "显示完成就可以了。"
+msgstr "Wait until the upload shows complete."
+
+msgid "再点击“在线更新”会开启更新进程，等待更新完成设备会自动重启。"
+msgstr "Click “在线更新” (Online update) to start the update. The device will restart automatically when it finishes."
+
+msgid "重启后再查看当前的版本，版本变为新版本就完成了更新。"
+msgstr "After restarting, check the version again. The update is complete when the new version is shown."
+

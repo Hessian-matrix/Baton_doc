@@ -1,0 +1,11 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Contents:"
+msgstr "Contents:"
+
+msgid "应用Demo"
+msgstr "Application Demos"
+

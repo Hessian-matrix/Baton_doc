@@ -1,0 +1,121 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024, hessian
+# This file is distributed under the same license as the baton_doc package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: baton_doc \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:40+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:1
+msgid "多设备同时接入使用"
+msgstr "Connecting Multiple Devices"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:3
+msgid "如果用户需要多个mini同时接入主机，请参考下面的教程。"
+msgstr "Follow this guide to connect multiple mini devices to a host simultaneously."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:5
+msgid "一.确保供电正常"
+msgstr "I. Ensure adequate power"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:7
+msgid "保证每个USB口输出稳定在5V1.5A以上，才能保证设备正常工作，如果是接的USB HUB，最好增加外部电源供电。"
+msgstr "Ensure each USB port provides a stable output of at least 5V 1.5A for normal operation. If using a USB hub, an external power supply is recommended."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:11
+msgid "二.修改设备配置"
+msgstr "II. Change device settings"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:13
+msgid "由于设备出厂默认IP都是192.168.1.10 多个设备同时接入的话就会出现IP地址冲突的情况，所以我们需要先把各个设备改成不一样的IP。"
+msgstr "Every device defaults to IP 192.168.1.10, so connecting several at once causes an IP conflict. First assign each device a different IP."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:15
+msgid "（1）使用windows上位机连接设备"
+msgstr "(1) Connect the device using the Windows host application"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:17
+msgid "这个参照开机指南，输入IP地址192.168.1.10再点连接即可。"
+msgstr "Follow the startup guide: enter IP address 192.168.1.10 and click Connect."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:19
+msgid "（2）设置设备IP"
+msgstr "(2) Set the device IP"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:21
+msgid "点击设置按键，会弹出设置页面，在network页面，输入想要给设备设置的IP地址和网关，如："
+msgstr "Click Settings (设置) to open the settings page. On the network page, enter the desired device IP address and gateway, for example:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:23
+msgid "IP地址：192.168.2.10"
+msgstr "IP address: 192.168.2.10"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:25
+msgid "网关地址： 192.168.2.1"
+msgstr "Gateway address: 192.168.2.1"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:27
+msgid "点击确定即可。"
+msgstr "Click OK (确定)."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:31
+msgid "注：一般推荐设置为不同段的IP，由于设备接入电脑的时候会生成一个模拟网卡，然后使用DHCP给电脑分配IP，设备的IP是固定的，但电脑IP是随机分配的，所以在设置为同一网段的时候会出现电脑与设备同一IP的冲突情况，导致网络问题。"
+msgstr "Note: Different subnets are generally recommended. Connecting a device creates a virtual network interface and assigns the computer an IP via DHCP. The device IP is fixed, but the computer IP is assigned randomly, so using the same subnet can cause an IP conflict between the computer and a device and lead to network problems."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:33
+msgid "（3）设置话题前缀"
+msgstr "(3) Set the topic prefix"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:35
+msgid "设备ROS2发出的话题前缀默认为/baton_mini/，多台设备同时接入的话，需要设置一下各自的前缀，以区分不同设备的话题。"
+msgstr "The default prefix for ROS2 topics published by the device is /baton_mini/. When connecting multiple devices, set a distinct prefix for each to distinguish their topics."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:37
+msgid "点击设置按键，弹出设置页面，选到baton页面，修改namespace框里面的英文输入即可，简单区分可以baton_mini1、baton_mini2之类的。点击确定，关闭弹窗即可。"
+msgstr "Click Settings (设置), select the baton page, and change the text in the namespace field. For easy identification, use names such as baton_mini1 and baton_mini2. Click OK (确定) to close the dialog."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:41
+msgid "三.测试效果"
+msgstr "III. Test the result"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:43
+msgid "按照上面的配置，已经配置好了两台mini设备，IP分别为192.168.1.10和192.168.2.10，namespace分别为baton_mini1和baton_mini2"
+msgstr "Following the configuration above, two mini devices have been configured with IPs 192.168.1.10 and 192.168.2.10 and namespaces baton_mini1 and baton_mini2, respectively."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:45
+msgid "(1)查看设备接入情况"
+msgstr "(1) Check device connections"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:47
+msgid "终端输入ifconfig可以看到usb0和usb1两张USB网卡，给到电脑分配的IP为192.168.1.16和192.168.2.12，分别对应设备1和设备2."
+msgstr "Enter ifconfig in a terminal to see the usb0 and usb1 USB interfaces. The computer has been assigned 192.168.1.16 and 192.168.2.12, corresponding to devices 1 and 2 respectively."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:51
+msgid "（2）查看话题列表"
+msgstr "(2) View the topic list"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:53
+msgid "电脑需要先配置好ros2 humble环境。"
+msgstr "First configure ROS2 Humble on the computer."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:55
+msgid "可以看到两个设备的话题都有了，可以分别接收两个设备的"
+msgstr "Topics from both devices are now visible and can be received separately."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:59
+msgid "（3）rqt查看图像"
+msgstr "(3) View images with rqt"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/多设备同时接入使用.md:61
+msgid "可以看到两个设备的图像都是可以正常接收的"
+msgstr "Images from both devices can be received normally."

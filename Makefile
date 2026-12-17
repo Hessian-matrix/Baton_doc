@@ -12,6 +12,9 @@ BUILDDIR      = build
 help:
 	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
 
+include i18n/build.mk
+i18n/build.mk: ;
+
 .PHONY: help Makefile
 
 # Catch-all target: route all unknown targets to Sphinx using the new

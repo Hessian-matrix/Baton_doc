@@ -1,0 +1,47 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "开机指南"
+msgstr "Getting Started"
+
+msgid "直接使用配套的USB线接到电脑端，设备会给电脑创建一张网卡并自动分配一个192.168.1.X的IP地址。"
+msgstr "Connect the supplied USB cable to the computer. The device creates a network interface on the computer and automatically assigns an IP address of 192.168.1.X."
+
+msgid "1.查看网络"
+msgstr "1. Check the network"
+
+msgid "首先，在电脑右下角找到网络图标，右键再点打开“网络和Internet”设置"
+msgstr "Find the network icon at the bottom right of the computer screen, right-click it, and open “Network & Internet settings”."
+
+msgid "然后进到网络设置页面"
+msgstr "Open the network settings page."
+
+msgid "查看新网卡分配的ip地址，如果是192.168.1.X（X在11~20之间），则是正常的，可以看到DHCP服务器（也就是设备的ip为192.168.1.10）"
+msgstr "Check the IP address assigned to the new network interface. An address of 192.168.1.X (X between 11 and 20) is normal. The DHCP server address is the device IP, 192.168.1.10."
+
+msgid "如果分配到的ip不是192.168.1段的，则需要按以下步骤手动设置一下网络（这个在windows上面有一定的概率出现）。如果你的电脑本来就有192.168.1段的网络，也需要手动设置一下网络，避开设备的ip：192.168.1.10"
+msgstr "If the assigned IP is not in the 192.168.1 subnet, set the network manually as follows (this can happen on Windows). If the computer already has a network on the 192.168.1 subnet, also configure it manually to avoid the device IP, 192.168.1.10."
+
+msgid "2.通过上位机连接"
+msgstr "2. Connect using the host application"
+
+msgid "上位机下载链接：黑森矩阵官网-下载中心"
+msgstr "Download the host application from the Hessian Matrix website’s download center."
+
+msgid "在下载了上位机安装包并且安装到电脑之后，输入设备ip地址并点击连接，正常显示双目图像即连接成功。"
+msgstr "After downloading and installing the host application, enter the device IP address and click Connect. The connection is successful when the stereo images appear."
+
+msgid "3.启动测试"
+msgstr "3. Start a test"
+
+msgid "点击启动，等待算法启动成功。启动成功后就可以测试算法效果了。"
+msgstr "Click Start and wait for the algorithm to start successfully. You can then test its performance."
+
+msgid "4.修改ip"
+msgstr "4. Change the IP address"
+
+msgid "如果使用的时候网段有所冲突，可以通过修改ip段来规避网络冲突。"
+msgstr "If subnets conflict, change the IP subnet to avoid the conflict."
+

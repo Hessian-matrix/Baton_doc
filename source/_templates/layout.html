@@ -1,0 +1,6 @@
+{% extends "!layout.html" %}
+{% block extrahead %}
+  {{ super() }}
+  <link rel="alternate" hreflang="zh-CN" href="{{ docs_zh_url }}">
+  <link rel="alternate" hreflang="en" href="{{ docs_en_url }}">
+{% endblock %}

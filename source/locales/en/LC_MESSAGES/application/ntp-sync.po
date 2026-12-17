@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "配置设备间的NTP时间同步"
+msgstr "Configure NTP Time Synchronization Between Devices"
+
+msgid "在本节中我们将介绍如何在两台Linux的设备之间通过局域网或者互联网的方式进行时间同步；适合在无法访问互联网的情况下局域网的多台设备时间同步，或者设备无法直接访问互联网，但是局域网中有设备可以访问互联网，可以将该设备配置为NTP服务器给局域网中的其他设备提供时间同步服务；接下来本节将按照以下步骤操作配置时间同步："
+msgstr "This section explains how to synchronize time between two Linux devices over a LAN or the internet. This is useful for synchronizing multiple LAN devices without internet access, or when a device cannot access the internet directly but another LAN device can serve as an NTP server. The steps are:"
+
+msgid "局域网NTP客户端通过USB网卡连接NTP服务器并设置固定IP（客户端与服务器单线连接，模拟客户端无法上网的情况）"
+msgstr "Connect the LAN NTP client to the NTP server through a USB network adapter and assign static IPs (a direct connection simulates a client without internet access)."
+
+msgid "在ubuntu计算机中安装配置NTP服务器（假设NTP服务器可访问互联网获得网络时间）"
+msgstr "Install and configure an NTP server on an Ubuntu computer (assuming the server can obtain network time from the internet)."
+
+msgid "配置NTP 客户端与服务器时间同步"
+msgstr "Configure the NTP client to synchronize with the server."
+
+msgid "联网配置"
+msgstr "Network Configuration"
+
+msgid "这里的情形是一台ubuntu系统的ntp客户端设备通过usb接入了viobot2，这个设备已经使用了固定ip：192.168.1.10进行上网，故而在服务器viobot2上配置usb网卡，viobot2能通过usb网络连接到客户端设备。"
+msgstr "Here an Ubuntu NTP client connects to viobot2 over USB. The client already uses the static IP 192.168.1.10 to access the network, so configure the USB interface on the viobot2 server to reach the client over USB."
+
+msgid "查看网卡名称：ip link show，这里我的是usb0："
+msgstr "Find the network interface name with ip link show; here it is usb0:"
+
+msgid "编辑netplan配置文件​"
+msgstr "Edit the netplan configuration file:"
+
+msgid "填入下面的配置信息，如果有多张网卡，只要在ethernets下新加一项即可："
+msgstr "Enter the configuration below. If there are multiple interfaces, add another entry under ethernets:"
+
+msgid "应用配置"
+msgstr "Apply the configuration:"
+
+msgid "查看ip配置是否生效,可以看到viobot2的usb网卡已经是我们配置的ip地址了。"
+msgstr "Check whether the IP configuration took effect. The viobot2 USB interface should now have the configured IP address."
+
+msgid "安装NTP服务器"
+msgstr "Install the NTP Server"
+
+msgid "这里mini是已经装好了ntp，可以跳过下一步："
+msgstr "NTP is already installed on the mini, so the next step can be skipped:"
+
+msgid "编辑ntp配置文件"
+msgstr "Edit the NTP configuration file:"
+
+msgid "因为这里的服务器是可以通过互联网进行时间同步的，所以可以不用改这里的pool，在这里是改成了国内的ntp同步池，"
+msgstr "Because this server can synchronize over the internet, the pool entries do not need to be changed. Here they are changed to domestic NTP pools:"
+
+msgid "或者使用内部的NTP服务地址："
+msgstr "Alternatively, use an internal NTP service address:"
+
+msgid "允许客户端访问："
+msgstr "Allow client access:"
+
+msgid "添加一行 restrict规则，允许你的局域网网段查询时间。"
+msgstr "Add a restrict rule allowing the LAN subnet to query the time."
+
+msgid "以及配置本地的时钟源，以防无法访问外部服务器，就使用本地硬件时钟作为时间源："
+msgstr "Also configure a local clock source so the local hardware clock is used if external servers are unavailable:"
+
+msgid "完整的配置如下："
+msgstr "The complete configuration is as follows:"
+
+msgid "重启ntp并设置开机自启："
+msgstr "Restart NTP and enable it at boot:"
+
+msgid "验证服务器状态："
+msgstr "Check the server status:"
+
+msgid "例如我这里带*号的是当前作为同步的时钟源，带+号的是合格的候选源，-号被丢弃的源"
+msgstr "In this example, * marks the current synchronization source, + marks a qualified candidate, and - marks a discarded source."
+
+msgid "客户端安装NTP"
+msgstr "Install NTP on the Client"
+
+msgid "编辑 NTP 配置文件​"
+msgstr "Edit the NTP configuration file:"
+
+msgid "因为这里是完全作为无网的设备使用，核心要修改的地方就是pool以及server，注释掉所有默认的 pool或 server行，再加上自己的sever,这里的192.168.1.12就是前面服务器usb网卡的地址，client的ip是192.168.1.10；"
+msgstr "Since this device operates entirely offline, the key changes are to pool and server: comment out all default pool or server lines and add your own server. Here 192.168.1.12 is the server USB interface address configured above, and the client IP is 192.168.1.10."
+
+msgid "保存文件并重启ntp服务："
+msgstr "Save the file and restart the NTP service:"
+
+msgid "验证同步,可以看到client已经使用我们自己的ntp服务器进行时间同步了，可以用date命令来大致的看两边的时间是否是同步的："
+msgstr "Verify synchronization. The client should now use the NTP server configured above. Use the date command to roughly check whether the clocks match:"
+
+msgid "本节主要就是演示了viobot2作为ntp服务器去给局域网中无法连接互联网的设备去做时间同步，做好了时间同步能减少很多问题的出现，像ros2的多机通讯话题通讯异常，多传感器时间不同步导致的问题。"
+msgstr "This section demonstrates viobot2 as an NTP server for devices on a LAN without internet access. Time synchronization can prevent problems such as abnormal ROS 2 multi-machine topic communication and unsynchronized multi-sensor data."
+
+msgid "例如这里就以viobot2 和baton-mini进行多机通讯为例："
+msgstr "For example, consider multi-machine communication between viobot2 and baton-mini:"
+
+msgid "确保两边的 ROS_DOMAIN_ID一致"
+msgstr "Ensure both sides use the same ROS_DOMAIN_ID."
+
+msgid "viobot2 修改vim /home/PRR/.bashrc"
+msgstr "On viobot2, edit with vim /home/PRR/.bashrc"
+
+msgid "baotn-mini:"
+msgstr "baton-mini:"
+
+msgid "或者在上位机上修改： alt text"
+msgstr "Alternatively, change it in the host application: host application settings"
+
+msgid "alt text"
+msgstr "Host application settings"
+
+msgid "修改完成后source一下，然后重启系统或者在终端重新launch启动节点就可以在viobot2上看到mini的话题了： alt text"
+msgstr "After making the changes, source the configuration, then restart the system or relaunch the node in a terminal. The mini topics should appear on viobot2: topic list"
+
+msgid "(请不要在意这里的话题不是mini的话题，我这里是拿了两台viobot2来配置ntp)"
+msgstr "(The topics shown here are not mini topics; two viobot2 devices were used to configure NTP in this example.)"
+
+msgid "network:\n"
+"  version: 2\n"
+"  renderer: NetworkManager\n"
+"  ethernets:\n"
+"    usb0:  # 替换为你的USB网卡名称，我这里是usb0\n"
+"      dhcp4: no\n"
+"      addresses: [192.168.1.12/24]    #这里是\n"
+"      gateway4: 192.168.1.1\n"
+"      nameservers:\n"
+"        addresses: [8.8.8.8, 1.1.1.1]"
+msgstr "network:\n"
+"  version: 2\n"
+"  renderer: NetworkManager\n"
+"  ethernets:\n"
+"    usb0:  # Replace with your USB interface name; here it is usb0\n"
+"      dhcp4: no\n"
+"      addresses: [192.168.1.12/24]    # Address\n"
+"      gateway4: 192.168.1.1\n"
+"      nameservers:\n"
+"        addresses: [8.8.8.8, 1.1.1.1]"
+
+msgid "sudo apt update\n"
+"sudo apt install ntp\n"
+"\n"
+"sntp --version    #验证安装是否成功"
+msgstr "sudo apt update\n"
+"sudo apt install ntp\n"
+"\n"
+"sntp --version    # Verify the installation"
+
+msgid "server 192.168.100.100 iburst #假设你的ntp服务地址是192.168.100.100"
+msgstr "server 192.168.100.100 iburst # Assuming your NTP server address is 192.168.100.100"
+

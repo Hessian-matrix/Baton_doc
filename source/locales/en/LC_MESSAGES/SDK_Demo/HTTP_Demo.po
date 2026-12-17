@@ -1,0 +1,108 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024, hessian
+# This file is distributed under the same license as the baton_doc package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: baton_doc \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:40+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:1
+msgid "HTTP Demo"
+msgstr "HTTP Demo"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:3
+msgid "简单说明一下SDK的http使用，给出一个基础的例程，另外mini可以使用另一个使用TCP获取imu和相机数据的SDK，详情见SDK_Demo/USB_Demo。"
+msgstr "This section briefly introduces HTTP use of the SDK and provides a basic example. Mini also supports another SDK that obtains IMU and camera data over TCP; see SDK_Demo/USB_Demo."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:5
+msgid "地址：Hessian-matrix/SDK_Demo或hessian_matrix/SDK_Demo (gitee.com)"
+msgstr "Address: Hessian-matrix/SDK_Demo or hessian_matrix/SDK_Demo (gitee.com)"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:7
+msgid "1.wimdows下使用"
+msgstr "1. Using Windows"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:9
+msgid "直接使用vs2019打开，直接本地调试器启动就行。"
+msgstr "Open directly in VS2019 and start with the local debugger."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:15
+msgid "（1）输入设备IP按回车就能连接上。"
+msgstr "(1) Enter the device IP and press Enter to connect."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:17
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:63
+msgid "会打印event_callback，表示设备心跳正常。"
+msgstr "event_callback is printed, indicating that the device heartbeat is normal."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:21
+msgid "（2）输入1按回车，开启流通道1的接收。"
+msgstr "(2) Enter 1 and press Enter to receive stream channel 1."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:23
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:69
+msgid "通道1的数据就能就收到了，默认会接收到类型8的数据，也就是当前的系统状态，该消息是1秒上传1次。"
+msgstr "Channel 1 data can now be received. By default, type 8 data, the current system status, is uploaded once per second."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:27
+msgid "（3）输入2按回车，启动/停止stereo3算法"
+msgstr "(3) Enter 2 and press Enter to start or stop the stereo3 algorithm."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:29
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:74
+msgid "当系统状态是ready时，启动算法，终端会持续打印通道1的pose和twist数据；当系统状态是stereo2_running时，停止算法，不会再接收到pose和twist数据，也就没有了打印这两个数据。"
+msgstr "When the system status is ready, start the algorithm; the terminal continuously prints channel 1 pose and twist data. When the status is stereo2_running, stop the algorithm; pose and twist data are no longer received or printed."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:33
+msgid "（4）输入0按回车，退出登录并停止程序"
+msgstr "(4) Enter 0 and press Enter to log out and stop the program."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:35
+msgid "2.linux下使用"
+msgstr "2. Using Linux"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:37
+msgid "（1）修改makefile里面的lib_path"
+msgstr "(1) Change lib_path in the makefile."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:41
+msgid "lib/linux路径下的对应的so路径对应不同的平台"
+msgstr "The corresponding .so paths under lib/linux are for different platforms."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:45
+msgid "以viobot本机为例："
+msgstr "For example, on the viobot itself:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:47
+msgid "改为：lib_path = ./lib/linux/arm"
+msgstr "Change to: lib_path = ./lib/linux/arm"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:51
+msgid "（2）编译运行"
+msgstr "(2) Build and run"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:61
+msgid "1.输入设备IP按回车就能连接上。"
+msgstr "1. Enter the device IP and press Enter to connect."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:67
+msgid "2.输入1按回车，开启流通道1的接收。"
+msgstr "2. Enter 1 and press Enter to receive stream channel 1."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:73
+msgid "3.输入2按回车，启动/停止stereo23"
+msgstr "3. Enter 2 and press Enter to start or stop stereo23."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/HTTP_Demo.md:78
+msgid "4.输入0按回车，退出登录并停止程序"
+msgstr "4. Enter 0 and press Enter to log out and stop the program."

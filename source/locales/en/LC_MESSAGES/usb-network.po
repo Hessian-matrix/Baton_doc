@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "USB网卡设置"
+msgstr "USB Network Adapter Setup"
+
+msgid "有些嵌入式系统板没有开启这个内核功能会识别不到网卡，如果能够直接识别网卡就不需要做下面的操作。"
+msgstr "Some embedded boards cannot detect the network adapter because this kernel feature is disabled. If the adapter is detected immediately, the following steps are unnecessary."
+
+msgid "1.查看是否有识别网卡驱动"
+msgstr "1. Check whether the network adapter driver is detected"
+
+msgid "将mini通过USB连接到嵌入式板上，等待指示灯闪烁。"
+msgstr "Connect the mini to the embedded board over USB and wait for the indicator to flash."
+
+msgid "登录到嵌入式系统里面，在终端输入"
+msgstr "Log in to the embedded system and enter the following in a terminal:"
+
+msgid "如果显示与上图一致，则网卡正常，后面的直接跳过即可。"
+msgstr "If the output matches the image above, the network adapter is working and you can skip the remaining steps."
+
+msgid "如果没有显示USB网卡，则需要配置一下系统内核。"
+msgstr "If the USB network adapter is not shown, configure the system kernel."
+
+msgid "2.配置系统内核"
+msgstr "2. Configure the system kernel"
+
+msgid "内核打开这几个即可："
+msgstr "Enable these kernel options:"
+
+msgid "3.Linux上固定网卡名称"
+msgstr "3. Assign a persistent network interface name on Linux"
+
+msgid "mini的usb虚拟网卡在有些设备上ifconfig查看到每次开机启动的网卡名称都不一样，可以通过绑定供应商id和设备id来解决："
+msgstr "On some devices, ifconfig shows a different interface name for the mini USB virtual network adapter after each boot. Bind the vendor and product IDs to resolve this:"
+
+msgid "出现一串Bus 的字样,找到 SpacemiT SpacemiT这一行，需要用到的其实就是usbid号：361c:00c7"
+msgstr "A list of Bus entries appears. Find the SpacemiT SpacemiT line; the required USB ID is 361c:00c7."
+
+msgid "在电脑上："
+msgstr "On the computer:"
+
+msgid "写入以下内容： 2207是供应商id，填入ATTRS{idVendor}==\"361c\" 0006是产品Id，填入ATTRS{idProduct}==\"00c7\""
+msgstr "Add the following content: 2207 is the vendor ID; enter ATTRS{idVendor}==\"361c\". 0006 is the product ID; enter ATTRS{idProduct}==\"00c7\"."
+
+msgid "规则添加权限以及重新触发"
+msgstr "Set permissions for the rule and retrigger it:"
+
+msgid "经过测试，mini的usb虚拟网卡的供应商id和产品id是不会变化的，因此就可以使用上述 的自定义规则把网卡的名字固定下来，这里配置成了mini_usb0 ，配置规则文件之后需要重启 才能生效。 重启后再配置这个网卡的固定ip：在电脑上操作："
+msgstr "Tests show that the mini USB virtual adapter’s vendor and product IDs do not change, so the custom rule above can assign it a persistent name. Here it is named mini_usb0. Restart after configuring the rule for it to take effect. Then configure a static IP for this interface on the computer:"
+
+msgid "填入以下内容配置mini_usb0网卡的固定ip,例如，这里的mini使用的IP是192.168.2.10，所以需要将mini给电脑分配的网卡的ip设置成不冲突的192.168.2.12"
+msgstr "Enter the following to configure a static IP for mini_usb0. For example, the mini uses 192.168.2.10 here, so set the computer’s interface IP to a non-conflicting address, 192.168.2.12."
+
+msgid "最后应用配置"
+msgstr "Finally, apply the configuration:"
+
+msgid "一般重新启动之后就能看到虚拟网卡绑定成了mini_usb0:"
+msgstr "After restarting, the virtual adapter should normally be named mini_usb0:"
+
+msgid "~$ ifconfig\n"
+"mini_usb0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500\n"
+"        inet 192.168.2.12  netmask 255.255.255.0  broadcast 192.168.2.255\n"
+"        inet6 fe80::2c39:4dff:fe04:77fd  prefixlen 64  scopeid 0x20<link>\n"
+"        ether 2e:39:4d:04:77:fd  txqueuelen 1000  (以太网)\n"
+"        RX packets 62  bytes 17264 (17.2 KB)\n"
+"        RX errors 0  dropped 0  overruns 0  frame 0\n"
+"        TX packets 92  bytes 14484 (14.4 KB)\n"
+"        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0\n"
+""
+msgstr "~$ ifconfig\n"
+"mini_usb0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500\n"
+"        inet 192.168.2.12  netmask 255.255.255.0  broadcast 192.168.2.255\n"
+"        inet6 fe80::2c39:4dff:fe04:77fd  prefixlen 64  scopeid 0x20<link>\n"
+"        ether 2e:39:4d:04:77:fd  txqueuelen 1000  (Ethernet)\n"
+"        RX packets 62  bytes 17264 (17.2 KB)\n"
+"        RX errors 0  dropped 0  overruns 0  frame 0\n"
+"        TX packets 92  bytes 14484 (14.4 KB)\n"
+"        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0\n"
+

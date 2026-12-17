@@ -1,0 +1,85 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024, hessian
+# This file is distributed under the same license as the baton_doc package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: baton_doc \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:40+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/数据接收.md:1
+msgid "数据接收"
+msgstr "Receiving Data"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/数据接收.md:3
+msgid "开启算法后VIO会通过双目数据和IMU数据计算自身位姿，并通过话题方式输出结果（同步串口输出）。"
+msgstr "Once enabled, VIO calculates its pose from stereo and IMU data and publishes the result as a topic (also output simultaneously over serial)."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/数据接收.md:5
+msgid "一.算法输出数据"
+msgstr "I. Algorithm output data"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/数据接收.md:7
+msgid "1.里程计"
+msgstr "1. Odometry"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/数据接收.md:9
+msgid "话题名：/baton_mini/stereo3/odometry  or /baton_mini/stereo4/odometry  Type: nav_msgs/msg/Odometry"
+msgstr "Topic: /baton_mini/stereo3/odometry  or /baton_mini/stereo4/odometry  Type: nav_msgs/msg/Odometry"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/数据接收.md:12
+msgid "2.带特征点的图像"
+msgstr "2. Image with feature points"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/数据接收.md:14
+msgid "话题名：/baton_mini/stereo3/feature_img  or /baton_mini/stereo4/feature_img  Type: sensor_msgs/msg/Image"
+msgstr "Topic: /baton_mini/stereo3/feature_img  or /baton_mini/stereo4/feature_img  Type: sensor_msgs/msg/Image"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/数据接收.md:17
+msgid "3.历史轨迹"
+msgstr "3. Historical trajectory"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/数据接收.md:19
+msgid "话题名：/baton_mini/stereo3/path_odom  or /baton_mini/stereo4/path_odom  Type: nav_msgs/msg/Path"
+msgstr "Topic: /baton_mini/stereo3/path_odom  or /baton_mini/stereo4/path_odom  Type: nav_msgs/msg/Path"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/数据接收.md:22
+msgid "这个话题需要有接收者接收里程计话题消息才会发出"
+msgstr "This topic is only published when a receiver subscribes to the odometry topic."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/数据接收.md:24
+msgid "4.点云"
+msgstr "4. Point cloud"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/数据接收.md:26
+msgid "话题名：/baton_mini/stereo3/pointcloud or /baton_mini/stereo4/pointcloud Type: sensor_msgs/msg/PointCloud2"
+msgstr "Topic: /baton_mini/stereo3/pointcloud or /baton_mini/stereo4/pointcloud Type: sensor_msgs/msg/PointCloud2"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/数据接收.md:29
+msgid "视觉的点云是纯视觉点云，比较抽象，作用不大。"
+msgstr "The visual point cloud is purely visual, rather abstract, and of limited use."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/数据接收.md:31
+msgid "二.简单demo"
+msgstr "II. Simple demo"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/数据接收.md:33
+msgid "1.注册话题接收回调："
+msgstr "1. Register topic reception callbacks:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/数据接收.md:34
+msgid "以下代码已stereo3为例，stereo4同理"
+msgstr "The code below uses stereo3 as an example; stereo4 is analogous."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/数据接收.md:53
+msgid "2.编写回调函数"
+msgstr "2. Write the callbacks"

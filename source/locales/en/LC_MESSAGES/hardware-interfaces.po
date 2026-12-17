@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "硬件接口说明"
+msgstr "Hardware Interfaces"
+
+msgid "指示灯闪烁就表示设备正常运行了。"
+msgstr "A flashing indicator means the device is operating normally."
+
+msgid "mini作为一个整体系统，是不开放系统给用户做开发的，可以通过外引的两个硬件接口收发数据。"
+msgstr "The mini is a complete system and is not open for user development. Data can be exchanged through its two external hardware interfaces."
+
+msgid "1.USB"
+msgstr "1. USB"
+
+msgid "设备外引一个USB2.0接口，已经做好配置，插到电脑上面会给电脑创建一个新的网卡，并且通过dhcp的方式给电脑分配一个192.168.1.X的ip（X在11~20之间）。对于一些嵌入式板子，可能需要开启系统内核的一个功能（详见USB网卡配置），如果插上直接可用，就不需要做这个设置。"
+msgstr "The device has a preconfigured USB 2.0 interface. When connected to a computer, it creates a network interface and assigns an IP address of 192.168.1.X via DHCP (X is between 11 and 20). Some embedded boards may require a kernel feature to be enabled (see USB network adapter setup); no setup is needed if it works immediately."
+
+msgid "这个USB可以同时用作设备供电口，但需要注意输入功率，部分嵌入式板子板载的USB输出口如果电流太低有可能出现断连接的现象。"
+msgstr "USB can also power the device, but check the input power: an embedded board’s USB port may disconnect if it supplies insufficient current."
+
+msgid "2.UART"
+msgstr "2. UART"
+
+msgid "UART的接口为GH1.25的5pin，从螺丝孔那里开始从左到右分别是GND、TRIG、TX、RX、5V。"
+msgstr "The UART uses a 5-pin GH1.25 connector. From the screw hole, the pins from left to right are GND, TRIG, TX, RX, and 5V."
+
+msgid "如果是单纯串口通信的话就是接GND、TX、RX即可，需要注意的是串口电平是3.3V的如果接了5V会把串口烧掉。如果是直接供电的话可以接上5V的供电线。TRIG线可用做外部传感器触发信号线（只能做输出触发外部传感器）。"
+msgstr "For serial communication alone, connect GND, TX, and RX. The serial logic level is 3.3 V; connecting 5 V will burn out the serial port. For direct power, connect the 5 V supply wire. TRIG can be used to trigger an external sensor (output only)."
+
+msgid "详细的串口通信协议和教程参考SDK_Demo/Uart_Demo。"
+msgstr "For the serial protocol and tutorial, see [SDK_Demo/Uart_Demo](SDK_Demo/Uart_Demo.md)."
+

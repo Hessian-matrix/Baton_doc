@@ -1,0 +1,74 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "常见问题"
+msgstr "Frequently Asked Questions"
+
+msgid "Q1：里程计飘飞"
+msgstr "Q1: Odometry diverges"
+
+msgid "mini只要角速度>60°/秒或ROW超过180度里程计就会飞，一般这种运动模式在实际应用中不会出现，但是在一些震动大、速度大的场景使用mini还是很吃力，因为mini的输入图片处理频率只有10或15hz。"
+msgstr "The mini’s odometry diverges if angular velocity exceeds 60°/s or ROW exceeds 180°. Such motion is uncommon in normal applications, but the mini also struggles in high-vibration or high-speed scenarios because its input image processing frequency is only 10 or 15 Hz."
+
+msgid "Q2：关于mini的时间同步、系统时间的问题"
+msgstr "Q2: Time synchronization and system time"
+
+msgid "mini本身外部PPS接口，以及mini是一个USB供电的设备，系统时间通常是错误的，如果需要时间同步可以采取通过USB虚拟网络的网络时间同步方式。"
+msgstr "The mini has an external PPS interface and is USB-powered. Its system time is often incorrect. If time synchronization is needed, use network time synchronization over the USB virtual network."
+
+msgid "Q3：使用时UI相机画面卡顿、里程计延迟高"
+msgstr "Q3: The UI camera image stutters or odometry has high latency"
+
+msgid "mini对USB的供电能力需求比较大，一般需要USB3.0的USB接口供电，或者使用GH1.25的5pin接口提供5V供电。"
+msgstr "The mini has substantial USB power requirements. Generally, use a USB 3.0 port for power or supply 5 V through the 5-pin GH1.25 connector."
+
+msgid "Q4：配置 ROS_DOMAIN_ID 后，ros2 topic list 看不到话题怎么办？"
+msgstr "Q4: Why does ros2 topic list show no topics after configuring ROS_DOMAIN_ID?"
+
+msgid "问题描述"
+msgstr "Problem"
+
+msgid "已经按照文档正确配置了 ROS_DOMAIN_ID，但执行：ros2 topic list 却无法看到预期的话题列表。"
+msgstr "ROS_DOMAIN_ID has been configured as documented, but running ros2 topic list does not show the expected topics."
+
+msgid "排查步骤"
+msgstr "Troubleshooting"
+
+msgid "验证话题是否真的在通信"
+msgstr "Check whether topics are actually communicating"
+
+msgid "虽然 ros2 topic list 看不到，但话题可能仍在正常发布。可以用 ros2 topic hz 测试某一个具体话题，例如："
+msgstr "Even if ros2 topic list does not show them, topics may still be publishing. Test a specific topic with ros2 topic hz, for example:"
+
+msgid "✅ 如果可以正常输出话题频率统计结果，说明该话题实际存在且在通信；"
+msgstr "✅ If topic frequency statistics appear, the topic exists and is communicating."
+
+msgid "❌ 如果无输出或报错，则可能是其他配置或节点启动问题，需要继续排查节点和网络配置。"
+msgstr "❌ If there is no output or an error occurs, another configuration or node startup issue may be responsible. Check the nodes and network configuration."
+
+msgid "判断是否为 ROS2 Daemon 缓存问题"
+msgstr "Check for a ROS 2 daemon cache issue"
+
+msgid "在终端中执行："
+msgstr "Run in a terminal:"
+
+msgid "✅ 如果加上 --no-daemon 后能正常显示话题列表，基本可以确定是 ROS2 Daemon 缓存异常 导致的显示问题；"
+msgstr "✅ If the topic list appears with --no-daemon, the display problem is likely caused by an abnormal ROS 2 daemon cache."
+
+msgid "❌ 如果仍然看不到，通常不是 Daemon 缓存问题，需要检查 Domain ID、网络、节点状态等。"
+msgstr "❌ If topics still do not appear, the daemon cache is usually not the cause. Check the Domain ID, network, and node status."
+
+msgid "解决方案（Daemon 缓存问题）"
+msgstr "Solution (daemon cache issue)"
+
+msgid "当确认是 Daemon 缓存导致时，可以按以下步骤重启 Daemon："
+msgstr "If the daemon cache is confirmed as the cause, restart the daemon as follows:"
+
+msgid "随后再次查看话题列表："
+msgstr "Then check the topic list again:"
+
+msgid "一般此时即可恢复正常显示。"
+msgstr "The list should now normally display."
+

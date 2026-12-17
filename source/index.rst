@@ -10,15 +10,15 @@ Baton_mini开发者文档
    :maxdepth: 2
    :caption: 目录:
 
-   产品简介
-   开机指南
-   基本功能使用及介绍
-   硬件接口说明
-   USB网卡设置
-   ROS2使用/index  
+   introduction
+   getting-started
+   basic-functions
+   hardware-interfaces
+   usb-network
+   ros2/index
    SDK_Demo/index
    FAQ/index
-   版本更新 
+   firmware-update
    
    
 

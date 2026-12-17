@@ -1,0 +1,393 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024, hessian
+# This file is distributed under the same license as the baton_doc package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: baton_doc \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:40+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:1
+msgid "话题列表"
+msgstr "Topic List"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:3
+msgid "终端输入ros2 topic list"
+msgstr "Enter ros2 topic list in a terminal."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:44
+msgid "1.传感器数据话题"
+msgstr "1. Sensor data topics"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:46
+msgid "（1）左目图像"
+msgstr "(1) Left image"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:48
+msgid "话题名：/baton_mini/image_left  Type: sensor_msgs/msg/Image"
+msgstr "Topic: /baton_mini/image_left  Type: sensor_msgs/msg/Image"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:51
+msgid "（2）右目图像"
+msgstr "(2) Right image"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:53
+msgid "话题名：/baton_mini/image_right  Type: sensor_msgs/msg/Image"
+msgstr "Topic: /baton_mini/image_right  Type: sensor_msgs/msg/Image"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:56
+msgid "（3）左目图像曝光信息"
+msgstr "(3) Left image exposure information"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:58
+msgid "话题名：/baton_mini/image_left_info    Type: sensor_msgs/msg/Image"
+msgstr "Topic: /baton_mini/image_left_info    Type: sensor_msgs/msg/Image"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:61
+msgid "该消息类型为自定义类型，在自定义消息类型可以找到，具体定义如下。"
+msgstr "This is a custom message type, available among the custom message types; its definition follows."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:69
+msgid "（4)右目图像曝光信息"
+msgstr "(4) Right image exposure information"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:71
+msgid "话题名：/baton_mini/image_right_info    Type: sensor_msgs/msg/Image"
+msgstr "Topic: /baton_mini/image_right_info    Type: sensor_msgs/msg/Image"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:74
+msgid "（5）imu原始数据"
+msgstr "(5) Raw IMU data"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:76
+msgid "话题名：/baton_mini/imu Type: sensor_msgs/msg/Imu"
+msgstr "Topic: /baton_mini/imu Type: sensor_msgs/msg/Imu"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:79
+msgid "（6）imu温度数据"
+msgstr "(6) IMU temperature data"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:81
+msgid "话题名：/baton_mini/imu_temp   Type: sensor_msgs/msg/Temperature"
+msgstr "Topic: /baton_mini/imu_temp   Type: sensor_msgs/msg/Temperature"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:84
+msgid "2.参数话题"
+msgstr "2. Parameter topics"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:86
+msgid "（1）左目到IMU外参"
+msgstr "(1) Left camera to IMU extrinsics"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:88
+msgid "话题名：/baton_mini/CamL2Imu   Type: geometry_msgs/msg/PoseStamped"
+msgstr "Topic: /baton_mini/CamL2Imu   Type: geometry_msgs/msg/PoseStamped"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:91
+msgid "（2）右目到IMU外参"
+msgstr "(2) Right camera to IMU extrinsics"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:93
+msgid "话题名：/baton_mini/CamR2Imu Type: geometry_msgs/msg/PoseStamped"
+msgstr "Topic: /baton_mini/CamR2Imu Type: geometry_msgs/msg/PoseStamped"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:96
+msgid "（3）左目参数"
+msgstr "(3) Left camera parameters"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:98
+msgid "话题名：/baton_mini/camera_left_info Type: sensor_msgs/msg/CameraInfo"
+msgstr "Topic: /baton_mini/camera_left_info Type: sensor_msgs/msg/CameraInfo"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:122
+msgid "（4）右目参数"
+msgstr "(4) Right camera parameters"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:124
+msgid "话题名：/baton_mini/camera_right_info  Type: sensor_msgs/msg/CameraInfo"
+msgstr "Topic: /baton_mini/camera_right_info  Type: sensor_msgs/msg/CameraInfo"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:152
+msgid "3.算法输出话题"
+msgstr "3. Algorithm output topics"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:154
+msgid "（1）算法状态"
+msgstr "(1) Algorithm status"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:156
+msgid "话题名：/baton_mini/algo_status"
+msgstr "Topic: /baton_mini/algo_status"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:158
+msgid "Type:system_ctrl/algo_status"
+msgstr "Type:system_ctrl/algo_status"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:160
+msgid "该话题为自定义话题消息类型，在自定义消息里面能找到，具体定义如下"
+msgstr "This topic uses a custom message type available among the custom messages; its definition follows."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:166
+msgid "（2）特征点图"
+msgstr "(2) Feature point image"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:168
+msgid "话题名：/baton_mini/stereo3/feature_img or /baton_mini/stereo4/feature_img"
+msgstr "Topic: /baton_mini/stereo3/feature_img or /baton_mini/stereo4/feature_img"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:170
+msgid "Type:sensor_msgs/msg/Image"
+msgstr "Type:sensor_msgs/msg/Image"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:172
+msgid "算法正常启动后，通过左右目提取特征点并跟踪，合成在同一张图片上显示出跟踪到的特征点。"
+msgstr "Once the algorithm starts normally, it extracts and tracks feature points from both cameras and combines them in one image showing the tracked points."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:174
+msgid "（3）算法输出里程计"
+msgstr "(3) Algorithm odometry output"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:176
+msgid "话题名：/baton_mini/stereo3/odometry or /baton_mini/stereo4/odometry"
+msgstr "Topic: /baton_mini/stereo3/odometry or /baton_mini/stereo4/odometry"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:178
+msgid "Type:nav_msgs/msg/Odometry"
+msgstr "Type:nav_msgs/msg/Odometry"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:180
+msgid "算法正常启动后，通过VIO计算出来的当前位姿与开始第一帧位姿（0，0，0，0，0，0，0）之间的相对位姿。"
+msgstr "Once the algorithm starts normally, VIO calculates the current pose relative to the initial frame pose (0, 0, 0, 0, 0, 0, 0)."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:182
+msgid "（4）算法输出点云"
+msgstr "(4) Algorithm point cloud output"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:184
+msgid "话题名：/baton_mini/stereo3/pointcloud"
+msgstr "Topic: /baton_mini/stereo3/pointcloud"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:186
+msgid "Type:sensor_msgs/msg/PointCloud2"
+msgstr "Type:sensor_msgs/msg/PointCloud2"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:188
+msgid "算法正常启动后，通过VIO计算特征点投影到三维空间中生成的点云。相对来说会比较稀疏，而且呈散射状。"
+msgstr "Once the algorithm starts normally, VIO generates a point cloud by projecting feature points into three-dimensional space. It is relatively sparse and scattered."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:190
+msgid "（5）算法运行轨迹"
+msgstr "(5) Algorithm trajectory"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:192
+msgid "话题名：/baton_mini/stereo3/path_odom or /baton_mini/stereo4/path_odom"
+msgstr "Topic: /baton_mini/stereo3/path_odom or /baton_mini/stereo4/path_odom"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:194
+msgid "Type:nav_msgs/msg/Path"
+msgstr "Type:nav_msgs/msg/Path"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:196
+msgid "算法正常启动后，通过算法运行过程中的历史位姿连成的轨迹。"
+msgstr "Once the algorithm starts normally, this is the trajectory formed by joining historical poses during its operation."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:198
+msgid "4.控制话题"
+msgstr "4. Control topics"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:200
+msgid "（1）算法控制"
+msgstr "(1) Algorithm control"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:202
+msgid "话题名：/baton/stereo3_ctrl or /baton/stereo3_ctrl"
+msgstr "Topic: /baton/stereo3_ctrl or /baton/stereo3_ctrl"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:204
+msgid "Type:system_ctrl/algo_ctrl"
+msgstr "Type:system_ctrl/algo_ctrl"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/话题列表.md:206
+msgid "用于控制算法的启停、重启。该话题为自定义话题，在自定义消息类型可以找到，具体定义如下："
+msgstr "Controls algorithm start, stop, and restart. This is a custom topic available among the custom message types; its definition follows:"
+
+#: ../../source/ros2/topics.md:0
+msgid "root@hessian:~# ros2 topic list\n"
+"/baton_mini/CamL2Imu\n"
+"/baton_mini/CamR2Imu\n"
+"/baton_mini/algo_status\n"
+"/baton_mini/camera_left_info\n"
+"/baton_mini/camera_right_info\n"
+"/baton_mini/image_left\n"
+"/baton_mini/image_left/compressed\n"
+"/baton_mini/image_left_info\n"
+"/baton_mini/image_right\n"
+"/baton_mini/image_right/compressed\n"
+"/baton_mini/image_right_info\n"
+"/baton_mini/imu\n"
+"/baton_mini/imu_temp\n"
+"/baton_mini/stereo3/feature_img\n"
+"/baton_mini/stereo3/feature_img/compressed\n"
+"/baton_mini/stereo3/imu_odom    #200hz IMU插帧里程计\n"
+"/baton_mini/stereo3/odom_path\n"
+"/baton_mini/stereo3/odometry    #10hz VIO里程计\n"
+"/baton_mini/stereo3/pointcloud\n"
+"/baton_mini/stereo3/version\n"
+"/baton_mini/stereo3_ctrl\n"
+"/baton_mini/stereo4/feature_img\n"
+"/baton_mini/stereo4/feature_img/compressed\n"
+"/baton_mini/stereo4/fusion_odom\n"
+"/baton_mini/stereo4/fusion_path\n"
+"/baton_mini/stereo4/imu_odom #200hz IMU插帧里程计\n"
+"/baton_mini/stereo4/lla_odom\n"
+"/baton_mini/stereo4/odom_path\n"
+"/baton_mini/stereo4/odometry #20hz VIO里程计\n"
+"/baton_mini/stereo4/pointcloud\n"
+"/baton_mini/stereo4/rtk_odom\n"
+"/baton_mini/stereo4/rtk_path\n"
+"/baton_mini/stereo4/version\n"
+"/baton_mini/stereo4_ctrl\n"
+"/parameter_events\n"
+"/rosout"
+msgstr "root@hessian:~# ros2 topic list\n"
+"/baton_mini/CamL2Imu\n"
+"/baton_mini/CamR2Imu\n"
+"/baton_mini/algo_status\n"
+"/baton_mini/camera_left_info\n"
+"/baton_mini/camera_right_info\n"
+"/baton_mini/image_left\n"
+"/baton_mini/image_left/compressed\n"
+"/baton_mini/image_left_info\n"
+"/baton_mini/image_right\n"
+"/baton_mini/image_right/compressed\n"
+"/baton_mini/image_right_info\n"
+"/baton_mini/imu\n"
+"/baton_mini/imu_temp\n"
+"/baton_mini/stereo3/feature_img\n"
+"/baton_mini/stereo3/feature_img/compressed\n"
+"/baton_mini/stereo3/imu_odom    #200hz IMU-interpolated odometry\n"
+"/baton_mini/stereo3/odom_path\n"
+"/baton_mini/stereo3/odometry    #10hz VIO odometry\n"
+"/baton_mini/stereo3/pointcloud\n"
+"/baton_mini/stereo3/version\n"
+"/baton_mini/stereo3_ctrl\n"
+"/baton_mini/stereo4/feature_img\n"
+"/baton_mini/stereo4/feature_img/compressed\n"
+"/baton_mini/stereo4/fusion_odom\n"
+"/baton_mini/stereo4/fusion_path\n"
+"/baton_mini/stereo4/imu_odom #200hz IMU-interpolated odometry\n"
+"/baton_mini/stereo4/lla_odom\n"
+"/baton_mini/stereo4/odom_path\n"
+"/baton_mini/stereo4/odometry #20hz VIO odometry\n"
+"/baton_mini/stereo4/pointcloud\n"
+"/baton_mini/stereo4/rtk_odom\n"
+"/baton_mini/stereo4/rtk_path\n"
+"/baton_mini/stereo4/version\n"
+"/baton_mini/stereo4_ctrl\n"
+"/parameter_events\n"
+"/rosout"
+
+#: ../../source/ros2/topics.md:0
+msgid "exposure: 4976 #曝光时间\n"
+"analog_gain: 1.0 #模拟增益\n"
+"digital_gain: 1.0 #数字增益"
+msgstr "exposure: 4976 # Exposure time\n"
+"analog_gain: 1.0 # Analog gain\n"
+"digital_gain: 1.0 # Digital gain"
+
+#: ../../source/ros2/topics.md:0
+msgid "height: 480 #图像高\n"
+"width: 640 #图像宽\n"
+"distortion_model: \"ds\" #畸变模型\n"
+"D: [-0.25824591334560476, 0.5672715939661027, 0.0, 0.0, 0.0] #畸变系数\n"
+"K: [164.15676583809704, 0.0, 318.5936994457823, \n"
+"    0.0, 164.0741011283019, 239.66298170413694,\n"
+"    0.0, 0.0, 1.0]#相机内参\n"
+"R: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]\n"
+"P: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]\n"
+"binning_x: 0\n"
+"binning_y: 0\n"
+"roi:\n"
+"  x_offset: 0\n"
+"  y_offset: 0\n"
+"  height: 0\n"
+"  width: 0\n"
+"  do_rectify: False\n"
+""
+msgstr "height: 480 # Image height\n"
+"width: 640 # Image width\n"
+"distortion_model: \"ds\" # Distortion model\n"
+"D: [-0.25824591334560476, 0.5672715939661027, 0.0, 0.0, 0.0] # Distortion coefficients\n"
+"K: [164.15676583809704, 0.0, 318.5936994457823, \n"
+"    0.0, 164.0741011283019, 239.66298170413694,\n"
+"    0.0, 0.0, 1.0]# Camera intrinsics\n"
+"R: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]\n"
+"P: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]\n"
+"binning_x: 0\n"
+"binning_y: 0\n"
+"roi:\n"
+"  x_offset: 0\n"
+"  y_offset: 0\n"
+"  height: 0\n"
+"  width: 0\n"
+"  do_rectify: False\n"
+""
+
+#: ../../source/ros2/topics.md:0
+msgid "height: 480 #图像高\n"
+"width: 640  #图像宽\n"
+"distortion_model: \"ds\" #畸变模型\n"
+"D: [-0.2615917683666564, 0.5679955819508452, 0.0, 0.0, 0.0] #畸变系数\n"
+"K: [163.79787865873183, 0.0, 323.4330173880752, \n"
+"    0.0, 163.62052609635333, 243.67927518142795, \n"
+"    0.0, 0.0, 1.0]#相机内参\n"
+"R: [0.9999730625093293, 0.0031151927461599226, 0.006646038659791247,\n"
+"   -0.0031351685298500703, 0.9999905932027023, 0.002997369579618926, \n"
+"   -0.006636638757880752, -0.003018125289258183, 0.9999734226196892]#右目到左目外参旋转矩阵\n"
+"P: [ 163.79787865873183, 0.0, 323.4330173880752,0.061327748008980894,\n"
+"     0.0, 163.62052609635333, 243.67927518142795, -0.0004044248281003861, \n"
+"     0.0, 0.0, 1.0，-0.00033629396372312104] #最后一列为右目到左目外参平移变换\n"
+"binning_x: 0\n"
+"binning_y: 0\n"
+"roi:\n"
+"  x_offset: 0\n"
+"  y_offset: 0\n"
+"  height: 0\n"
+"  width: 0\n"
+"  do_rectify: False\n"
+""
+msgstr "height: 480 # Image height\n"
+"width: 640  # Image width\n"
+"distortion_model: \"ds\" # Distortion model\n"
+"D: [-0.2615917683666564, 0.5679955819508452, 0.0, 0.0, 0.0] # Distortion coefficients\n"
+"K: [163.79787865873183, 0.0, 323.4330173880752, \n"
+"    0.0, 163.62052609635333, 243.67927518142795, \n"
+"    0.0, 0.0, 1.0]# Camera intrinsics\n"
+"R: [0.9999730625093293, 0.0031151927461599226, 0.006646038659791247,\n"
+"   -0.0031351685298500703, 0.9999905932027023, 0.002997369579618926, \n"
+"   -0.006636638757880752, -0.003018125289258183, 0.9999734226196892]# Right-to-left camera extrinsic rotation matrix\n"
+"P: [ 163.79787865873183, 0.0, 323.4330173880752,0.061327748008980894,\n"
+"     0.0, 163.62052609635333, 243.67927518142795, -0.0004044248281003861, \n"
+"     0.0, 0.0, 1.0，-0.00033629396372312104] # Last column is the right-to-left camera extrinsic translation\n"
+"binning_x: 0\n"
+"binning_y: 0\n"
+"roi:\n"
+"  x_offset: 0\n"
+"  y_offset: 0\n"
+"  height: 0\n"
+"  width: 0\n"
+"  do_rectify: False\n"
+""
+
+#: ../../source/ros2/topics.md:0
+msgid "algo_status: \"ready\" #或者是“stereo3_inilizing”或\"stereo3_running\"或\"stereo4_inilizing\"或\"stereo4_running\""
+msgstr "algo_status: \"ready\" # Or \"stereo3_inilizing\", \"stereo3_running\", \"stereo4_inilizing\", or \"stereo4_running\""

@@ -1,0 +1,26 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "产品简介"
+msgstr "Product Overview"
+
+msgid "RobotBaton mini是一款应用于机器人的前端定位模块，通过双目鱼眼摄像头和高频imu传感器，使用内置的stereo3算法实时计算自身位姿。"
+msgstr "RobotBaton mini is a front-end localization module for robots. It uses stereo fisheye cameras, a high-frequency IMU, and the built-in stereo3 algorithm to calculate its pose in real time."
+
+msgid "mini通信采用USB2.0网口收发ROS2 topic，（ROS2上面官方的foxy支持有问题，推荐使用humble），用户可在自己电脑上使用ROS2环境接收传感器数据（包含相机原始图像和imu原始数据）和算法输出数据（里程计）以及控制算法启停。也可以通过配套上位机配合测试使用。"
+msgstr "The mini sends and receives ROS 2 topics over a USB 2.0 network interface. Official ROS 2 Foxy support has issues; Humble is recommended. On a computer running ROS 2, users can receive sensor data (raw camera images and IMU data) and algorithm output (odometry), and start or stop the algorithm. The companion host application can also be used for testing."
+
+msgid "外引了一个UART可以作为里程计输出和算法控制接口。可输出外部同步触发信号。"
+msgstr "An external UART provides odometry output and algorithm control. An external synchronization trigger signal can also be output."
+
+msgid "注：系统封闭不开放。用户购买时可选蓝色和黑色外壳。"
+msgstr "Note: The system is closed and not open for development. Blue and black enclosures are available at purchase."
+
+msgid "外观总览："
+msgstr "Exterior overview:"
+
+msgid "产品尺寸："
+msgstr "Product dimensions:"
+

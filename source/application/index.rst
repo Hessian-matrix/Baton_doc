@@ -10,5 +10,5 @@
    :maxdepth: 2
    :caption: Contents:
 
-   Viobot定位用于导航
+   viobot-navigation
    

@@ -1,0 +1,237 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024, hessian
+# This file is distributed under the same license as the baton_doc package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: baton_doc \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:40+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:1
+msgid "ROS2多机通信"
+msgstr "ROS2 Multi-Machine Communication"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:3
+msgid "设备里面装好了操作系统并且已经配置好了ROS2 humble环境。上电就会自动运行程序读取传感器数据并将其打包成话题发出来。"
+msgstr "The device has an operating system and a configured ROS2 Humble environment. On power-up, it automatically runs a program that reads sensor data and publishes it as topics."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:5
+msgid "如果使用ROS2的话题通信的话，需要你的电脑环境同样需要是ROS2的环境，配置好环境后需要设置ROS_DOMAIN_ID，将设备的ROS_DOMAIN_ID与电脑的设置成同一个值，将设备接入电脑即可。ROS_DOMAIN_ID默认值为0。"
+msgstr "To communicate via ROS2 topics, your computer also needs a ROS2 environment. After configuring it, set the device and computer to the same ROS_DOMAIN_ID and connect the device to the computer. The default ROS_DOMAIN_ID is 0."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:7
+msgid "一.连接设备"
+msgstr "I. Connect the device"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:9
+msgid "将设备通过USB连接到你的电脑，设备给电脑分配好IP，查看网卡 ifconfig如下图，我的是usb0网卡，ip为192.168.1.11，设备ip默认为192.168.1.10，如果发现每次开机、拔插mimi的网卡看到的都不同可通过《USB网卡设置章节》的3.Linux上固定网卡名称部分将mini的网卡名称固定。"
+msgstr "Connect the device to your computer via USB. The device assigns the computer an IP address. Use ifconfig to inspect the network interface as shown; mine is usb0 with IP 192.168.1.11, while the device defaults to 192.168.1.10. If the mini interface name changes after rebooting or reconnecting, fix it as described in section 3, fixing the network interface name on Linux, in USB Network Adapter Settings."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:13
+msgid "二.配置多机通信"
+msgstr "II. Configure multi-machine communication"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:15
+msgid "如果上位机没有配置过默认的DOMAIN_ID，接收话题消息的电脑也不需要配置，直接保持默认值0即可。"
+msgstr "If the default DOMAIN_ID has not been changed on the host, the receiving computer needs no configuration either; leave it at the default 0."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:17
+msgid "如果已经在上位机设置过，需要在用户目录对应的.bashrc文件里面将对应的export ROS_DOMAIN_ID=176的176改成自己设置好的数字就行（没有这一行的直在文件末尾添加就行，参考网上ROS2配置多机通信的例子）,设置完后,新开终端,就可以通过ROS2命令来查看话题了。"
+msgstr "If it has been set on the host, change 176 in export ROS_DOMAIN_ID=176 in the .bashrc file in your home directory to the value you chose. If the line is absent, add it at the end of the file; see online ROS2 multi-machine configuration examples. Then open a new terminal and use ROS2 commands to view topics."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:23
+msgid "三.配置ROS2 CycloneDDS"
+msgstr "III. Configure ROS2 CycloneDDS"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:25
+msgid "3.1 关闭防火墙"
+msgstr "3.1 Disable the firewall"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:27
+msgid "ROS2 DDS 默认端口范围是在7400 - 7600范围内的，所以要保证可以正常多机通讯需要确保这个范围的UDP端口是开放的，最简单的方式就是完全禁用防火墙，实际生产的环境中不建议完全禁用防火墙，按照需求开放DDS需要的端口即可。"
+msgstr "The default ROS2 DDS port range is 7400–7600. Ensure UDP ports in this range are open for multi-machine communication. The simplest method is to disable the firewall entirely, but this is not recommended in production; open only the DDS ports required."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:36
+msgid "3.2 关闭其他网卡"
+msgstr "3.2 Disable other network interfaces"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:37
+msgid "ros2 多机时可能会受到多张网卡冲突的影响，在实验之前需要尽可能禁用掉这些网卡、尤其是同网段的网卡如mini是192.168.1.10，那么如有有一张网卡也是192.168.1.x的网段的那么将会干扰多机，有些情况可能都无法通过上位机连接mini"
+msgstr "Multiple network interfaces can interfere with ROS2 multi-machine communication. Before testing, disable as many as possible, especially interfaces on the same subnet. For example, if mini is 192.168.1.10, another interface on 192.168.1.x can interfere, and in some cases the host may not connect to mini at all."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:40
+msgid "3.3 CycloneDDS配置"
+msgstr "3.3 Configure CycloneDDS"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:42
+msgid "此方法适用于以上默认方式无法和mini进行多机通讯，无法通讯的现象可能有很多，如没有话题列表、有话题列表但时接收不到数据，可能的原因也也很多，现可按此节的内容进行配置ros2 的CycloneDDS，基本上能解决不能通讯的问题。"
+msgstr "Use this method when the default setup above cannot communicate with mini. Symptoms can include a missing topic list or a visible topic list without received data, and there are many possible causes. Configure ROS2 CycloneDDS as described here; this generally resolves communication problems."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:44
+msgid "推荐配置："
+msgstr "Recommended configuration:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:46
+msgid "mini ros2 humble (固定)"
+msgstr "mini ROS2 Humble (fixed)"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:48
+msgid "Ubuntu22 humble （推荐使用同版本的ros2）以下简为“主机B”"
+msgstr "Ubuntu 22 Humble (the same ROS2 version is recommended), referred to below as “Host B”"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:50
+msgid "在“主机B”上安装："
+msgstr "Install on Host B:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:58
+msgid "在“主机B”上执行："
+msgstr "Run on Host B:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:60
+msgid "需要提前修改网卡名称eth3 NetworkInterface name=\"eth3\" multicast=\"false\"和mini的IP地址Peer address=\"192.168.1.10\"，eth3网卡名称需要实际通过ifconfig命令查找到mini的虚拟网卡的名称，如果这个网卡名称在每次开机之后都会改变则需要固定mini网卡的名称方法见《USB网卡设置》章节的固定网卡名称部分内容。"
+msgstr "First change the interface name eth3 in NetworkInterface name=\"eth3\" multicast=\"false\" and the mini IP address in Peer address=\"192.168.1.10\". Use ifconfig to find the actual name of mini's virtual interface. If the name changes after every boot, fix it using the relevant section of USB Network Adapter Settings."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:88
+msgid "继续在主机B上执行"
+msgstr "Continue on Host B:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:108
+msgid "以上的配置是仅在当前终端有效的，重启、新开终端会失效，所以需要将以上的配置添加到.bashrc里面："
+msgstr "The above configuration only applies to the current terminal and is lost after restarting or opening a new terminal. Add it to .bashrc:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:110
+msgid "添加到~/.bashrc的配置："
+msgstr "Configuration to add to ~/.bashrc:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:118
+msgid "完成以上的配置之后打开的终端都可正常和mini收发数据。以上的方法在同样的humble系统上验证过，理论上在ubuntu20的ros2上也能实现，同样也是配置CycloneDDS。"
+msgstr "After completing the configuration, terminals opened thereafter can send and receive data with mini. This method was verified on the same Humble system and should theoretically also work with ROS2 on Ubuntu 20 by configuring CycloneDDS."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:120
+msgid "参考资料："
+msgstr "References:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:122
+msgid "ROS2多机通讯 | 鱼香ROS"
+msgstr "ROS2 multi-machine communication | FishROS"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/ROS2使用/ROS2多机通信.md:124
+msgid "ROS2.0 简单的多机通讯 | 鱼香ROS 使用Fast DDS Discovery Server作为发现协议[社区贡献] — ROS 2 Documentation: Humble 文档"
+msgstr "ROS2.0 simple multi-machine communication | FishROS; Using Fast DDS Discovery Server as discovery protocol [community contribution] — ROS 2 Documentation: Humble"
+
+#: ../../source/ros2/multi-host.md:0
+msgid "sudo ufw status\n"
+"# 永久关闭防火墙\n"
+"sudo ufw disable\n"
+"# 并禁用开机自启\n"
+"sudo systemctl disable ufw"
+msgstr "sudo ufw status\n"
+"# Permanently disable the firewall\n"
+"sudo ufw disable\n"
+"# Also disable startup at boot\n"
+"sudo systemctl disable ufw"
+
+#: ../../source/ros2/multi-host.md:0
+msgid " sudo apt install ros-$ROS_DISTRO-rmw-cyclonedds-cpp\n"
+" # 验证安装\n"
+" ls /opt/ros/$ROS_DISTRO/lib/librmw_cyclonedds_cpp.so"
+msgstr " sudo apt install ros-$ROS_DISTRO-rmw-cyclonedds-cpp\n"
+" # Verify installation\n"
+" ls /opt/ros/$ROS_DISTRO/lib/librmw_cyclonedds_cpp.so"
+
+#: ../../source/ros2/multi-host.md:0
+msgid "cat > ~/cyclone_eth3.xml << 'EOF'\n"
+"<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+"<CycloneDDS xmlns=\"https://cdds.io/config\" \n"
+"            xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n"
+"            xsi:schemaLocation=\"https://cdds.io/config https://raw.githubusercontent.com/eclipse-cyclonedds/cyclonedds/master/etc/cyclonedds.xsd\">\n"
+"    <Domain id=\"any\">\n"
+"        <General>\n"
+"            <AllowMulticast>false</AllowMulticast>\n"
+"            <Interfaces>\n"
+"                <!-- 这里的网卡名称eth3需要改成自己的 用ifconfig 找到连接mini设备-->\n"
+"                <NetworkInterface name=\"eth3\" multicast=\"false\" />\n"
+"            </Interfaces>\n"
+"        </General>\n"
+"        <Discovery>\n"
+"            <ParticipantIndex>auto</ParticipantIndex>\n"
+"            <Peers>\n"
+"                 <!-- 这里的IP地址改成mini的ip地址-->\n"
+"                <Peer address=\"192.168.1.10\"/>\n"
+"            </Peers>\n"
+"        </Discovery>\n"
+"    </Domain>\n"
+"</CycloneDDS>\n"
+"EOF"
+msgstr "cat > ~/cyclone_eth3.xml << 'EOF'\n"
+"<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n"
+"<CycloneDDS xmlns=\"https://cdds.io/config\" \n"
+"            xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n"
+"            xsi:schemaLocation=\"https://cdds.io/config https://raw.githubusercontent.com/eclipse-cyclonedds/cyclonedds/master/etc/cyclonedds.xsd\">\n"
+"    <Domain id=\"any\">\n"
+"        <General>\n"
+"            <AllowMulticast>false</AllowMulticast>\n"
+"            <Interfaces>\n"
+"                <!-- Replace eth3 with your interface connected to mini, found using ifconfig -->\n"
+"                <NetworkInterface name=\"eth3\" multicast=\"false\" />\n"
+"            </Interfaces>\n"
+"        </General>\n"
+"        <Discovery>\n"
+"            <ParticipantIndex>auto</ParticipantIndex>\n"
+"            <Peers>\n"
+"                 <!-- Replace this IP address with mini's IP address -->\n"
+"                <Peer address=\"192.168.1.10\"/>\n"
+"            </Peers>\n"
+"        </Discovery>\n"
+"    </Domain>\n"
+"</CycloneDDS>\n"
+"EOF"
+
+#: ../../source/ros2/multi-host.md:0
+msgid "# 清理旧环境变量\n"
+"unset ROS_LOCALHOST_ONLY\n"
+"\n"
+"# 应用 CycloneDDSexport RMW_IMPLEMENTATION=rmw_cyclonedds_cpp\n"
+"export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp\n"
+"# “file:”后面是三个“///”，如“file:///home/user/cyclone_eth3.xml”\n"
+"export CYCLONEDDS_URI=file:///path/your/cyclone_eth3.xml\n"
+"\n"
+"# 验证 应该输出：middleware name    : rmw_cyclonedds_cpp\n"
+"ros2 doctor --report | grep -i \"middleware\"\n"
+"\n"
+"# 之后应该即可输出话题数据\n"
+"ros2 topic echo /baton_mini/imu\n"
+"# 如果mini的话题列表中有压缩图像话题而无法通过rqt预览图像的话需要安装以下的插件\n"
+"apt install ros-${ROS_DISTRO}-compressed-image-transport"
+msgstr "# Clear old environment variables\n"
+"unset ROS_LOCALHOST_ONLY\n"
+"\n"
+"# Apply CycloneDDS export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp\n"
+"export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp\n"
+"# Three slashes follow file:, for example file:///home/user/cyclone_eth3.xml\n"
+"export CYCLONEDDS_URI=file:///path/your/cyclone_eth3.xml\n"
+"\n"
+"# Verify: the output should include middleware name    : rmw_cyclonedds_cpp\n"
+"ros2 doctor --report | grep -i \"middleware\"\n"
+"\n"
+"# Topic data should now be displayed\n"
+"ros2 topic echo /baton_mini/imu\n"
+"# If compressed image topics cannot be previewed in rqt, install this plugin\n"
+"apt install ros-${ROS_DISTRO}-compressed-image-transport"
+
+#: ../../source/ros2/multi-host.md:0
+msgid "export ROS_DOMAIN_ID=100    #自定义的DOMAIN_ID\n"
+"export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp\n"
+"export CYCLONEDDS_URI=file:///home/user/cyclone_eth3.xml    #前面cyclone_eth3.xml的放置路径"
+msgstr "export ROS_DOMAIN_ID=100    # Custom DOMAIN_ID\n"
+"export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp\n"
+"export CYCLONEDDS_URI=file:///home/user/cyclone_eth3.xml    # Location of cyclone_eth3.xml above"

@@ -1,0 +1,141 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2024, hessian
+# This file is distributed under the same license as the baton_doc package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: baton_doc \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:40+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:1
+msgid "USB_Demo"
+msgstr "USB_Demo"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:3
+msgid "mini现在支持使用TCP获取图像以及IMU数据，使用接口控制相机算法启停和接收算法位姿结果。"
+msgstr "Mini supports retrieving images and IMU data over TCP, controlling the camera algorithm through an interface, and receiving its pose results."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:5
+msgid "需要将mini设备的固件版本同步更新至20250317，如果版本早于0317则需要去官网下载最新的固件并按照版本更新的步骤更新固件。"
+msgstr "Update the mini firmware to version 20250317. If it predates 0317, download the latest firmware from [the official website](https://www.hessian-matrix.com/%e4%b8%8b%e8%bd%bd%e4%b8%ad%e5%bf%83/) and update it using [the version update procedure](../firmware-update.md)."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:9
+msgid "1.下载SDK demo源码到自己的电脑"
+msgstr "1. Download the SDK demo source to your computer"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:16
+msgid "2.选择编译方式"
+msgstr "2. Choose a build method"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:18
+msgid "需要自行安装OpenCV环境。"
+msgstr "Install OpenCV yourself."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:20
+msgid "1)ROS"
+msgstr "1) ROS"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:22
+msgid "如果是使用ROS的话可以直接把代码放到工作空间里面，然后使用ros_build.sh脚本编译代码，编译出来就是通过USB 的TCP接收到图像和IMU数据，通过接口函数控制设备算法和接收位姿数据，最后再通过话题重新把数据发出。话题名："
+msgstr "For ROS, put the code in the workspace and build it with ros_build.sh. The resulting program receives images and IMU data over TCP via USB, uses interface functions to control the device algorithm and receive pose data, then republishes the data as topics. Topic names:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:24
+msgid "/baton_mini/imu、/baton_mini/odometry、/baton_mini/image_left、/baton_mini/image_right"
+msgstr "/baton_mini/imu, /baton_mini/odometry, /baton_mini/image_left, /baton_mini/image_right"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:26
+msgid "2)非ROS"
+msgstr "2) Non-ROS"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:28
+msgid "如果不使用ROS的话，可以用build_non_ros.sh脚本编译代码。运行代码可以在两个回调函数里面拿到IMU的数据结构体和两个cv::Mat灰色图像。"
+msgstr "Without ROS, build with build_non_ros.sh. At runtime, the two callbacks provide the IMU data structure and two grayscale cv::Mat images."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:30
+msgid "3.编译成功后测试代码"
+msgstr "3. Test the code after a successful build"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:32
+msgid "1）ROS"
+msgstr "1) ROS"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:34
+msgid "查看本机IP"
+msgstr "Check the local IP"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:43
+msgid "可以看到usb0给我电脑分配的ip地址为192.168.1.11"
+msgstr "Here usb0 assigned my computer the IP address 192.168.1.11."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:45
+msgid "配置launch文件里面的相机对应的server_ip和本机ip。"
+msgstr "Configure the camera's server_ip and local IP in the launch file."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:57
+msgid "使用roslaunch启动相机接收节点。"
+msgstr "Use roslaunch to start the camera receiving node."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:66
+msgid "2）非ROS"
+msgstr "2) Non-ROS"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:68
+msgid "同样是查看本机分配的IP，ifconfig，结果假定和上面一样192.168.1.11"
+msgstr "Likewise, use ifconfig to check the assigned local IP; assume it is 192.168.1.11 as above."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:70
+msgid "将ip填入baton_mini.cpp中的第24行，"
+msgstr "Enter the IP on line 24 of baton_mini.cpp."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:77
+msgid "重新运行build_non_ros.sh脚本编译。然后运行生成的执行文件baton_mini"
+msgstr "Run build_non_ros.sh again to build, then run the generated baton_mini executable."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:79
+msgid "3）效果"
+msgstr "3) Result"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:81
+msgid "如果连接成功，终端会输出设备的version信息以及相机参数，并进入终端接收键盘命令线程："
+msgstr "If the connection succeeds, the terminal prints the device version and camera parameters, then enters the keyboard command receiving thread:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:134
+msgid "命令接收线程里面，键盘输入0-4："
+msgstr "In the command receiving thread, enter 0–4:"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:136
+msgid "0：退出登录"
+msgstr "0: Log out"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:138
+msgid "1：开启算法 或者停止算法"
+msgstr "1: Start or stop the algorithm"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:140
+msgid "2：算法重置"
+msgstr "2: Reset the algorithm"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:142
+msgid "3：开启IMU数据接收"
+msgstr "3: Start receiving IMU data"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:144
+msgid "4：开启图像数据接收"
+msgstr "4: Start receiving image data"
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:146
+msgid "如果是ROS的话会直接把接收到的数据转成话题发送出来。"
+msgstr "With ROS, received data is converted directly to topics and published."
+
+#: ../../../mnt/d/WorkSpace/A_Project/Baton_docs/Mini_doc/source/SDK_Demo/USB_Demo.md:148
+msgid "如果是非ROS的话数据接口在下面的四个函数里面，用户自己拿出来用即可。"
+msgstr "Without ROS, the data interfaces are in the following four functions for the user to access."
